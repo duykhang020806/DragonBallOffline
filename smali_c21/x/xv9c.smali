@@ -319,7 +319,7 @@
     return p0
 .end method
 
-.method private static x004(Lx/xe73;)I
+.method public static x004(Lx/xe73;)I
     .registers 5
 
     const/4 v0, -0x1
@@ -6918,7 +6918,7 @@
     return-void
 .end method
 
-.method static x3u4(Lx/xe73;)V
+.method public static x3u4(Lx/xe73;)V
     .registers 5
 
     if-nez p0, :cond_3
@@ -7461,6 +7461,10 @@
 
 .method private static x3u4(D)Z
     .registers 8
+
+    invoke-static {p0, p1}, Lmod/GameMod;->luck(D)D
+
+    move-result-wide p0
 
     sget v0, Lx/xv9c;->xvkd:I
 
@@ -8186,7 +8190,7 @@
     return v0
 .end method
 
-.method static x3u4(Lx/xe73;)Z
+.method public static x3u4(Lx/xe73;)Z
     .registers 4
 
     const/4 v0, 0x0
@@ -8712,7 +8716,7 @@
     return p0
 .end method
 
-.method private static x4qd(Lx/xe73;)I
+.method public static x4qd(Lx/xe73;)I
     .registers 5
 
     const/4 v0, 0x0

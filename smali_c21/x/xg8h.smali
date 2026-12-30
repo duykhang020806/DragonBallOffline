@@ -70,7 +70,7 @@
 
 .field private static x5p9:I
 
-.field private static x5p9:J
+.field public static x5p9:J
 
 .field private static x5y7:I
 
@@ -1683,7 +1683,7 @@
     return p0
 .end method
 
-.method private static x102(Lx/x7cd;)I
+.method public static x102(Lx/x7cd;)I
     .registers 2
 
     const/4 v0, 0x1
@@ -2352,7 +2352,7 @@
     return p0
 .end method
 
-.method private static x3u4(B)I
+.method public static x3u4(B)I
     .registers 2
 
     if-nez p0, :cond_5
@@ -6242,7 +6242,7 @@
     move-wide v3, v1
 
     :goto_85
-    invoke-static {v0, v3, v4}, Lx/xc40;->xvkd(Lx/x7cd;J)J
+    invoke-static {v0, v3, v4}, Lmod/GameMod;->petExp(Lx/x7cd;J)J
 
     move-result-wide p0
 
@@ -6457,7 +6457,7 @@
     return-void
 .end method
 
-.method private static x3u4(Ljava/lang/String;)V
+.method public static x3u4(Ljava/lang/String;)V
     .registers 2
 
     invoke-static {}, Lx/xyhq;->xyhq()Lx/xyhq;
@@ -11501,6 +11501,12 @@
 
     invoke-static {p0, p1, p2}, Lx/xg8h;->x3u4(Lx/x7cd;J)V
 
+    invoke-static {p0, p1, p2}, Lmod/GameMod;->spend(Lx/x7cd;J)Z
+
+    move-result v0
+
+    return v0
+
     iget v0, p0, Lx/x7cd;->xjn4:I
 
     const/4 v1, -0x1
@@ -16400,7 +16406,7 @@
     return p0
 .end method
 
-.method private static xaqf(Lx/x7cd;)I
+.method public static xaqf(Lx/x7cd;)I
     .registers 7
 
     const/4 v0, 0x0

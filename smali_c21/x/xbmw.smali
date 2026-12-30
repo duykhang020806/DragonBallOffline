@@ -12,7 +12,7 @@
 
 .field private static final x3u4:Lx/xbmw;
 
-.field private static final x3u4:[I
+.field public static final x3u4:[I
 
 .field private static final x3u4:[J
 

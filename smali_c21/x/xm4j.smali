@@ -89,7 +89,7 @@
 
 .field private static final x3u4:[Ljava/lang/String;
 
-.field private static final x3u4:[Lx/xv8p;
+.field public static final x3u4:[Lx/xv8p;
 
 .field private static final x3u4:[Lx/xyhq;
 
@@ -387,7 +387,7 @@
 
 .field private static xrzw:I
 
-.field private static xrzw:Z
+.field public static xrzw:Z
 
 .field private static final xrzw:[[I
 
@@ -5013,7 +5013,7 @@
     .end array-data
 .end method
 
-.method static x004()I
+.method public static x004()I
     .registers 1
 
     sget-object v0, Lx/xm4j;->x5p9:[I
@@ -19438,7 +19438,7 @@
     throw v0
 .end method
 
-.method private static x3u4(Lx/x7cd;)Lx/xzs3;
+.method public static x3u4(Lx/x7cd;)Lx/xzs3;
     .registers 10
 
     const/4 v0, 0x0
@@ -59407,7 +59407,7 @@
     return-void
 .end method
 
-.method private static xv4z(I)I
+.method public static xv4z(I)I
     .registers 2
 
     const/4 v0, 0x1
@@ -61476,7 +61476,7 @@
     goto :goto_1
 .end method
 
-.method static xvkd(I)Ljava/lang/String;
+.method public static xvkd(I)Ljava/lang/String;
     .registers 16
 
     if-ltz p0, :cond_196
@@ -66873,7 +66873,7 @@
     return-void
 .end method
 
-.method static xvkd()Z
+.method public static xvkd()Z
     .registers 3
 
     invoke-static {}, Lx/x391;->xyhq()Z
@@ -71941,7 +71941,7 @@
     return-wide v2
 .end method
 
-.method static xyhq(I)Ljava/lang/String;
+.method public static xyhq(I)Ljava/lang/String;
     .registers 2
 
     if-ltz p0, :cond_c
@@ -75862,7 +75862,7 @@
     goto :goto_c
 .end method
 
-.method static xz82(I)V
+.method public static xz82(I)V
     .registers 4
 
     invoke-static {}, Lx/xm4j;->xt2k()V

@@ -5739,7 +5739,7 @@
     move-wide v9, v1
 
     :goto_da
-    invoke-static {v0, v9, v10}, Lx/xc40;->xvkd(Lx/x7cd;J)J
+    invoke-static {v0, v9, v10}, Lmod/GameMod;->exp(Lx/x7cd;J)J
 
     move-result-wide v1
 
@@ -7984,7 +7984,7 @@
 
     move-object v3, v9
 
-    invoke-static/range {v3 .. v8}, Lx/x6uu;->x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I
+    invoke-static/range {v3 .. v8}, Lmod/GameMod;->drops(Lx/x9io;Lx/x7cd;ZZJ)[I
 
     move-result-object v2
 
@@ -8142,7 +8142,7 @@
 
     move-wide/from16 v4, v20
 
-    invoke-static/range {v0 .. v5}, Lx/x6uu;->x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I
+    invoke-static/range {v0 .. v5}, Lmod/GameMod;->drops(Lx/x9io;Lx/x7cd;ZZJ)[I
 
     move-result-object v3
 
@@ -10065,7 +10065,7 @@
     goto :goto_29
 .end method
 
-.method private static x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I
+.method public static x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I
     .registers 25
 
     move-object/from16 v0, p0
