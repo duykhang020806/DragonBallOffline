@@ -568,24 +568,81 @@ public final class SmartBotAI implements x5j3 {
         } catch (Throwable ignored) {}
     }
 
+    private static long sLastUltChatGlobalAt = 0L;
+    private static long sLastBossKsGlobalAt = 0L;
+    private static long sNextBossKsCooldownMs = 20000L;
+    private static long sLastBossVolleyAt = 0L;
+    private static long sNextBossVolleyCooldownMs = 22000L;
+    private static int[] ksBotIds = new int[MAX_ULT_CD];
+    private static long[] ksBotLastAt = new long[MAX_ULT_CD];
+    private static int ksRingIdx = 0;
+
+    public static boolean allowBossKsVolley() {
+        long now = System.currentTimeMillis();
+        if (now - sLastBossVolleyAt < sNextBossVolleyCooldownMs) {
+            return false;
+        }
+        if (RNG.nextInt(100) >= 50) {
+            return false;
+        }
+        sLastBossVolleyAt = now;
+        sNextBossVolleyCooldownMs = 20000L + RNG.nextInt(10000);
+        return true;
+    }
+
+    public static boolean allowBossKsUlt(int botId, int skillId) {
+        if (skillId != 10 && skillId != 11 && skillId != 14) {
+            return true;
+        }
+        long now = System.currentTimeMillis();
+        if (now - sLastBossKsGlobalAt < sNextBossKsCooldownMs) {
+            return false;
+        }
+        for (int i = 0; i < MAX_ULT_CD; i++) {
+            if (ksBotIds[i] == botId && now - ksBotLastAt[i] < 35000L) {
+                return false;
+            }
+        }
+        if (RNG.nextInt(100) >= 45) {
+            return false;
+        }
+        sLastBossKsGlobalAt = now;
+        sNextBossKsCooldownMs = 18000L + RNG.nextInt(7000);
+        for (int i = 0; i < MAX_ULT_CD; i++) {
+            if (ksBotIds[i] == botId) {
+                ksBotLastAt[i] = now;
+                return true;
+            }
+        }
+        ksBotIds[ksRingIdx] = botId;
+        ksBotLastAt[ksRingIdx] = now;
+        ksRingIdx = (ksRingIdx + 1) % MAX_ULT_CD;
+        return true;
+    }
+
     public static void onBotCastUlt(Object bot, Object aiState) {
         try {
             ensureInit();
             if (!resolved || bot == null || aiState == null || fBotRole == null) return;
             if (fBotRole.getByte(aiState) != 3) return;
             int botId = fCharId.getInt(bot);
-            long now = lastNow;
+            long now = System.currentTimeMillis();
+            if (now - sLastUltChatGlobalAt < 15000L) return;
             for (int i = 0; i < MAX_ULT_CD; i++) {
                 if (ultBotIds[i] == botId) {
-                    if (now - ultLastAt[i] < 1200L) return;
+                    if (now - ultLastAt[i] < 25000L) return;
+                    if (RNG.nextInt(100) >= 50) return;
                     ultLastAt[i] = now;
+                    sLastUltChatGlobalAt = now;
                     chat(bot, pick(BOSS_ULT_CHATS));
                     return;
                 }
             }
+            if (RNG.nextInt(100) >= 50) return;
             ultBotIds[ultRingIdx] = botId;
             ultLastAt[ultRingIdx] = now;
             ultRingIdx = (ultRingIdx + 1) % MAX_ULT_CD;
+            sLastUltChatGlobalAt = now;
             chat(bot, pick(BOSS_ULT_CHATS));
         } catch (Throwable ignored) {}
     }
