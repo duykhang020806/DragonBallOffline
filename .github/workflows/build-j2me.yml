@@ -74,6 +74,20 @@ jobs:
           java -cp "build/j2me/lower_tool:build/j2me/tools/Bytecode-Viewer-2.13.2.jar" \
             J2meLowerAndBridge build/j2me/game_d2j.jar build/j2me/game_v47.jar build/j2me/bridge_cls
 
+      - name: Compile shared_src/mod (admin menu shared with the Android build)
+        run: |
+          set -euo pipefail
+          BCV=build/j2me/tools/Bytecode-Viewer-2.13.2.jar
+          LIB=build/j2me/j2me_lib
+          mkdir -p build/j2me/shared_tool build/j2me/shared_named build/j2me/shared_cls
+          javac -nowarn -encoding UTF-8 -cp "$BCV" -d build/j2me/shared_tool tools/shared/SharedTool.java
+          java -cp "build/j2me/shared_tool:$BCV" SharedTool named build/j2me/game_d2j.jar build/j2me/game_named.jar
+          javac -nowarn -source 8 -target 8 -encoding UTF-8 \
+            -cp "build/j2me/game_named.jar:$LIB/cldcapi11-2.0.4.jar:$LIB/midpapi20-2.0.4.jar" \
+            -d build/j2me/shared_named shared_src/mod/*.java
+          java -cp "build/j2me/shared_tool:$BCV" SharedTool back build/j2me/game_d2j.jar build/j2me/shared_named build/j2me/shared_cls
+          java -cp "build/j2me/shared_tool:$BCV" SharedTool api build/j2me/shared_cls "$LIB/cldcapi11-2.0.4.jar" "$LIB/midpapi20-2.0.4.jar"
+
       - name: Compile j2me_src/mod for CLDC 1.1 / MIDP 2.0
         run: |
           set -euo pipefail
@@ -81,7 +95,7 @@ jobs:
           BOOTCP="build/j2me/j2me_lib/cldcapi11-2.0.4.jar:build/j2me/j2me_lib/midpapi20-2.0.4.jar:build/j2me/j2me_lib/microemu-jsr-75-2.0.4.jar:build/j2me/j2me_lib/microemu-jsr-135-2.0.4.jar"
           javac -source 1.3 -target 1.1 -encoding UTF-8 \
             -bootclasspath "$BOOTCP" \
-            -classpath "build/j2me/game_v47.jar:build/j2me/bridge_cls" \
+            -classpath "build/j2me/game_v47.jar:build/j2me/bridge_cls:build/j2me/shared_cls" \
             -d build/j2me/mod_cls \
             j2me_src/mod/*.java
 
@@ -91,6 +105,7 @@ jobs:
           mkdir -p build/j2me/all_cls build/j2me/preverified
           unzip -q -o build/j2me/game_v47.jar -d build/j2me/all_cls
           cp -r build/j2me/bridge_cls/. build/j2me/all_cls/
+          cp -r build/j2me/shared_cls/. build/j2me/all_cls/
           cp -r build/j2me/mod_cls/. build/j2me/all_cls/
           (cd build/j2me/all_cls && jar cf ../all_cls.jar .)
           PG_JAVA="java"
