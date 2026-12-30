@@ -4,6 +4,7 @@
 
 Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, tích hợp sẵn **Auto-Update qua GitHub Releases**.
 
+- **Box zalo: https://zalo.me/g/o1jp71wyliobp6n94jx6
 - **Tải bản phát hành mới nhất:** https://github.com/duykhang020806/DragonBallOffline/releases
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
