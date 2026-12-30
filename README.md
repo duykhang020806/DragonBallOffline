@@ -7,6 +7,12 @@ Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, tích hợp s�
 - **Tải bản phát hành mới nhất:** https://github.com/duykhang020806/DragonBallOffline/releases
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
+## Video giới thiệu
+
+[![Xem video giới thiệu Ngọc Rồng Offline trên YouTube](docs/Ngoc-Rong-Offline-12-anh.jpg)](https://www.youtube.com/watch?v=zO3W62gapyo)
+
+> Bấm vào ảnh trên để xem video trên YouTube: https://www.youtube.com/watch?v=zO3W62gapyo
+
 ## Hướng dẫn mở Menu Cheat đầy đủ
 
 - Khi mới vào game, menu cheat mặc định ở **chế độ an toàn** (chỉ gồm `Tốc độ game`, `Boss`, `Mini Boss` và không thể dịch chuyển thẳng tới Boss).
