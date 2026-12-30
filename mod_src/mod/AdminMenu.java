@@ -1190,6 +1190,7 @@ public final class AdminMenu {
     public static void onTick() {
         try {
             resolve();
+            ensureHost();
             if (fMenu == null || fMenuItems == null || fMenuShow == null) return;
             if (fCurrScr != null) {
                 Object cur = fCurrScr.get(null);
@@ -1204,7 +1205,6 @@ public final class AdminMenu {
             syncBabyBoss();
             syncChilledBoss();
             processPendingMapTeleport();
-            ensureHost();
             if (pendingAdminOpen) {
                 pendingAdminOpen = false;
                 AdminBuff.open();
@@ -3674,11 +3674,45 @@ public final class AdminMenu {
         }
     }
 
+    private static boolean hasBossInCurrentMap() {
+        try {
+            if (mGetMyChar == null || fMapChars == null || fCharId == null) return false;
+            Object myChar = mGetMyChar.invoke(null);
+            if (myChar == null) return false;
+            int myId = fCharId.getInt(myChar);
+            xfi1 chars = (xfi1) fMapChars.get(null);
+            if (chars == null || chars.isEmpty()) return false;
+            int n = chars.size();
+            for (int i = 0; i < n; i++) {
+                Object c = chars.elementAt(i);
+                if (c == null || c == myChar) continue;
+                int cid = fCharId.getInt(c);
+                if (cid >= 0 || cid == -myId) continue;
+                if (cid <= -700000 && cid >= -770000) continue;
+                if (fCharName != null) {
+                    String cname = (String) fCharName.get(c);
+                    if (cname != null && (cname.startsWith("Đệ") || cname.startsWith("$"))) continue;
+                }
+                long hp = fCharHp != null ? fCharHp.getLong(c) : 1L;
+                int st = fCharStatus != null ? fCharStatus.getInt(c) : 1;
+                if (hp <= 0L || st == 5 || st == 14) continue;
+                return true;
+            }
+            return false;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static void handleFocusBossNativeTouch() {
         try {
             if (!resolved) resolve();
             if (fPeaX == null || fPeaY == null || mIsPtrHoldIn == null) return;
             if (fTouchAnalog != null && fTouchAnalog.getInt(null) != 1) {
+                focusBossPressed = false;
+                return;
+            }
+            if (!hasBossInCurrentMap()) {
                 focusBossPressed = false;
                 return;
             }
@@ -3732,6 +3766,11 @@ public final class AdminMenu {
                 if (c == null || c == myChar) continue;
                 int cid = fCharId.getInt(c);
                 if (cid >= 0 || cid == -myId) continue;
+                if (cid <= -700000 && cid >= -770000) continue;
+                if (fCharName != null) {
+                    String cname = (String) fCharName.get(c);
+                    if (cname != null && (cname.startsWith("Đệ") || cname.startsWith("$"))) continue;
+                }
                 long hp = fCharHp != null ? fCharHp.getLong(c) : 1L;
                 int st = fCharStatus != null ? fCharStatus.getInt(c) : 1;
                 if (hp <= 0L || st == 5 || st == 14) continue;
@@ -3764,6 +3803,10 @@ public final class AdminMenu {
         try {
             if (!resolved) resolve();
             if (xrinObj == null || mXrinDrawImg == null || fPeaX == null || fPeaY == null) return;
+            if (!hasBossInCurrentMap()) {
+                focusBossPressed = false;
+                return;
+            }
             getFocusBossCenter(focusBossPos);
             int bx = focusBossPos[0];
             int by = focusBossPos[1];

@@ -44,4 +44,16 @@ public abstract class Host {
 
    /** Tắt menu hack (hỏi lại trước khi tắt). */
    public abstract void lock();
+
+   public boolean hasClipboard() {
+      return false;
+   }
+
+   public boolean copyText(String s) {
+      return false;
+   }
+
+   public String pasteText() {
+      return null;
+   }
 }

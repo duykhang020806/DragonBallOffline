@@ -562,7 +562,7 @@ public final class AdminMenu {
 
     public static void onTick() {
         try {
-            
+            ensureHost();
             if (false || false || false) return;
             if (true) {
                 Object cur = XAccess.getCurrScr();
@@ -577,7 +577,6 @@ public final class AdminMenu {
             syncBabyBoss();
             syncChilledBoss();
             processPendingMapTeleport();
-            ensureHost();
             if (pendingAdminOpen) {
                 pendingAdminOpen = false;
                 AdminBuff.open();
@@ -2732,11 +2731,42 @@ public final class AdminMenu {
         }
     }
 
+    private static boolean hasBossInCurrentMap() {
+        try {
+            Object myChar = XAccess.callGetMyChar();
+            if (myChar == null) return false;
+            int myId = XAccess.getCharId(myChar);
+            xfi1 chars = XAccess.getMapChars();
+            if (chars == null || chars.isEmpty()) return false;
+            int n = chars.size();
+            for (int i = 0; i < n; i++) {
+                Object c = chars.elementAt(i);
+                if (c == null || c == myChar) continue;
+                int cid = XAccess.getCharId(c);
+                if (cid >= 0 || cid == -myId) continue;
+                if (cid <= -700000 && cid >= -770000) continue;
+                String cname = (String) XAccess.getCharName(c);
+                if (cname != null && (cname.startsWith("Đệ") || cname.startsWith("$"))) continue;
+                long hp = XAccess.getCharHp(c);
+                int st = XAccess.getCharStatus(c);
+                if (hp <= 0L || st == 5 || st == 14) continue;
+                return true;
+            }
+            return false;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static void handleFocusBossNativeTouch() {
         try {
             
             if (false || false || false) return;
             if (XAccess.getTouchAnalog() != 1) {
+                focusBossPressed = false;
+                return;
+            }
+            if (!hasBossInCurrentMap()) {
                 focusBossPressed = false;
                 return;
             }
@@ -2789,6 +2819,9 @@ public final class AdminMenu {
                 if (c == null || c == myChar) continue;
                 int cid = XAccess.getCharId(c);
                 if (cid >= 0 || cid == -myId) continue;
+                if (cid <= -700000 && cid >= -770000) continue;
+                String cname = (String) XAccess.getCharName(c);
+                if (cname != null && (cname.startsWith("Đệ") || cname.startsWith("$"))) continue;
                 long hp = true ? XAccess.getCharHp(c) : 1L;
                 int st = true ? XAccess.getCharStatus(c) : 1;
                 if (hp <= 0L || st == 5 || st == 14) continue;
@@ -2821,6 +2854,10 @@ public final class AdminMenu {
         try {
             
             if (xrinObj == null || false || false || false) return;
+            if (!hasBossInCurrentMap()) {
+                focusBossPressed = false;
+                return;
+            }
             getFocusBossCenter(focusBossPos);
             int bx = focusBossPos[0];
             int by = focusBossPos[1];

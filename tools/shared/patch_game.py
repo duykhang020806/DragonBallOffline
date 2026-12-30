@@ -132,6 +132,10 @@ def mod_hooks():
     entry("x/x1at", "x3u4(Ljava/lang/String;)V", "    invoke-static/range {p1 .. p1}, Lmod/AutoPaint;->news(Ljava/lang/String;)V\n", "AutoPaint;->news")
     entry("x/xg8h", "x3u4(Ljava/lang/String;)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoMod;->petSaid(Ljava/lang/String;)V\n", "AutoMod;->petSaid")
     entry("x/xv9c", "x3u4([I)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoLab;->ask([I)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoLab;->ask")
+    # 2 nút Copy mã / Dán mã bên dưới bảng Mã Save Offline
+    swap("x/x41b", "<init>(Ljava/lang/String;)V", "    if-lt v2, v0, :cond_a0\n\n    return-void\n", "    if-lt v2, v0, :cond_a0\n\n    invoke-static {}, Lmod/AdminMenu;->ensureHost()V\n\n    invoke-static {p0}, Lmod/SaveClip;->init(Lx/x41b;)V\n\n    return-void\n")
+    swap("x/x41b", "x3u4(Lx/xrin;)V", "    invoke-super {p0, v8}, Lx/xqfu;->x3u4(Lx/xrin;)V\n", "    invoke-static {p0, v8}, Lmod/SaveClip;->paint(Lx/x41b;Lx/xrin;)V\n\n    invoke-super {p0, v8}, Lx/xqfu;->x3u4(Lx/xrin;)V\n")
+    swap("x/x41b", "xvkd()V", "    :cond_38\n    return-void\n", "    :cond_38\n    invoke-static {p0}, Lmod/SaveClip;->touch(Lx/x41b;)V\n\n    return-void\n")
 
 
 def hooks():

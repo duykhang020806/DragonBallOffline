@@ -1,11 +1,23 @@
 package mod;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.Vector;
+import javax.microedition.util.ContextHolder;
 import x.xab6;
 
 /** Phần riêng của bản Android cho menu mới: gọi lại các hàm có sẵn trong AdminMenu. */
-final class HostImpl extends Host {
+final class HostImpl extends Host implements Runnable {
     private static final String SPEED = "javax.microedition.shell.GameSpeed";
+    private final Object clipLock = new Object();
+    private int clipOp;
+    private String clipArg;
+    private String clipRes;
+    private boolean clipOk;
+    private boolean clipDone;
 
     private static void fail(String what, Throwable t) {
         ModLog.logError("HostImpl." + what, t);
@@ -119,5 +131,96 @@ final class HostImpl extends Host {
 
     public void lock() {
         AdminMenu.openDisableCheatConfirm();
+    }
+
+    private static Context getAndroidContext() {
+        try {
+            Context ctx = ContextHolder.getActivity();
+            if (ctx != null) return ctx;
+        } catch (Throwable ignored) {}
+        try {
+            return ContextHolder.getAppContext();
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    public boolean hasClipboard() {
+        return getAndroidContext() != null;
+    }
+
+    private void runClipboardOp() {
+        boolean ok = false;
+        String res = null;
+        try {
+            Context ctx = getAndroidContext();
+            if (ctx != null) {
+                ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    if (clipOp == 1) {
+                        cm.setPrimaryClip(ClipData.newPlainText("NRO Save", clipArg == null ? "" : clipArg));
+                        ok = true;
+                    } else if (clipOp == 2) {
+                        ClipData cd = cm.getPrimaryClip();
+                        if (cd != null && cd.getItemCount() > 0) {
+                            CharSequence cs = cd.getItemAt(0).coerceToText(ctx);
+                            if (cs != null) res = cs.toString();
+                        }
+                        ok = true;
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            ModLog.logError("HostImpl.clipboard", t);
+        }
+        synchronized (clipLock) {
+            clipOk = ok;
+            clipRes = res;
+            clipDone = true;
+            clipLock.notifyAll();
+        }
+    }
+
+    public void run() {
+        runClipboardOp();
+    }
+
+    private boolean invokeClipboard(int op, String arg) {
+        if (getAndroidContext() == null) return false;
+        synchronized (clipLock) {
+            clipOp = op;
+            clipArg = arg;
+            clipRes = null;
+            clipOk = false;
+            clipDone = false;
+            Looper main = Looper.getMainLooper();
+            if (main == null || Looper.myLooper() == main) {
+                runClipboardOp();
+                return clipOk;
+            }
+            new Handler(main).post(this);
+            long deadline = System.currentTimeMillis() + 800L;
+            while (!clipDone) {
+                long left = deadline - System.currentTimeMillis();
+                if (left <= 0L) break;
+                try {
+                    clipLock.wait(left);
+                } catch (InterruptedException ignored) {
+                    break;
+                }
+            }
+            return clipOk;
+        }
+    }
+
+    public boolean copyText(String s) {
+        return invokeClipboard(1, s);
+    }
+
+    public String pasteText() {
+        invokeClipboard(2, null);
+        synchronized (clipLock) {
+            return clipRes;
+        }
     }
 }
