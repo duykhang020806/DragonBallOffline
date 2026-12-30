@@ -107,6 +107,10 @@ final class HostImpl extends Host {
         return AdminMenu.isCheatUnlocked();
     }
 
+    public String botName(int seed) {
+        return BotNameGen.getName(seed);
+    }
+
     public void lock() {
         AdminMenu.openDisableCheatConfirm();
     }

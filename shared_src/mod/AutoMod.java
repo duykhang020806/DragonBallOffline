@@ -212,6 +212,7 @@ public final class AutoMod {
    static void tick(x7cd p) {
       AutoSet.load();
       AutoSet.tick();
+      BotWorld.tick();
       answer();
       xyhq me = xyhq.x3u4_xyhq();
       if (me == null) {

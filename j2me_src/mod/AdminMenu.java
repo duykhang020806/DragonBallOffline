@@ -722,7 +722,10 @@ public final class AdminMenu {
                         if (botNameMap.size() >= 512) {
                             botNameMap.clear();
                         }
-                        target = BotNameGen.pickName(id, cur);
+                        target = BotWorld.nameOf(id);
+                        if (target == null) {
+                            target = BotNameGen.pickName(id, cur);
+                        }
                         if (target != null) {
                             botNameMap.put(key, target);
                         }
