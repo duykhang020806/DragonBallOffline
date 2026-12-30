@@ -59,7 +59,7 @@
 
 .field x3u4:I
 
-.field x3u4:J
+.field public x3u4:J
 
 .field x3u4:Ljava/lang/String;
 
