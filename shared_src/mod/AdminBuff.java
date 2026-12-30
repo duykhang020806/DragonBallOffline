@@ -43,22 +43,13 @@ public final class AdminBuff {
    }
 
    /** Mở menu admin; false nếu chưa vào game. */
-   public static boolean open(String query) {
+   public static boolean open() {
       if (now() == null) {
          return false;
       }
       buildIndex();
-      BuffScr.show(query);
+      BuffScr.show();
       return true;
-   }
-
-   /** "" = không phải lệnh; "admin" / "item" mở menu, "item tên đồ" tìm luôn. */
-   public static String command(String text) {
-      String s = text == null ? "" : lower(text.trim());
-      if (s.equals("admin") || s.equals("item")) {
-         return " ";
-      }
-      return s.startsWith("item ") ? text.trim().substring(5).trim() : "";
    }
 
    /** Bỏ yêu cầu sức mạnh: dòng 21 = 0 tránh cả mức yêu cầu ghi sẵn trong mẫu đồ. */
@@ -263,15 +254,6 @@ public final class AdminBuff {
    private static String[] extras;
    /** Tên viết liền không khoảng trắng: gõ "goku" ra "Gô Ku". */
    private static String[] solid;
-
-   private static String lower(String s) {
-      StringBuffer b = new StringBuffer(s.length());
-      for (int i = 0; i < s.length(); i++) {
-         char c = s.charAt(i);
-         b.append(c >= 'A' && c <= 'Z' ? (char)(c + 32) : c);
-      }
-      return b.toString();
-   }
 
    /** Bỏ dấu, về chữ thường, ký tự lạ -> khoảng trắng đơn. "Áo Thần-Linh" -> "ao than linh". */
    public static String norm(String s) {

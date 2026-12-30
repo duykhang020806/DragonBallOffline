@@ -108,6 +108,39 @@ public final class GameMod {
       return BuffScr.toast(s);
    }
 
+   // ---------------------------------------------------------------- dòng "Menu cheat" ở tab Chức năng
+
+   private static final String CHEAT_ROW = "Menu cheat";
+
+   /** Thêm dòng mở menu vào đầu tab Chức năng; chỉ có sau khi đã chat xacnhancheat. */
+   public static String[] functionTab(String[] rows) {
+      int[] ids = x2r0.x3u4_aI;
+      if (ids == null || Host.it == null || !Host.it.unlocked()) {
+         return rows;
+      }
+      String[] r = new String[rows.length + 1];
+      r[0] = CHEAT_ROW;
+      System.arraycopy(rows, 0, r, 1, rows.length);
+      // Game tra số thứ tự dòng ra chức năng bằng bảng này, nên phải dời theo
+      int[] n = new int[ids.length + 1];
+      n[0] = -1;
+      System.arraycopy(ids, 0, n, 1, ids.length);
+      x2r0.x3u4_aI = n;
+      return r;
+   }
+
+   /** Bấm một dòng ở tab Chức năng. True = đã mở menu cheat. */
+   public static boolean pickFunction(String row) {
+      if (!CHEAT_ROW.equals(row)) {
+         return false;
+      }
+      x9jw panel = xjcx.x3u4_x9jw;
+      panel.xm61_I = 0;
+      panel.x5e6_V();
+      AdminBuff.open();
+      return true;
+   }
+
    // ---------------------------------------------------------------- đệ tự cộng tiềm năng
 
    /** Lượt cộng kế tiếp: 0 HP, 1 KI, 2 SD. */

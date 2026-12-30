@@ -216,18 +216,12 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
 
    // ---------------------------------------------------------------- mở / đóng
 
-   public static void show(String query) {
+   public static void show() {
       BuffScr s = me;
-      query = query.trim();
       if (s == null) {
          s = new BuffScr();
       }
-      if (query.length() > 0) {
-         s.type = AdminBuff.TYPE_ALL;
-         s.gender = -1;
-         s.tab = LIST;
-      }
-      s.tfItem.x3u4_V(query);
+      s.tfItem.x3u4_V("");
       me = s;
       s.typed.removeAllElements();
       s.seen = 0;

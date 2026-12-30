@@ -602,9 +602,6 @@ public final class AdminMenu {
                     xab6.x3u4("Đã tắt menu cheat đầy đủ");
                 } else if (id == 451) {
                     closeDialogSafe();
-                } else if (id == 470) {
-                    setCheatUnlocked(true);
-                    pendingAdminQuery = "";
                 }
             } catch (Throwable t) {
                 ModLog.logError("AdminMenu.action(" + id + ")", t);
@@ -1193,10 +1190,9 @@ public final class AdminMenu {
             if (Host.it == null) {
                 Host.it = new HostImpl();
             }
-            String query = pendingAdminQuery;
-            if (query != null) {
-                pendingAdminQuery = null;
-                AdminBuff.open(query);
+            if (pendingAdminOpen) {
+                pendingAdminOpen = false;
+                AdminBuff.open();
                 return;
             }
             xvdb menu = (xvdb) fMenu.get(null);
@@ -1219,11 +1215,10 @@ public final class AdminMenu {
                 Object first = items.elementAt(0);
                 if (first instanceof xav5) {
                     String cap = (String) fCmdCaption.get(first);
-                    if ("Mở menu\nAdmin".equals(cap)) return;
+                    if ("Tốc độ game".equals(cap)) return;
                 }
                 if (!isCheatUnlocked()) {
                     xfi1 restricted = new xfi1(CHEAT_MENU_TAG);
-                    restricted.addElement(new xav5("Mở menu\nAdmin", ADMIN_LISTENER, 470, null));
                     restricted.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
                     restricted.addElement(new xav5("Boss", ADMIN_LISTENER, 3, null));
                     restricted.addElement(new xav5("Mini Boss", ADMIN_LISTENER, 4, null));
@@ -1233,7 +1228,7 @@ public final class AdminMenu {
                 }
                 // Menu mới (mod.BuffScr) gom mọi chức năng của menu hack gốc
                 fMenuShow.setBoolean(menu, false);
-                AdminBuff.open("");
+                AdminBuff.open();
                 return;
             }
 
@@ -3516,8 +3511,8 @@ public final class AdminMenu {
         }
     }
 
-    /** Chat "admin" / "item" / "item tên đồ": mở menu mới ở nhịp kế tiếp (chat chạy trên luồng giao diện). */
-    private static volatile String pendingAdminQuery;
+    /** Chat "xacnhancheat": mở menu mới ở nhịp kế tiếp (chat chạy trên luồng giao diện). */
+    private static volatile boolean pendingAdminOpen;
 
     // --- Quick map teleport via chat: m5 -> Map 5, m10 -> Map 10, all maps ---
     public static boolean handleChatMapCommand(String s) {
@@ -3526,19 +3521,13 @@ public final class AdminMenu {
             if (!resolved || mGetChatTf == null || fChatTfShow == null) return false;
             Object chatTf = mGetChatTf.invoke(null);
             if (chatTf == null || !fChatTfShow.getBoolean(chatTf)) return false;
-            String admin = AdminBuff.command(s);
-            if (admin.length() > 0) {
-                setCheatUnlocked(true);
-                pendingAdminQuery = admin.trim();
-                return true;
-            }
-            SmartBotAI.onPlayerChat(s);
             String t = s.trim().toLowerCase();
             if ("xacnhancheat".equals(t)) {
                 setCheatUnlocked(true);
-                xab6.x3u4("Đã mở khóa đầy đủ tính năng cheat!");
+                pendingAdminOpen = true;
                 return true;
             }
+            SmartBotAI.onPlayerChat(s);
             if (t.length() < 2 || t.length() > 5 || t.charAt(0) != 'm') return false;
             for (int i = 1; i < t.length(); i++) {
                 char c = t.charAt(i);

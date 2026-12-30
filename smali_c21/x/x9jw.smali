@@ -359,7 +359,7 @@
 
 .field private xlhk:I
 
-.field private xm61:I
+.field public xm61:I
 
 .field private xma4:I
 
@@ -5219,6 +5219,15 @@
     const/4 v0, 0x0
 
     :goto_13
+    invoke-static {v0}, Lmod/GameMod;->pickFunction(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_cheat
+
+    return-void
+
+    :cond_cheat
     invoke-static {v0}, Lx/x2r0;->xvkd(Ljava/lang/String;)Z
 
     move-result v1

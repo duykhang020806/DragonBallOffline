@@ -119,6 +119,11 @@ def hooks():
     entry("x/x6gh", "xyhq(Lx/xe73;)Z", "    invoke-static {p0}, Lmod/GameMod;->freed(Lx/xe73;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_free\n\n    const/4 v0, 0x0\n\n    return v0\n\n    :cond_free\n", "GameMod;->freed")
     # Mua nhiều ở cửa hàng (hai hàm menu còn lại đều gọi hàm này)
     entry("x/xvdb", "x3u4(Lx/xfi1;)V", "    invoke-static {p1}, Lmod/BuyDlg;->menu(Lx/xfi1;)V\n", "BuyDlg;->menu")
+    # Dòng "Menu cheat" ở đầu tab Chức năng: thêm dòng, rồi bắt lúc bấm
+    line = "    invoke-static {v0}, Lx/x2r0;->x3u4([Ljava/lang/String;)[Ljava/lang/String;\n\n    move-result-object v0\n"
+    swap("x/xukx", "xpwz()V", line, line + "\n    invoke-static {v0}, Lmod/GameMod;->functionTab([Ljava/lang/String;)[Ljava/lang/String;\n\n    move-result-object v0\n")
+    line = "    invoke-static {v0}, Lx/x2r0;->xvkd(Ljava/lang/String;)Z\n"
+    swap("x/x9jw", "x1k0()V", line, "    invoke-static {v0}, Lmod/GameMod;->pickFunction(Ljava/lang/String;)Z\n\n    move-result v1\n\n    if-eqz v1, :cond_cheat\n\n    return-void\n\n    :cond_cheat\n" + line)
     # Việc làm mỗi nhịp
     line = "    invoke-static {}, Lx/xg8h;->xyhq()V\n"
     swap("x/x4jp", None, line, "    invoke-static {}, Lmod/GameMod;->tick()V\n\n" + line)
