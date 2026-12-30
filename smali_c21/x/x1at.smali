@@ -15546,6 +15546,12 @@
 
     if-eqz v1, :cond_cb
 
+    invoke-static {}, Lx/x6uu;->xvkd()Z
+
+    move-result v1
+
+    if-nez v1, :cond_cb
+
     sget-boolean v1, Lx/xjcx;->xv4z:Z
 
     if-eqz v1, :cond_cb
@@ -15607,6 +15613,12 @@
     move-result v1
 
     if-eqz v1, :cond_111
+
+    invoke-static {}, Lx/x6uu;->xvkd()Z
+
+    move-result v1
+
+    if-nez v1, :cond_111
 
     sput v3, Lx/xqfu;->x7p7:I
 

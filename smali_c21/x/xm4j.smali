@@ -16603,13 +16603,30 @@
 
     const/16 v14, 0xa3
 
-    if-ne v13, v14, :cond_9b
+    if-ne v13, v14, :cond_chk_sb
 
     invoke-static {}, Lmod/AdminMenu;->isChilledBossAlive()Z
 
     move-result v13
 
     if-nez v13, :cond_55
+
+    goto :goto_9b
+
+    :cond_chk_sb
+    iget v13, v12, Lx/xzs3;->x004:I
+
+    const v14, -0x1416a
+
+    if-ne v13, v14, :cond_9b
+
+    iget v13, v12, Lx/xzs3;->xz82:I
+
+    invoke-static {v13}, Lx/xm4j;->x_sb_slot_at_map(I)I
+
+    move-result v13
+
+    if-gez v13, :cond_55
 
     goto :goto_9b
 
@@ -30586,9 +30603,210 @@
     goto/16 :goto_2
 .end method
 
+.method private static x_reg_lan_bosses()V
+    .registers 16
+
+    sget-object v0, Lx/xm4j;->x3u4:[Lx/xzs3;
+
+    if-nez v0, :cond_rlb_ok
+
+    return-void
+
+    :cond_rlb_ok
+    sget v15, Lx/xm4j;->x7p7:I
+
+    array-length v1, v0
+
+    add-int/lit8 v1, v1, -0x2
+
+    if-gt v15, v1, :cond_rlb_done
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x1
+
+    const/16 v3, -0x39e
+
+    const/4 v4, 0x0
+
+    const/16 v5, 0xa3
+
+    const/4 v6, 0x2
+
+    const-string v7, "Chilled"
+
+    const/16 v8, 0x400
+
+    const/16 v9, 0x401
+
+    const/16 v10, 0x402
+
+    const-wide/32 v11, 0x8f0d180
+
+    const v13, 0x88b8
+
+    const/16 v14, 0x324
+
+    new-instance v0, Lx/xzs3;
+
+    invoke-direct/range {v0 .. v14}, Lx/xzs3;-><init>(IIIIIILjava/lang/String;IIIJII)V
+
+    iput v15, v0, Lx/xzs3;->x3u4:I
+
+    iput-wide v11, v0, Lx/xzs3;->xf2c:J
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lx/xzs3;->xfxq:Z
+
+    iput-boolean v1, v0, Lx/xzs3;->xe1a:Z
+
+    const-wide v1, 0x7fffffffffffffffL
+
+    iput-wide v1, v0, Lx/xzs3;->x8mt:J
+
+    sget-object v1, Lx/xm4j;->x3u4:[Lx/xzs3;
+
+    aput-object v0, v1, v15
+
+    add-int/lit8 v15, v15, 0x1
+
+    sput v15, Lx/xm4j;->x7p7:I
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x1
+
+    const/16 v3, -0x39d
+
+    const/4 v4, 0x0
+
+    const/16 v5, 0xb3
+
+    const/4 v6, 0x2
+
+    const-string v7, "Baby"
+
+    const/16 v8, 0x6b3
+
+    const/16 v9, 0x6b4
+
+    const/16 v10, 0x6b5
+
+    const-wide/32 v11, 0xbebc200
+
+    const v13, 0xc350
+
+    const/16 v14, 0x348
+
+    new-instance v0, Lx/xzs3;
+
+    invoke-direct/range {v0 .. v14}, Lx/xzs3;-><init>(IIIIIILjava/lang/String;IIIJII)V
+
+    iput v15, v0, Lx/xzs3;->x3u4:I
+
+    iput-wide v11, v0, Lx/xzs3;->xf2c:J
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, v0, Lx/xzs3;->xfxq:Z
+
+    iput-boolean v1, v0, Lx/xzs3;->xe1a:Z
+
+    const-wide v1, 0x7fffffffffffffffL
+
+    iput-wide v1, v0, Lx/xzs3;->x8mt:J
+
+    sget-object v1, Lx/xm4j;->x3u4:[Lx/xzs3;
+
+    aput-object v0, v1, v15
+
+    add-int/lit8 v15, v15, 0x1
+
+    sput v15, Lx/xm4j;->x7p7:I
+
+    :cond_rlb_done
+    return-void
+.end method
+
+.method private static x_sb_slot_at_map(I)I
+    .registers 7
+
+    sget-object v0, Lx/xm4j;->xvkd:[I
+
+    sget-object v1, Lx/xm4j;->x3u4:[B
+
+    sget-object v2, Lx/xm4j;->xvkd:[B
+
+    const/4 v3, -0x1
+
+    if-eqz v0, :cond_sb_ret
+
+    if-eqz v1, :cond_sb_ret
+
+    if-nez v2, :cond_sb_loop_init
+
+    return v3
+
+    :cond_sb_loop_init
+    const/4 v4, 0x0
+
+    :goto_sb_loop
+    array-length v5, v0
+
+    if-lt v4, v5, :cond_sb_check
+
+    return v3
+
+    :cond_sb_check
+    aget v5, v0, v4
+
+    if-ne v5, p0, :cond_sb_next
+
+    array-length v5, v1
+
+    if-ge v4, v5, :cond_sb_next
+
+    array-length v5, v2
+
+    if-ge v4, v5, :cond_sb_next
+
+    aget-byte v5, v1, v4
+
+    if-eqz v5, :cond_sb_next
+
+    aget-byte v5, v2, v4
+
+    const/4 v3, 0x2
+
+    if-ne v5, v3, :cond_sb_next_rst
+
+    return v4
+
+    :cond_sb_next_rst
+    const/4 v3, -0x1
+
+    :cond_sb_next
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_sb_loop
+
+    :cond_sb_ret
+    return v3
+.end method
+
 .method private static x_sb2()V
     .registers 11
 
+    invoke-static {}, Lx/x391;->xyhq()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_sb2_go
+
+    return-void
+
+    :cond_sb2_go
     sget-object v0, Lx/xm4j;->x3u4:[B
 
     sget-object v1, Lx/xm4j;->xvkd:[B
@@ -31348,7 +31566,18 @@
     :cond_bh_cumber
     const/16 v1, 0x9b
 
-    if-ne p0, v1, :cond_bh_end
+    if-ne p0, v1, :cond_bh_sb
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_bh_sb
+    invoke-static {p0}, Lx/xm4j;->x_sb_slot_at_map(I)I
+
+    move-result v1
+
+    if-ltz v1, :cond_bh_end
 
     const/4 v0, 0x1
 
@@ -35685,9 +35914,19 @@
 .end method
 
 .method private static x3u4(Lx/xzs3;)Z
-    .registers 2
+    .registers 3
 
     if-eqz p0, :cond_2a
+
+    iget v0, p0, Lx/xzs3;->x004:I
+
+    const/16 v1, -0x39d
+
+    if-eq v0, v1, :cond_28
+
+    const/16 v1, -0x39e
+
+    if-eq v0, v1, :cond_28
 
     iget v0, p0, Lx/xzs3;->xt2k:I
 
@@ -47785,6 +48024,8 @@
     :goto_32d
     invoke-static {v0}, Lx/xm4j;->x652(Lx/xzs3;)V
 
+    invoke-static {}, Lx/xm4j;->x_sb2()V
+
     return-void
 
     :cond_331
@@ -52535,6 +52776,12 @@
     aget-byte v3, v3, v0
 
     if-eqz v3, :cond_39
+
+    sget-object v3, Lx/xm4j;->x3u4:[B
+
+    aget-byte v3, v3, v0
+
+    if-nez v3, :cond_39
 
     sget-object v3, Lx/xm4j;->xvkd:[B
 
@@ -59130,6 +59377,10 @@
 
     if-ne v0, v1, :cond_446
 
+    invoke-static {}, Lx/xm4j;->x_reg_lan_bosses()V
+
+    invoke-static {}, Lx/xm4j;->x_sb2()V
+
     return-void
 
     :cond_446
@@ -61195,6 +61446,19 @@
     return v2
 
     :cond_cumber_skip
+    invoke-static {p0}, Lx/xm4j;->x_sb_slot_at_map(I)I
+
+    move-result v2
+
+    if-ltz v2, :cond_sb_skip
+
+    const v3, 0x1416a
+
+    add-int/2addr v2, v3
+
+    return v2
+
+    :cond_sb_skip
     const/4 v2, 0x0
 
     :goto_b

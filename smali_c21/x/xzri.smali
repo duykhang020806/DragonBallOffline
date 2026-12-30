@@ -2220,6 +2220,8 @@
 
     invoke-static {v5}, Lx/xv9c;->x3u4(Lx/xe73;)V
 
+    invoke-static {v5, p0}, Lmod/AdminMenu;->applyFreeShopCostumeBuy(Ljava/lang/Object;I)Z
+
     :cond_5c
     invoke-static {v5}, Lx/x6gh;->x3u4(Lx/xe73;)Z
 
@@ -5212,6 +5214,12 @@
     goto :goto_15e
 
     :cond_15c
+    invoke-static {v9, v7}, Lmod/AdminMenu;->applyFreeShopCostumePreview(Ljava/lang/Object;I)Z
+
+    move-result v7
+
+    if-nez v7, :cond_160
+
     new-array v7, v5, [Lx/x5x9;
 
     :goto_15e
