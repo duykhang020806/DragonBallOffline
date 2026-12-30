@@ -7,6 +7,8 @@ scripts\build_ipa.ps1 -JavaHome <JDK 17> -Apk <APK của game>  # -> build\NgocR
 
 Cần JDK 17, Maven (lần đầu), Python + Pillow, và LLVM cho Windows (cách giải nén ghi ở đầu `build_ipa.ps1`). Không cần Mac hay Xcode.
 
+Hoặc để GitHub build: tab Actions, chạy workflow "Build J2ME JAR + iOS IPA", tải `NgocRongOffline-iOS`.
+
 IPA chưa ký: cài bằng Sideloadly hoặc AltStore, iOS 15 trở lên. Save nằm trong `Documents/save` của app. Chưa có chơi mạng LAN.
 
 ## Cách hoạt động
