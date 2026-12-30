@@ -13,7 +13,7 @@
 
 .field private static x3u4:Lx/x7cd;
 
-.field private static x3u4:Z
+.field public static x3u4:Z
 
 .field private static final x3u4:[I
 
@@ -27,13 +27,13 @@
 
 .field private static xv4z:[I
 
-.field private static xvkd:I
+.field public static xvkd:I
 
 .field private static xvkd:J
 
 .field private static final xvkd:[I
 
-.field private static final xvkd:[[I
+.field public static final xvkd:[[I
 
 .field private static xyhq:I
 
@@ -2806,7 +2806,7 @@
     return v0
 .end method
 
-.method private static x102(I)I
+.method public static x102(I)I
     .registers 4
 
     const/4 v0, 0x0
@@ -3529,7 +3529,7 @@
     return v0
 .end method
 
-.method static x3u4(I)I
+.method public static x3u4(I)I
     .registers 1
 
     sparse-switch p0, :sswitch_data_1a
@@ -7292,7 +7292,7 @@
     return v0
 .end method
 
-.method private static x3u4(Lx/xe73;I)Z
+.method public static x3u4(Lx/xe73;I)Z
     .registers 7
 
     const/4 v0, 0x0
@@ -8925,7 +8925,7 @@
     goto :goto_2
 .end method
 
-.method private static x3u4(II)[Ljava/lang/String;
+.method public static x3u4(II)[Ljava/lang/String;
     .registers 8
 
     const/4 v0, 0x0
@@ -9847,7 +9847,7 @@
     goto :goto_7
 .end method
 
-.method private static xjjj(I)Z
+.method public static xjjj(I)Z
     .registers 2
 
     const/16 v0, 0x125
@@ -9877,7 +9877,7 @@
     return p0
 .end method
 
-.method private static xmrf(I)Z
+.method public static xmrf(I)Z
     .registers 3
 
     const/4 v0, 0x1
@@ -10044,7 +10044,7 @@
     return-void
 .end method
 
-.method private static xv4z(I)Z
+.method public static xv4z(I)Z
     .registers 2
 
     invoke-static {}, Lx/x15f;->x3u4()Lx/x15f;
@@ -10533,7 +10533,7 @@
     goto :goto_2
 .end method
 
-.method private static xvkd(II)Lx/xe73;
+.method public static xvkd(II)Lx/xe73;
     .registers 8
 
     const/4 v0, 0x1
@@ -12518,7 +12518,7 @@
     goto :goto_11
 .end method
 
-.method private static xvkd(Lx/xe73;I)Z
+.method public static xvkd(Lx/xe73;I)Z
     .registers 5
 
     invoke-static {p1}, Lx/xzri;->xvkd(I)[I
@@ -14442,7 +14442,7 @@
     return v0
 .end method
 
-.method private static xyhq(Lx/xe73;I)Z
+.method public static xyhq(Lx/xe73;I)Z
     .registers 4
 
     const/4 v0, 0x0

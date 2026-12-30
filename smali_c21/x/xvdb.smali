@@ -1000,6 +1000,8 @@
 .method public final x3u4(Lx/xfi1;)V
     .registers 9
 
+    invoke-static {p1}, Lmod/BuyDlg;->menu(Lx/xfi1;)V
+
     iget-boolean v0, p0, Lx/xvdb;->x3u4:Z
 
     if-nez v0, :cond_11b

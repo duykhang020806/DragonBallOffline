@@ -82,7 +82,7 @@ public final class AdminMenu {
     private static final Vector bossCheatCmds = new Vector();
     private static final Vector miscCmds = new Vector();
 
-    private static final String[] PET_TYPE_NAMES = {
+    static final String[] PET_TYPE_NAMES = {
         "Đệ tử thường",
         "Mabư",
         "Uub",
@@ -577,6 +577,14 @@ public final class AdminMenu {
             syncBabyBoss();
             syncChilledBoss();
             processPendingMapTeleport();
+            if (Host.it == null) {
+                Host.it = new HostImpl();
+            }
+            if (pendingAdminOpen) {
+                pendingAdminOpen = false;
+                AdminBuff.open();
+                return;
+            }
             xvdb menu = XAccess.getMenu();
             if (menu == null) return;
 
@@ -597,7 +605,7 @@ public final class AdminMenu {
                 Object first = items.elementAt(0);
                 if (first instanceof xav5) {
                     String cap = (String) XAccess.getCmdCaption(first);
-                    if (ADMIN_LABEL.equals(cap) || "Tốc độ game".equals(cap)) return;
+                    if ("Tốc độ game".equals(cap)) return;
                 }
                 if (!isCheatUnlocked()) {
                     xfi1 restricted = new xfi1(CHEAT_MENU_TAG);
@@ -608,78 +616,9 @@ public final class AdminMenu {
                     menu.x3u4(restricted);
                     return;
                 }
-                tnsmCmds.removeAllElements();
-                taskCmds.removeAllElements();
-                bossCheatCmds.removeAllElements();
-                miscCmds.removeAllElements();
-                xfi1 rebuilt = new xfi1(CHEAT_MENU_TAG);
-                rebuilt.addElement(new xav5(ADMIN_LABEL, ADMIN_LISTENER, 50, null));
-                boolean addedTnsm = false;
-                boolean addedTask = false;
-                boolean addedBoss = false;
-                boolean addedMisc = false;
-                boolean addedSpeed = false;
-                for (int i = 0; i < items.size(); i++) {
-                    Object el = items.elementAt(i);
-                    if (el instanceof xav5) {
-                        xav5 cmd = (xav5) el;
-                        String cap = (String) XAccess.getCmdCaption(cmd);
-                        if (isTnsmCommand(cap)) {
-                            tnsmCmds.addElement(cmd);
-                            if (!addedTnsm) {
-                                rebuilt.addElement(new xav5("Menu TNSM", ADMIN_LISTENER, 7, null));
-                                addedTnsm = true;
-                            }
-                            continue;
-                        }
-                        if (isTaskCommand(cap)) {
-                            taskCmds.addElement(cmd);
-                            if (!addedTask) {
-                                rebuilt.addElement(new xav5("Nhiệm vụ", ADMIN_LISTENER, 8, null));
-                                addedTask = true;
-                            }
-                            continue;
-                        }
-                        if (isBossCheatCommand(cap)) {
-                            // Replace "Xem lịch world boss" with Admin's Boss list panel inside grouped Boss menu
-                            if (!isWorldBossScheduleCommand(cap)) {
-                                bossCheatCmds.addElement(cmd);
-                            }
-                            if (!addedBoss) {
-                                rebuilt.addElement(new xav5("Boss", ADMIN_LISTENER, 9, null));
-                                addedBoss = true;
-                            }
-                            continue;
-                        }
-                        if (isMiscCheatCommand(cap)) {
-                            // Replace "Nhận đệ tử" with Admin's 5-pet selector + warning popup
-                            if (isReceivePetCommand(cap)) {
-                                miscCmds.addElement(new xav5("Nhận đệ tử", ADMIN_LISTENER, 2, null));
-                            } else {
-                                miscCmds.addElement(cmd);
-                            }
-                            if (!addedMisc) {
-                                rebuilt.addElement(new xav5("Linh tinh", ADMIN_LISTENER, 10, null));
-                                addedMisc = true;
-                                if (!addedSpeed) {
-                                    rebuilt.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
-                                    addedSpeed = true;
-                                }
-                            }
-                            continue;
-                        }
-                        if (isFreeShopCommand(cap) && !addedSpeed) {
-                            rebuilt.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
-                            addedSpeed = true;
-                        }
-                    }
-                    rebuilt.addElement(el);
-                }
-                if (!addedSpeed) {
-                    rebuilt.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
-                }
+                // Menu mới (mod.BuffScr) gom mọi chức năng của menu hack gốc
                 XAccess.setMenuShow(menu, false);
-                menu.x3u4(rebuilt);
+                AdminBuff.open();
                 return;
             }
 
@@ -906,7 +845,7 @@ public final class AdminMenu {
         return -1;
     }
 
-    private static void openOsinNativeShop() throws Exception {
+    static void openOsinNativeShop() throws Exception {
         if (false || false || false || false
                 || false || false || false
                 || false || false) {
@@ -1545,7 +1484,7 @@ public final class AdminMenu {
         } catch (Throwable ignored) {}
     }
 
-    private static void openLyTieuNuongMenu() throws Exception {
+    static void openLyTieuNuongMenu() throws Exception {
         xvdb menu = XAccess.getMenu();
         if (menu == null) return;
         xfi1 items = new xfi1("ltn_base");
@@ -1558,7 +1497,7 @@ public final class AdminMenu {
         showWarningPopup("|0|Mini game Lý Tiểu Nương!\nChọn trò chơi bên dưới.");
     }
 
-    private static void openLtnKbbBetMenu() throws Exception {
+    static void openLtnKbbBetMenu() throws Exception {
         xvdb menu = XAccess.getMenu();
         if (menu == null) return;
         xfi1 items = new xfi1("ltn_kbb_bet");
@@ -1618,7 +1557,7 @@ public final class AdminMenu {
         openLtnKbbPlayMenu(msg);
     }
 
-    private static void openLtnLuckyNumForm() throws Exception {
+    static void openLtnLuckyNumForm() throws Exception {
         if (false || false || false) {
             xab6.x3u4("Không mở được giao diện chọn số");
             return;
@@ -1687,7 +1626,7 @@ public final class AdminMenu {
         }
     }
 
-    private static void openLtnChonAiDayMenu() throws Exception {
+    static void openLtnChonAiDayMenu() throws Exception {
         xvdb menu = XAccess.getMenu();
         if (menu == null) return;
         xfi1 items = new xfi1("ltn_cad");
@@ -1770,7 +1709,7 @@ public final class AdminMenu {
         menu.x3u4(items);
     }
 
-    private static void giveDragonBalls() throws Exception {
+    static void giveDragonBalls() throws Exception {
         Object save = XAccess.callGetSave();
         if (save == null) return;
         Object player = XAccess.getSavePlayer(save);
@@ -2099,7 +2038,7 @@ public final class AdminMenu {
         return false;
     }
 
-    private static void givePetByType(int petType) throws Exception {
+    static void givePetByType(int petType) throws Exception {
         if (petType < 0 || petType >= PET_TYPE_NAMES.length) return;
         Object save = true ? XAccess.callGetSave() : null;
         Object player = (save != null) ? XAccess.getSavePlayer(save) : null;
@@ -2160,7 +2099,7 @@ public final class AdminMenu {
         return false;
     }
 
-    private static String getMapName(int mapId) {
+    static String getMapName(int mapId) {
         if (mapId < 0) return "Chưa xuất hiện";
         try {
             if (true) {
@@ -2429,17 +2368,67 @@ public final class AdminMenu {
         }
     }
 
-    private static void openBossListPanel(String title, int miniIdx) throws Exception {
+    static void openBossListPanel(String title, int miniIdx) throws Exception {
         lastBossTitle = title;
         lastBossMiniIdx = miniIdx;
-        if (true) {
-            try { XAccess.callBossEnsureInit(); } catch (Throwable ignored) {}
-        }
         Object panel = XAccess.getPanel();
         if (panel == null) return;
         xfi1 topVec = (xfi1) XAccess.getPanelTopVec(panel);
         if (topVec == null) return;
         topVec.removeAllElements();
+
+        Vector kept = listBosses(miniIdx);
+
+        int rank = 1;
+        int logged = 0;
+
+        for (int idx = 0; idx < kept.size(); idx++) {
+            BossEntry e = (BossEntry) kept.elementAt(idx);
+            if (logged < 16) {
+                ModLog.log("Boss row: " + e.name + " slot=" + e.slot
+                        + " alive=" + e.alive + " canSpawn=" + e.canSpawn
+                        + " liveChar=" + e.hasLiveChar
+                        + " map=" + e.mapId + " rawMap=" + e.rawMapId
+                        + " hp=" + e.hp + "/" + e.maxHp);
+                logged++;
+            }
+
+            // REST means DIE per user spec; exact parity with src-25-06 BossManager ("=))" when not spawned)
+            String mapStr = e.alive ? getMapName(e.mapId) : "=))";
+            String info = e.alive ? mapStr : "DIE";
+            String info2 = e.alive
+                    ? ("Còn sống - HP: " + formatHp(e.hp) + " / " + formatHp(e.maxHp))
+                    : "=))";
+
+            int topId = BOSS_ID_OFFSET + e.index;
+
+            Object row = XAccess.newXorn();
+            XAccess.setTopRank(row, rank++);
+            XAccess.setTopId(row, topId);
+            XAccess.setTopHead(row, e.head);
+            XAccess.setTopHeadIcon(row, -1);
+            if (true) XAccess.setTopBody(row, (short) e.body);
+            if (true) XAccess.setTopLeg(row, (short) e.leg);
+            XAccess.setTopName(row, e.name);
+            XAccess.setTopInfo(row, info);
+            XAccess.setTopInfo2(row, info2);
+
+            topVec.addElement(row);
+        }
+
+        if (topVec.isEmpty()) {
+            xab6.x3u4("Chưa có dữ liệu boss trong nhóm này");
+            return;
+        }
+
+        XAccess.setPanelTitle(panel, title);
+        XAccess.callPanelSetTop(panel, (byte) 0);
+        XAccess.callPanelShow(panel);
+    }
+
+    /** Boss trong nhóm, đã gộp dạng và sắp thứ tự; dùng chung cho bảng boss gốc và menu mới. */
+    static Vector listBosses(int miniIdx) throws Exception {
+        try { XAccess.callBossEnsureInit(); } catch (Throwable ignored) {}
         bossTargets.clear();
 
         Object savePlayer = getSavePlayer();
@@ -2536,53 +2525,24 @@ public final class AdminMenu {
             }
         }
 
-        int rank = 1;
-        int logged = 0;
-
         for (int idx = 0; idx < kept.size(); idx++) {
             BossEntry e = (BossEntry) kept.elementAt(idx);
-            if (logged < 16) {
-                ModLog.log("Boss row: " + e.name + " slot=" + e.slot
-                        + " alive=" + e.alive + " canSpawn=" + e.canSpawn
-                        + " liveChar=" + e.hasLiveChar
-                        + " map=" + e.mapId + " rawMap=" + e.rawMapId
-                        + " hp=" + e.hp + "/" + e.maxHp);
-                logged++;
-            }
-
-            // REST means DIE per user spec; exact parity with src-25-06 BossManager ("=))" when not spawned)
-            String mapStr = e.alive ? getMapName(e.mapId) : "=))";
-            String info = e.alive ? mapStr : "DIE";
-            String info2 = e.alive
-                    ? ("Còn sống - HP: " + formatHp(e.hp) + " / " + formatHp(e.maxHp))
-                    : "=))";
-
-            int topId = BOSS_ID_OFFSET + e.index;
-            BossTarget bt = new BossTarget(e.bossObj, e.name, mapStr, e.mapId, e.tx, e.ty, e.hp, e.maxHp, e.alive);
-
-            Object row = XAccess.newXorn();
-            XAccess.setTopRank(row, rank++);
-            XAccess.setTopId(row, topId);
-            XAccess.setTopHead(row, e.head);
-            XAccess.setTopHeadIcon(row, -1);
-            if (true) XAccess.setTopBody(row, (short) e.body);
-            if (true) XAccess.setTopLeg(row, (short) e.leg);
-            XAccess.setTopName(row, e.name);
-            XAccess.setTopInfo(row, info);
-            XAccess.setTopInfo2(row, info2);
-
-            bossTargets.put(new Integer(topId), bt);
-            topVec.addElement(row);
+            bossTargets.put(new Integer(BOSS_ID_OFFSET + e.index), new BossTarget(e.bossObj, e.name,
+                    e.alive ? getMapName(e.mapId) : "=))", e.mapId, e.tx, e.ty, e.hp, e.maxHp, e.alive));
         }
+        return kept;
+    }
 
-        if (topVec.isEmpty()) {
-            xab6.x3u4("Chưa có dữ liệu boss trong nhóm này");
-            return;
+    /** Boss trong nhóm cho menu mới (mod.BossRow). */
+    static Vector bossRows(int miniIdx) throws Exception {
+        Vector kept = listBosses(miniIdx);
+        Vector rows = new Vector();
+        for (int idx = 0; idx < kept.size(); idx++) {
+            BossEntry e = (BossEntry) kept.elementAt(idx);
+            rows.addElement(new BossRow(BOSS_ID_OFFSET + e.index, e.name, e.alive ? getMapName(e.mapId) : "",
+                    e.hp, e.maxHp, e.alive));
         }
-
-        XAccess.setPanelTitle(panel, title);
-        XAccess.callPanelSetTop(panel, (byte) 0);
-        XAccess.callPanelShow(panel);
+        return rows;
     }
 
     private static boolean isValidPart(Object[] parts, int id) {
@@ -2599,7 +2559,7 @@ public final class AdminMenu {
         return true;
     }
 
-    private static void teleportToBoss(int topId) {
+    static void teleportToBoss(int topId) {
         try {
             if (!isCheatUnlocked()) {
                 xab6.x3u4("Hãy tự di chuyển đến đấy!");
@@ -2893,6 +2853,9 @@ public final class AdminMenu {
         }
     }
 
+    /** Chat "xacnhancheat": mở menu mới ở nhịp kế tiếp (chat chạy trên luồng giao diện). */
+    private static volatile boolean pendingAdminOpen;
+
     // --- Quick map teleport via chat: m5 -> Map 5, m10 -> Map 10, all maps ---
     public static boolean handleChatMapCommand(String s) {
         if (s == null) return false;
@@ -2900,13 +2863,13 @@ public final class AdminMenu {
             if ( false || false) return false;
             Object chatTf = XAccess.callGetChatTf();
             if (chatTf == null || !XAccess.getChatTfShow(chatTf)) return false;
-            SmartBotAI.onPlayerChat(s);
             String t = s.trim().toLowerCase();
             if ("xacnhancheat".equals(t)) {
                 setCheatUnlocked(true);
-                xab6.x3u4("Đã mở khóa đầy đủ tính năng cheat!");
+                pendingAdminOpen = true;
                 return true;
             }
+            SmartBotAI.onPlayerChat(s);
             if (t.length() < 2 || t.length() > 5 || t.charAt(0) != 'm') return false;
             for (int i = 1; i < t.length(); i++) {
                 char c = t.charAt(i);
@@ -3028,6 +2991,57 @@ public final class AdminMenu {
     public static boolean isCheatUnlocked() {
         loadRmsPrefs();
         return cheatUnlockedFallback;
+    }
+
+    private static final int[] DODGE_CHAR_IDS = new int[32];
+    private static final long[] DODGE_LAST_AT = new long[32];
+    private static int dodgeRingIdx = 0;
+
+    public static void sayDodgeMiss(Object targetChar) {
+        if (targetChar == null) return;
+        try {
+            int st = XAccess.getCharStatus(targetChar);
+            if (st == 14 || st == 5) return;
+            if (XAccess.getCharHp(targetChar) <= 0L) return;
+            int cid = XAccess.getCharId(targetChar);
+            long now = System.currentTimeMillis();
+            for (int i = 0; i < DODGE_CHAR_IDS.length; i++) {
+                if (DODGE_CHAR_IDS[i] == cid) {
+                    if (now - DODGE_LAST_AT[i] < 750L) return;
+                    DODGE_LAST_AT[i] = now;
+                    XAccess.callCharChat(targetChar, "Xí hụt");
+                    return;
+                }
+            }
+            DODGE_CHAR_IDS[dodgeRingIdx] = cid;
+            DODGE_LAST_AT[dodgeRingIdx] = now;
+            dodgeRingIdx = (dodgeRingIdx + 1) % DODGE_CHAR_IDS.length;
+            XAccess.callCharChat(targetChar, "Xí hụt");
+        } catch (Throwable ignored) {}
+    }
+
+    public static void sayLocalDodgeMiss() {
+        try {
+            Object me = XAccess.callGetMyChar();
+            if (me != null) sayDodgeMiss(me);
+        } catch (Throwable ignored) {}
+    }
+
+    public static void sayReviveThanks(Object revivedChar, Object casterChar) {
+        if (revivedChar == null || casterChar == null || revivedChar == casterChar) return;
+        try {
+            String name = (String) XAccess.getCharName(casterChar);
+            if (name == null || name.length() == 0) return;
+            XAccess.callCharChat(revivedChar, "Cảm ơn " + name + " đã cứu mình");
+        } catch (Throwable ignored) {}
+    }
+
+    public static boolean applyFreeShopCostumePreview(Object xo5j, int itemId) {
+        return false;
+    }
+
+    public static boolean applyFreeShopCostumeBuy(Object xe73, int itemId) {
+        return false;
     }
 
     public static void setCheatUnlocked(boolean unlocked) {

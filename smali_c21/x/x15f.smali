@@ -7,11 +7,11 @@
 
 
 # instance fields
-.field private x004:Z
+.field public x004:Z
 
 .field private x3u4:B
 
-.field private x3u4:I
+.field public x3u4:I
 
 .field private x3u4:J
 
