@@ -69,7 +69,7 @@ final class Tools {
 
    private static final int[] MAIN = {BAG, CLEAN, OUTFIT, UP_ME, UP_PET, RATE, MONEY, MAP, G_BOSS, G_QUEST, G_PET, G_ME, DUNGEON, G_SHOP, G_BOT, SAVE, LOCK};
    private static final int[][] GROUPS = {
-      {Q_BOSS, WORLD, MINI, CALL_WORLD, CALL_MINI, SCHEDULE, NAMEK},
+      {Q_BOSS, WORLD, CALL_WORLD, MINI, CALL_MINI, SCHEDULE, NAMEK},
       {Q_GO, Q_STEP, Q_SKIP, Q_PICK, Q_DAILY},
       {P_STAT, P_SKILL, P_LIMIT, P_TELL, P_GET},
       {M_LIMIT, M_HEAL, M_GOD, M_HIT, M_ULTI, M_FLASK},
@@ -86,17 +86,17 @@ final class Tools {
          case UP_ME: return r("Nâng cả bộ đang mặc", 555, "nang cap sao ep da do cua toi");
          case UP_PET: return r("Nâng cả bộ của đệ tử", 561, "nang cap sao ep da do de");
          case RATE: return r("Hệ số, tốc độ game", 671, "tnsm x1000 nhan exp vang roi do dap do pha le ti le speed nhanh");
-         case MONEY: return r("Vàng, ngọc, TNSM", 457, "them tien hong ngoc cong suc manh tiem nang de tu");
+         case MONEY: return r("Vàng, ngọc, TNSM", 457, "them tien cong suc manh tiem nang de tu");
          case MAP: return r("Dịch chuyển tới map", 193, "teleport bay ban do");
          case SAVE: return r("Sao lưu nhân vật", 400, "backup khoi phuc save");
          case LOCK: return r("Tắt menu hack", 12, "khoa cheat");
-         case DUNGEON: return r("Mở phó bản", 441, "dungeon key ma bu 12h 14h namec hirudegarn");
+         case DUNGEON: return r("Mở phó bản", 568, "dungeon key ma bu 12h 14h namec hirudegarn");
          case Q_BOSS: return r("Tới boss của nhiệm vụ", 441, "tim boss");
          case WORLD: return r("Boss thế giới", 441, "danh sach tim boss dich chuyen");
          case MINI: return r("Mini boss", 441, "danh sach tim boss dich chuyen");
          case CALL_WORLD: return r("Gọi boss thế giới", 441, "spawn trieu hoi fide vang");
          case CALL_MINI: return r("Gọi mini boss tới đây", 441, "spawn trieu hoi");
-         case SCHEDULE: return r("Lịch boss hôm nay", 441, "gio ra boss");
+         case SCHEDULE: return r("Lịch boss hôm nay", 187, "gio ra boss");
          case NAMEK: return r("Gọi rồng thần Namếc", 14, "uoc rong than");
          case Q_GO: return r("Đến chỗ làm nhiệm vụ", 193, "dich chuyen map nv");
          case Q_STEP: return r("Xong bước nhiệm vụ này", 12, "skip buoc nv");
@@ -184,6 +184,23 @@ final class Tools {
 
    static int icon(int k) {
       return ((Integer)row(k)[1]).intValue();
+   }
+
+   /** ID ảnh SmallImage trực tiếp (đầu boss); -1 để dùng icon(k). */
+   static int rawIcon(int k) {
+      switch (k) {
+         case G_BOSS:
+         case WORLD:
+            return AdminBuff.headIcon(255); // Dr.Kôrê
+         case CALL_WORLD:
+            return AdminBuff.headIcon(168); // TDST Số 4
+         case MINI:
+            return AdminBuff.headIcon(201); // Ăn Trộm
+         case CALL_MINI:
+            return AdminBuff.headIcon(400); // Ở Dơ
+         default:
+            return -1;
+      }
    }
 
    private static String on(boolean b) {

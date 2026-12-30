@@ -41,6 +41,10 @@ public final class BossPage extends Page {
       return i == 0 ? 441 : 12;
    }
 
+   public int rawIcon(int i) {
+      return i == 0 ? -1 : AdminBuff.headIcon(this.row(i).head);
+   }
+
    public String name(int i) {
       return i == 0 ? "Mở bảng boss có hình" : this.row(i).name;
    }

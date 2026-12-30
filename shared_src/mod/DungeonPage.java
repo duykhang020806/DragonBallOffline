@@ -18,7 +18,7 @@ public final class DungeonPage extends Page {
    }
 
    public int icon(int i) {
-      return i == 2 ? 14 : 441;
+      return i == 2 ? 14 : 568;
    }
 
    public String name(int i) {

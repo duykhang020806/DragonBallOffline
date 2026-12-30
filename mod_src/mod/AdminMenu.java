@@ -2851,7 +2851,7 @@ public final class AdminMenu {
         if (s.equals("bojack") || s.equals("super bojack") || s.equals("siêu bojack")) return "bojack";
         if (s.equals("cumber") || s.equals("super cumber")) return "cumber";
         if (s.equals("chilled") || s.equals("chilled 2")) return "chilled";
-        if (s.equals("baby") || s.equals("super baby") || s.equals("super baby 2")) return "baby";
+        if (s.equals("baby") || s.equals("super baby") || s.equals("super baby 2") || s.equals("baby khỉ")) return "baby";
         if (s.startsWith("black goku") || s.startsWith("super black goku")) return "black goku";
         if (s.startsWith("fide vàng")) return "fide vàng";
         return s;
@@ -3208,7 +3208,7 @@ public final class AdminMenu {
         for (int idx = 0; idx < kept.size(); idx++) {
             BossEntry e = kept.get(idx);
             rows.addElement(new BossRow(BOSS_ID_OFFSET + e.index, e.name, e.alive ? getMapName(e.mapId) : "",
-                    e.hp, e.maxHp, e.alive));
+                    e.hp, e.maxHp, e.alive, e.head, e.body, e.leg));
         }
         return rows;
     }
@@ -4452,7 +4452,6 @@ public final class AdminMenu {
         if (babyTick % 10 != 0) return;
         try {
             ensureBabyBossRegistered();
-            if (isLanClient()) return;
             if (isLanClient()) return;
             if (babyXzs3 == null || mBossSpawnChar == null || fMapIdStatic == null || fMapChars == null) return;
             long now = getGameNow();

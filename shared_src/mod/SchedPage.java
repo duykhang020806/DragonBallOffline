@@ -6,6 +6,7 @@ import x.*;
 /** Lịch boss thế giới trong ngày, chỉ hiện khung giờ có boss. */
 public final class SchedPage extends Page {
    private Vector rows = new Vector();
+   private Vector bossRows = new Vector();
    private long at;
 
    public String title() {
@@ -18,6 +19,7 @@ public final class SchedPage extends Page {
          return;
       }
       this.at = now;
+      this.bossRows = Host.it.bosses(Host.WORLD);
       Vector v = new Vector();
       if (xm4j.xvkd_Z()) {
          for (int i = 0; i < 48; i++) {
@@ -36,6 +38,10 @@ public final class SchedPage extends Page {
 
    public int icon(int i) {
       return 441;
+   }
+
+   public int rawIcon(int i) {
+      return this.rows.size() == 0 ? -1 : AdminBuff.matchBossIcon(this.bossRows, this.name(i));
    }
 
    public String name(int i) {

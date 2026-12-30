@@ -142,6 +142,55 @@ public final class AdminBuff {
       return t == null ? -1 : (int)t.xvkd_S;
    }
 
+   /** ID ảnh SmallImage của phần đầu nhân vật/boss từ part ID; -1 nếu không có. */
+   public static int headIcon(int head) {
+      xzkv[] parts = x1at.x3u4_axzkv;
+      if (parts == null || head < 0 || head >= parts.length) {
+         return -1;
+      }
+      xzkv p = parts[head];
+      if (p == null || p.x3u4_axn01 == null || p.x3u4_axn01.length == 0) {
+         return -1;
+      }
+      int f = xyhq.x3u4_aaaI[0][0][0];
+      if (f < 0 || f >= p.x3u4_axn01.length) {
+         f = 0;
+      }
+      xn01 pi = p.x3u4_axn01[f];
+      return pi == null ? -1 : (int)pi.x3u4_S;
+   }
+
+   /** Tìm headIcon theo tên boss từ danh sách BossRow (khớp chính xác trước, chứa sau). */
+   static int matchBossIcon(Vector rows, String name) {
+      if (rows == null || name == null) {
+         return -1;
+      }
+      String q = norm(name);
+      if (q.length() == 0) {
+         return -1;
+      }
+      int sub = -1;
+      for (int i = 0; i < rows.size(); i++) {
+         BossRow b = (BossRow)rows.elementAt(i);
+         if (b == null || b.name == null) {
+            continue;
+         }
+         String bn = norm(b.name);
+         if (bn.equals(q)) {
+            int ic = headIcon(b.head);
+            if (ic >= 0) {
+               return ic;
+            }
+         } else if (sub < 0 && (bn.indexOf(q) >= 0 || q.indexOf(bn) >= 0) && bn.length() > 0) {
+            int ic = headIcon(b.head);
+            if (ic >= 0) {
+               sub = ic;
+            }
+         }
+      }
+      return sub;
+   }
+
    public static String itemName(xkok t) {
       String n = t.x3u4_String == null ? "" : t.x3u4_String.trim();
       return n.length() == 0 ? "(Không tên) " + t.x3u4_S : n;

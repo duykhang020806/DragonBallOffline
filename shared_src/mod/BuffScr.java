@@ -29,7 +29,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
    private static final int PAGE = 10;
    private static final int VIEWS = 11;
 
-   private static final String[] TABS = {"Kho đồ", "Bộ đồ", "Của tôi", "Tiện ích"};
+   private static final String[] TABS = {"Vật phẩm", "Set đồ", "Trang bị của tôi", "Tiện ích"};
 
    private static final int CMD_LEFT = 1;
    private static final int CMD_OK = 2;
@@ -318,7 +318,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
    }
 
    private BuffScr() {
-      this.tfItem = field("Tên, ID, viết tắt, vd: ao tl 8 sao");
+      this.tfItem = field("Tên vật phẩm, vd: thiên sứ, thần linh");
       this.tfOpt = field("vd: hp 50, ki 50, sd 30");
       this.tfMap = field("Tên map hoặc ID, vd: rung nam");
       this.tfTool = field("Tìm chức năng, vd: boss, tnsm, đệ tử");
@@ -2306,7 +2306,11 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
                break;
             case TOOLS:
                int k = this.tools[i];
-               this.iconRow(g, AdminBuff.icon(Tools.icon(k)), Tools.name(k), Tools.note(k), Tools.side(k), x, y, this.colW(), s, rowColor(Tools.color(k)));
+               int tc = Tools.rawIcon(k);
+               if (tc < 0) {
+                  tc = AdminBuff.icon(Tools.icon(k));
+               }
+               this.iconRow(g, tc, Tools.name(k), Tools.note(k), Tools.side(k), x, y, this.colW(), s, rowColor(Tools.color(k)));
                break;
             case MAPS:
                this.paintMap(g, i, x, y, s);
@@ -2335,7 +2339,13 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       fill(g, x, y, 28, hh, s ? C_ICON_SEL : C_ICON);
       fill(g, x + 28, y, ww - 29, hh, s ? C_SEL : color);
       if (icon >= 0) {
-         xbci.x3u4_V(g, icon, x + 14, y + this.itemH / 2, 0, 3);
+         int cy1 = Math.max(y, this.top);
+         int cy2 = Math.min(y + hh, this.bottom);
+         if (cy2 > cy1) {
+            g.x4qd_V(x, cy1, 28, cy2 - cy1);
+            xbci.x3u4_V(g, icon, x + 14, y + hh / 2, 0, 3);
+            g.x4qd_V(0, this.top, this.bodyW, this.bottom - this.top);
+         }
       }
       int room = ww - 36 - (side == null ? 0 : this.sideW());
       int ty = y + (this.itemH - 25) / 2;
@@ -2355,13 +2365,17 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       int color = rowColor(p.color(i));
       String v = p.value(i);
       int ww = this.colW();
+      int ic = p.rawIcon(i);
+      if (ic < 0) {
+         ic = AdminBuff.icon(p.icon(i));
+      }
       if (v == null) {
-         this.iconRow(g, AdminBuff.icon(p.icon(i)), p.name(i), p.note(i), p.side(i), x, y, ww, s, color);
+         this.iconRow(g, ic, p.name(i), p.note(i), p.side(i), x, y, ww, s, color);
          return;
       }
       int hh = this.itemH - 1;
       int nw = 48 + PAGE_VALUE;
-      this.iconRow(g, AdminBuff.icon(p.icon(i)), p.name(i), p.note(i), null, x, y, ww - nw, s, color);
+      this.iconRow(g, ic, p.name(i), p.note(i), null, x, y, ww - nw, s, color);
       fill(g, x + ww - nw - 1, y, nw, hh, s ? C_SEL : color);
       int e = x + ww - 2;
       button(g, e - 24, y + 3, 23, hh - 6, "+", C_BTN);

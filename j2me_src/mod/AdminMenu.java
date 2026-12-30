@@ -2197,7 +2197,7 @@ public final class AdminMenu {
         if (s.equals("bojack") || s.equals("super bojack") || s.equals("siêu bojack")) return "bojack";
         if (s.equals("cumber") || s.equals("super cumber")) return "cumber";
         if (s.equals("chilled") || s.equals("chilled 2")) return "chilled";
-        if (s.equals("baby") || s.equals("super baby") || s.equals("super baby 2")) return "baby";
+        if (s.equals("baby") || s.equals("super baby") || s.equals("super baby 2") || s.equals("baby khỉ")) return "baby";
         if (s.startsWith("black goku") || s.startsWith("super black goku")) return "black goku";
         if (s.startsWith("fide vàng")) return "fide vàng";
         return s;
@@ -2540,7 +2540,7 @@ public final class AdminMenu {
         for (int idx = 0; idx < kept.size(); idx++) {
             BossEntry e = (BossEntry) kept.elementAt(idx);
             rows.addElement(new BossRow(BOSS_ID_OFFSET + e.index, e.name, e.alive ? getMapName(e.mapId) : "",
-                    e.hp, e.maxHp, e.alive));
+                    e.hp, e.maxHp, e.alive, e.head, e.body, e.leg));
         }
         return rows;
     }
@@ -3242,7 +3242,16 @@ public final class AdminMenu {
         if (true) XAccess.callBossEnsureInit();
         Object[] arr = (Object[]) XAccess.getBossArr();
         int cnt = XAccess.getBossCount();
-        if (arr == null || cnt >= arr.length) return;
+        if (arr == null) return;
+        for (int i = 0; i < cnt && i < arr.length; i++) {
+            Object b = arr[i];
+            if (b != null && XAccess.getBTplId(b) == -926) {
+                chilledXzs3 = b;
+                chilledSlot = XAccess.getBSlot(b);
+                return;
+            }
+        }
+        if (cnt >= arr.length) return;
         chilledXzs3 = XAccess.newXzs3(
                 -1, -1, -926, 0,
                 163, 2, "Chilled",
@@ -3455,7 +3464,16 @@ public final class AdminMenu {
         if (true) XAccess.callBossEnsureInit();
         Object[] arr = (Object[]) XAccess.getBossArr();
         int cnt = XAccess.getBossCount();
-        if (arr == null || cnt >= arr.length) return;
+        if (arr == null) return;
+        for (int i = 0; i < cnt && i < arr.length; i++) {
+            Object b = arr[i];
+            if (b != null && XAccess.getBTplId(b) == -925) {
+                babyXzs3 = b;
+                babySlot = XAccess.getBSlot(b);
+                return;
+            }
+        }
+        if (cnt >= arr.length) return;
         babyXzs3 = XAccess.newXzs3(
                 -1, -1, -925, 0,
                 179, 2, "Baby",

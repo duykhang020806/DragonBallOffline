@@ -32,6 +32,11 @@ public abstract class Page {
       return 12;
    }
 
+   /** ID ảnh SmallImage trực tiếp (bỏ qua AdminBuff.icon); -1 để dùng icon(i). */
+   public int rawIcon(int i) {
+      return -1;
+   }
+
    public int color(int i) {
       return NORMAL;
    }

@@ -22,6 +22,10 @@ public final class GroupPage extends Page {
       return Tools.icon(this.ids[i]);
    }
 
+   public int rawIcon(int i) {
+      return Tools.rawIcon(this.ids[i]);
+   }
+
    public String name(int i) {
       return Tools.name(this.ids[i]);
    }

@@ -5,10 +5,39 @@ import x.*;
 
 /** Gọi boss: thế giới (ra ở map của nó) hoặc mini boss (ra ngay map đang đứng). */
 public final class CallPage extends Page {
+   private static final String[] MINI_NAMES = {
+      "Sói hẹc quyn", "Ăn Trộm", "Ở Dơ",
+      "Virut", "Raiti", "Pi láp", "Mai", "Su",
+      "Kuku", "Mập Đầu Đinh", "Rambo", "Super Broly"
+   };
+   private static final int[] MINI_TPLS = {
+      0, 1, 2,
+      -1025, -1026, -1027, -1028, -1029,
+      -20, -21, -22, -82282
+   };
+   private static final int[] MINI_HEADS = {
+      394, 201, 400,
+      778, 490, 612, 615, 618,
+      159, 165, 162, 294
+   };
+
    private final boolean mini;
+   private Vector bossRows = new Vector();
+   private long at;
 
    CallPage(boolean mini) {
       this.mini = mini;
+   }
+
+   public void tick() {
+      if (this.mini) {
+         return;
+      }
+      long now = System.currentTimeMillis();
+      if (this.at == 0L || now - this.at > 3000L) {
+         this.at = now;
+         this.bossRows = Host.it.bosses(Host.WORLD);
+      }
    }
 
    public String title() {
@@ -16,15 +45,22 @@ public final class CallPage extends Page {
    }
 
    public int size() {
-      return this.mini ? xm4j.x004_I() : xm4j.xvkd_I() + 1;
+      return this.mini ? MINI_NAMES.length : xm4j.xvkd_I() + 1;
    }
 
    public int icon(int i) {
       return 441;
    }
 
+   public int rawIcon(int i) {
+      if (this.mini) {
+         return AdminBuff.headIcon(MINI_HEADS[i]);
+      }
+      return AdminBuff.matchBossIcon(this.bossRows, this.name(i));
+   }
+
    public String name(int i) {
-      return this.mini ? xm4j.xyhq_String(i) : (i == 0 ? "Fide Vàng" : xm4j.x3u4_String(i - 1));
+      return this.mini ? MINI_NAMES[i] : (i == 0 ? "Fide Vàng" : xm4j.x3u4_String(i - 1));
    }
 
    private boolean alive(int i) {
@@ -54,7 +90,11 @@ public final class CallPage extends Page {
    public void press(int i, boolean side) {
       if (this.mini) {
          BuffScr.shut();
-         xm4j.xz82_V(i);
+         if (i < 3) {
+            xm4j.xz82_V(i);
+         } else {
+            xm4j.x_spawn_mb(MINI_TPLS[i]);
+         }
       } else if (this.alive(i) && this.map(i) >= 0) {
          this.go(i);
       } else if (i == 0) {
