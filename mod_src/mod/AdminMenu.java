@@ -480,9 +480,15 @@ public final class AdminMenu {
     private static Field fNpcTplObj;      // Lx/xkb0;.x3u4:Lx/x5p9;
     private static Field fNpcTplId;       // Lx/x5p9;.x3u4:I
 
-    // Map name (x.xk3w) & Teleport (x.x6uu)
+    // Map name (x.xk3w), Teleport (x.x6uu), Yardrat DCTT (x.xq7s) & LAN state (x.x391)
     private static Method mMapInfo;       // Lx/xk3w;.x3u4:(I)[Ljava/lang/String;
     private static Method mTeleport;      // Lx/x6uu;.x3u4:(III)Z
+    private static Method mDcttBoss;      // Lx/xq7s;.x_dctt_boss:(III)Z
+    private static Method mIsLanClient;   // Lx/x391;.xyhq:()Z
+    private static Field fBossLiveRef;    // Lx/xzs3;.x3u4:Lx/xyhq;
+    private static HashMap<Integer, int[][]> x3clCostumeOptCache;
+    private static final int[] FREE_COSTUME_PCTS = {22, 24, 26, 28};
+    private static final int[] FREE_COSTUME_BONUS_IDS = {5, 14, 80, 81, 94, 95, 96, 101, 106, 108};
 
     private static final class BossState {
         final int slot;
@@ -1081,6 +1087,17 @@ public final class AdminMenu {
 
             mMapInfo = findMethod(cXk3w, "x3u4", String[].class, true, int.class);
             mTeleport = findMethod(cX6uu, "x3u4", boolean.class, true, int.class, int.class, int.class);
+            try {
+                Class<?> cXq7s = Class.forName("x.xq7s", false, cl);
+                mDcttBoss = findMethod(cXq7s, "x_dctt_boss", boolean.class, true, int.class, int.class, int.class);
+            } catch (Throwable ignored) {}
+            try {
+                Class<?> cX391 = Class.forName("x.x391", false, cl);
+                mIsLanClient = findMethod(cX391, "xyhq", boolean.class, true);
+            } catch (Throwable ignored) {}
+            try {
+                fBossLiveRef = findField(cXzs3, "x3u4", cXyhq, false);
+            } catch (Throwable ignored) {}
 
             boolean botNamesOk = (fBotArr != null && fBotCount != null && fBotId != null
                     && fBotName != null && fMapChars != null && fCharId != null && fCharName != null);
@@ -1385,7 +1402,7 @@ public final class AdminMenu {
 
     private static void syncBotNames() {
         botNameTick++;
-        if (botNameTick % 10 != 0) return;
+        if (botNameTick % 2 != 0) return;
         if (fBotArr == null || fBotCount == null || fBotId == null || fBotName == null
                 || fMapChars == null || fCharId == null || fCharName == null) {
             return;
@@ -1413,10 +1430,6 @@ public final class AdminMenu {
                     }
                     if (target != null && !target.equals(cur)) {
                         fBotName.set(b, target);
-                        if (botNameLogged < 15) {
-                            botNameLogged++;
-                            ModLog.log("BotName: " + cur + " -> " + target + " (id=" + id + ")");
-                        }
                     }
                 }
             }
@@ -1637,6 +1650,7 @@ public final class AdminMenu {
     private static void syncBossRespawnTimers() {
         bossRespawnTick++;
         if (bossRespawnTick % 30 != 0) return;
+        if (isLanClient()) return;
         if (fBossGroups == null || fGroupActive == null || mSpawnBossGroup == null) return;
         try {
             if (mBossEnsureInit != null) mBossEnsureInit.invoke(null);
@@ -3251,9 +3265,37 @@ public final class AdminMenu {
         return true;
     }
 
+    private static boolean isLanClient() {
+        try {
+            if (mIsLanClient != null) {
+                return ((Boolean) mIsLanClient.invoke(null)).booleanValue();
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static boolean isWearingYardratCostume() {
+        try {
+            Object player = getSavePlayer();
+            if (player == null || fPlayerBody == null) return false;
+            Object[] body = (Object[]) fPlayerBody.get(player);
+            if (body == null || body.length <= 5) return false;
+            Object it = body[5];
+            if (it == null) return false;
+            if (mItemIsNull != null && ((Boolean) mItemIsNull.invoke(it)).booleanValue()) return false;
+            Field fItemId = findField(it.getClass(), "x3u4", int.class, false);
+            if (fItemId == null) return false;
+            int id = fItemId.getInt(it);
+            return id == 592 || id == 593 || id == 594;
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
     private static void teleportToBoss(int topId) {
         try {
-            if (!isCheatUnlocked()) {
+            boolean unlocked = isCheatUnlocked();
+            boolean yardrat = !unlocked && isWearingYardratCostume();
+            if (!unlocked && !yardrat) {
                 xab6.x3u4("Hãy tự di chuyển đến đấy!");
                 return;
             }
@@ -3281,6 +3323,17 @@ public final class AdminMenu {
                 if (mPanelHide != null) mPanelHide.invoke(panel);
                 if (fPanelIsShow != null) fPanelIsShow.setBoolean(panel, false);
             }
+            if (yardrat) {
+                if (mDcttBoss != null) {
+                    boolean ok = ((Boolean) mDcttBoss.invoke(null, Integer.valueOf(targetMap), Integer.valueOf(targetX), Integer.valueOf(targetY))).booleanValue();
+                    if (!ok) {
+                        xab6.x3u4("Không thể dịch chuyển lúc này");
+                    }
+                } else {
+                    xab6.x3u4("Không thể dịch chuyển lúc này");
+                }
+                return;
+            }
             if (mTeleport != null) {
                 String mapName = getMapName(targetMap);
                 mTeleport.invoke(null, Integer.valueOf(targetMap), Integer.valueOf(targetX), Integer.valueOf(targetY));
@@ -3291,6 +3344,238 @@ public final class AdminMenu {
             ModLog.logError("AdminMenu.teleportToBoss", t);
             xab6.x3u4("Lỗi dịch chuyển: " + t.getMessage());
         }
+    }
+
+    private static final int[] DODGE_CHAR_IDS = new int[16];
+    private static final long[] DODGE_LAST_AT = new long[16];
+    private static int dodgeRingIdx = 0;
+    private static Method mMyCharStatic;
+
+    public static void sayDodgeMiss(Object targetChar) {
+        if (targetChar == null) return;
+        try {
+            if (!resolved) resolve();
+            if (mCharChat == null || fCharId == null) return;
+            if (fCharStatus != null) {
+                int st = fCharStatus.getInt(targetChar);
+                if (st == 14 || st == 5) return;
+            }
+            if (fCharHp != null && fCharHp.getLong(targetChar) <= 0L) return;
+            int cid = fCharId.getInt(targetChar);
+            long now = System.currentTimeMillis();
+            for (int i = 0; i < DODGE_CHAR_IDS.length; i++) {
+                if (DODGE_CHAR_IDS[i] == cid) {
+                    if (now - DODGE_LAST_AT[i] < 750L) return;
+                    DODGE_LAST_AT[i] = now;
+                    mCharChat.invoke(targetChar, "Xí hụt");
+                    return;
+                }
+            }
+            DODGE_CHAR_IDS[dodgeRingIdx] = cid;
+            DODGE_LAST_AT[dodgeRingIdx] = now;
+            dodgeRingIdx = (dodgeRingIdx + 1) % DODGE_CHAR_IDS.length;
+            mCharChat.invoke(targetChar, "Xí hụt");
+        } catch (Throwable ignored) {}
+    }
+
+    public static void sayLocalDodgeMiss() {
+        try {
+            if (mMyCharStatic == null) {
+                Class<?> cChar = Class.forName("x.xyhq", false, AdminMenu.class.getClassLoader());
+                mMyCharStatic = findMethod(cChar, "x3u4", cChar, true);
+            }
+            if (mMyCharStatic == null) return;
+            Object me = mMyCharStatic.invoke(null);
+            if (me != null) sayDodgeMiss(me);
+        } catch (Throwable ignored) {}
+    }
+
+    public static void sayReviveThanks(Object revivedChar, Object casterChar) {
+        if (revivedChar == null || casterChar == null || revivedChar == casterChar) return;
+        try {
+            if (!resolved) resolve();
+            if (fCharName == null || mCharChat == null) return;
+            String name = (String) fCharName.get(casterChar);
+            if (name == null || name.length() == 0) return;
+            mCharChat.invoke(revivedChar, "Cảm ơn " + name + " đã cứu mình");
+        } catch (Throwable ignored) {}
+    }
+
+    private static boolean isCostumeItemId(int itemId) {
+        try {
+            ClassLoader cl = AdminMenu.class.getClassLoader();
+            Class<?> cXs7o = Class.forName("x.xs7o", false, cl);
+            Class<?> cXkok = Class.forName("x.xkok", false, cl);
+            Method mGet = findMethod(cXs7o, "x3u4", cXkok, true, short.class);
+            if (mGet == null) return false;
+            Object tpl = mGet.invoke(null, Short.valueOf((short) itemId));
+            if (tpl == null) return false;
+            Field fType = findField(cXkok, "x3u4", byte.class, false);
+            return fType != null && fType.getByte(tpl) == 5;
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static int[][] getX3clOptionsNoHsd(int itemId) {
+        if (x3clCostumeOptCache == null) {
+            x3clCostumeOptCache = new HashMap<Integer, int[][]>();
+            try {
+                ClassLoader cl = AdminMenu.class.getClassLoader();
+                Class<?> cX3cl = Class.forName("x.x3cl", false, cl);
+                Field fArr = findField(cX3cl, "x3u4", String[].class, true);
+                String[] rows = fArr != null ? (String[]) fArr.get(null) : null;
+                if (rows != null) {
+                    for (int i = 0; i < rows.length; i++) {
+                        String r = rows[i];
+                        if (r == null) continue;
+                        String[] p = r.split("\u0002");
+                        if (p.length < 11) continue;
+                        int id;
+                        try { id = Integer.parseInt(p[2].trim()); } catch (Throwable e) { continue; }
+                        String optStr = p[10].trim();
+                        if (optStr.length() == 0) continue;
+                        String[] parts = optStr.split("\u0001");
+                        int[] ids = new int[parts.length];
+                        int[] pars = new int[parts.length];
+                        int cnt = 0;
+                        for (int j = 0; j < parts.length; j++) {
+                            String tok = parts[j].trim();
+                            int sl = tok.indexOf('/');
+                            if (sl <= 0) continue;
+                            try {
+                                int oid = Integer.parseInt(tok.substring(0, sl).trim());
+                                int opa = Integer.parseInt(tok.substring(sl + 1).trim());
+                                if (oid == 93) continue; // strip HSD for Free Shop
+                                ids[cnt] = oid;
+                                pars[cnt] = opa;
+                                cnt++;
+                            } catch (Throwable ignored) {}
+                        }
+                        if (cnt > 0) {
+                            int[] fIds = new int[cnt];
+                            int[] fPars = new int[cnt];
+                            for (int k = 0; k < cnt; k++) {
+                                fIds[k] = ids[k];
+                                fPars[k] = pars[k];
+                            }
+                            x3clCostumeOptCache.put(Integer.valueOf(id), new int[][]{fIds, fPars});
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {}
+        }
+        return x3clCostumeOptCache.get(Integer.valueOf(itemId));
+    }
+
+    private static int freeShopBonusParam(int optId, int r1, int r2) {
+        if (optId == 5) return 10 + (r1 % 11);   // 10..20% SD chi mang
+        if (optId == 14) return 3 + (r1 % 6);    // 3..8% chi mang
+        if (optId == 80) return 10 + (r1 % 16);  // 10..25% HP/30s
+        if (optId == 81) return 10 + (r1 % 16);  // 10..25% KI/30s
+        if (optId == 94) return 5 + (r1 % 11);   // 5..15% giam ST
+        if (optId == 95) return 5 + (r1 % 11);   // 5..15% hut HP
+        if (optId == 96) return 5 + (r1 % 11);   // 5..15% hut KI
+        if (optId == 101) return 10 + (r1 % 21); // 10..30% TNSM
+        if (optId == 106) return 0;              // Khong lanh
+        if (optId == 108) return 5 + (r1 % 11);  // 5..15% ne don
+        return (r2 % 10) + 5;
+    }
+
+    private static int nextSeed(int s) {
+        return (s * 1103515245 + 12345) & 0x7fffffff;
+    }
+
+    private static int[][] rollFreeShopCostumeOpts(int itemId, boolean deterministic) {
+        int[][] cached = getX3clOptionsNoHsd(itemId);
+        if (cached != null) return cached;
+        int s = (itemId * 1103515245 + 12345) & 0x7fffffff;
+        int hpPct, kiPct, sdPct, bonusCnt;
+        if (deterministic) {
+            s = nextSeed(s); hpPct = FREE_COSTUME_PCTS[s % 4];
+            s = nextSeed(s); kiPct = FREE_COSTUME_PCTS[s % 4];
+            s = nextSeed(s); sdPct = FREE_COSTUME_PCTS[s % 4];
+            s = nextSeed(s); bonusCnt = 1 + (s % 3);
+        } else {
+            hpPct = FREE_COSTUME_PCTS[BOSS_RESPAWN_RNG.nextInt(4)];
+            kiPct = FREE_COSTUME_PCTS[BOSS_RESPAWN_RNG.nextInt(4)];
+            sdPct = FREE_COSTUME_PCTS[BOSS_RESPAWN_RNG.nextInt(4)];
+            bonusCnt = 1 + BOSS_RESPAWN_RNG.nextInt(3);
+        }
+        int total = 3 + bonusCnt;
+        int[] ids = new int[total];
+        int[] pars = new int[total];
+        ids[0] = 50; pars[0] = sdPct;
+        ids[1] = 77; pars[1] = hpPct;
+        ids[2] = 103; pars[2] = kiPct;
+        boolean[] used = new boolean[FREE_COSTUME_BONUS_IDS.length];
+        for (int i = 0; i < bonusCnt; i++) {
+            int idx;
+            int guard = 0;
+            do {
+                if (deterministic) {
+                    s = nextSeed(s);
+                    idx = s % FREE_COSTUME_BONUS_IDS.length;
+                } else {
+                    idx = BOSS_RESPAWN_RNG.nextInt(FREE_COSTUME_BONUS_IDS.length);
+                }
+                guard++;
+            } while (used[idx] && guard < 32);
+            used[idx] = true;
+            int oid = FREE_COSTUME_BONUS_IDS[idx];
+            int r1, r2;
+            if (deterministic) {
+                s = nextSeed(s); r1 = s;
+                s = nextSeed(s); r2 = s;
+            } else {
+                r1 = BOSS_RESPAWN_RNG.nextInt(1000);
+                r2 = BOSS_RESPAWN_RNG.nextInt(1000);
+            }
+            ids[3 + i] = oid;
+            pars[3 + i] = freeShopBonusParam(oid, r1, r2);
+        }
+        return new int[][]{ids, pars};
+    }
+
+    public static boolean applyFreeShopCostumePreview(Object xo5j, int itemId) {
+        if (xo5j == null || !isCostumeItemId(itemId)) return false;
+        try {
+            int[][] opts = rollFreeShopCostumeOpts(itemId, true);
+            int[] ids = opts[0];
+            int[] pars = opts[1];
+            ClassLoader cl = AdminMenu.class.getClassLoader();
+            Class<?> cX5x9 = Class.forName("x.x5x9", false, cl);
+            Constructor<?> ctor = cX5x9.getDeclaredConstructor(int.class, int.class);
+            ctor.setAccessible(true);
+            Object arr = java.lang.reflect.Array.newInstance(cX5x9, ids.length);
+            for (int i = 0; i < ids.length; i++) {
+                Object op = ctor.newInstance(Integer.valueOf(ids[i]), Integer.valueOf(pars[i]));
+                java.lang.reflect.Array.set(arr, i, op);
+            }
+            Field fOpts = findField(xo5j.getClass(), "x3u4", java.lang.reflect.Array.newInstance(cX5x9, 0).getClass(), false);
+            if (fOpts != null) {
+                fOpts.set(xo5j, arr);
+                return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    public static boolean applyFreeShopCostumeBuy(Object xe73, int itemId) {
+        if (xe73 == null || !isCostumeItemId(itemId)) return false;
+        try {
+            Field fCnt = findField(xe73.getClass(), "x4qd", int.class, false);
+            if (fCnt != null && fCnt.getInt(xe73) > 0) return false;
+            Method mAdd = findMethod(xe73.getClass(), "x3u4", void.class, false, int.class, int.class);
+            if (mAdd == null) return false;
+            int[][] opts = rollFreeShopCostumeOpts(itemId, false);
+            int[] ids = opts[0];
+            int[] pars = opts[1];
+            for (int i = 0; i < ids.length; i++) {
+                mAdd.invoke(xe73, Integer.valueOf(ids[i]), Integer.valueOf(pars[i]));
+            }
+            return true;
+        } catch (Throwable ignored) {}
+        return false;
     }
 
     // --- Whis & Tori Bot: 1 Thiên Sứ item (1048..1062) unlocks crafting & upgrade stones ---
@@ -3853,11 +4138,20 @@ public final class AdminMenu {
 
     private static void ensureChilledBossRegistered() throws Exception {
         if (chilledXzs3 != null) return;
-        if (ctorXzs3 == null || fBossArr == null || fBossCount == null) return;
+        if (fBossArr == null || fBossCount == null) return;
         if (mBossEnsureInit != null) mBossEnsureInit.invoke(null);
         Object[] arr = (Object[]) fBossArr.get(null);
         int cnt = fBossCount.getInt(null);
-        if (arr == null || cnt >= arr.length) return;
+        if (arr == null) return;
+        for (int i = 0; i < cnt && i < arr.length; i++) {
+            Object b = arr[i];
+            if (b != null && fBTplId != null && fBTplId.getInt(b) == -926) {
+                chilledXzs3 = b;
+                chilledSlot = fBSlot != null ? fBSlot.getInt(b) : i;
+                return;
+            }
+        }
+        if (ctorXzs3 == null || cnt >= arr.length) return;
         chilledXzs3 = ctorXzs3.newInstance(
                 Integer.valueOf(-1), Integer.valueOf(-1), Integer.valueOf(-926), Integer.valueOf(0),
                 Integer.valueOf(163), Integer.valueOf(2), "Chilled",
@@ -3892,6 +4186,7 @@ public final class AdminMenu {
         if (chilledTick % 10 != 0) return;
         try {
             ensureChilledBossRegistered();
+            if (isLanClient()) return;
             if (chilledXzs3 == null || mBossSpawnChar == null || fMapIdStatic == null || fMapChars == null) return;
             long now = getGameNow();
             if (!chilledAlive) {
@@ -3997,6 +4292,7 @@ public final class AdminMenu {
                 chilledPendingTransformChat = true;
                 chilledNextChatAt = now + 5000L;
                 configureChilledForm(2, dx, true);
+                if (fBossLiveRef != null) fBossLiveRef.set(chilledXzs3, null);
                 mBossSpawnChar.invoke(null, chilledXzs3);
                 for (int i = 0; i < chars.size(); i++) {
                     Object c = chars.elementAt(i);
@@ -4021,6 +4317,7 @@ public final class AdminMenu {
                 if (fBFlagXfxq != null) fBFlagXfxq.setBoolean(chilledXzs3, false);
                 if (fBFlagXe1a != null) fBFlagXe1a.setBoolean(chilledXzs3, false);
                 if (fBExpireX8mt != null) fBExpireX8mt.setLong(chilledXzs3, 0L);
+                if (fBossLiveRef != null) fBossLiveRef.set(chilledXzs3, null);
             }
         } catch (Throwable ignored) {}
     }
@@ -4066,11 +4363,20 @@ public final class AdminMenu {
 
     private static void ensureBabyBossRegistered() throws Exception {
         if (babyXzs3 != null) return;
-        if (ctorXzs3 == null || fBossArr == null || fBossCount == null) return;
+        if (fBossArr == null || fBossCount == null) return;
         if (mBossEnsureInit != null) mBossEnsureInit.invoke(null);
         Object[] arr = (Object[]) fBossArr.get(null);
         int cnt = fBossCount.getInt(null);
-        if (arr == null || cnt >= arr.length) return;
+        if (arr == null) return;
+        for (int i = 0; i < cnt && i < arr.length; i++) {
+            Object b = arr[i];
+            if (b != null && fBTplId != null && fBTplId.getInt(b) == -925) {
+                babyXzs3 = b;
+                babySlot = fBSlot != null ? fBSlot.getInt(b) : i;
+                return;
+            }
+        }
+        if (ctorXzs3 == null || cnt >= arr.length) return;
         babyXzs3 = ctorXzs3.newInstance(
                 Integer.valueOf(-1), Integer.valueOf(-1), Integer.valueOf(-925), Integer.valueOf(0),
                 Integer.valueOf(179), Integer.valueOf(2), "Baby",
@@ -4181,6 +4487,8 @@ public final class AdminMenu {
         if (babyTick % 10 != 0) return;
         try {
             ensureBabyBossRegistered();
+            if (isLanClient()) return;
+            if (isLanClient()) return;
             if (babyXzs3 == null || mBossSpawnChar == null || fMapIdStatic == null || fMapChars == null) return;
             long now = getGameNow();
             if (!babyAlive) {
@@ -4281,6 +4589,7 @@ public final class AdminMenu {
                 babyWasSeenAlive = false;
                 babyNextChatAt = 0L;
                 configureBabyForm(babyForm, dx, true);
+                if (fBossLiveRef != null) fBossLiveRef.set(babyXzs3, null);
                 mBossSpawnChar.invoke(null, babyXzs3);
             } else {
                 babyAlive = false;
@@ -4294,6 +4603,7 @@ public final class AdminMenu {
                 if (fBFlagXfxq != null) fBFlagXfxq.setBoolean(babyXzs3, false);
                 if (fBFlagXe1a != null) fBFlagXe1a.setBoolean(babyXzs3, false);
                 if (fBExpireX8mt != null) fBExpireX8mt.setLong(babyXzs3, 0L);
+                if (fBossLiveRef != null) fBossLiveRef.set(babyXzs3, null);
             }
         } catch (Throwable t) {
             ModLog.logError("AdminMenu.syncBabyBoss", t);
