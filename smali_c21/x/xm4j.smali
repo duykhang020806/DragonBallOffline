@@ -27204,7 +27204,7 @@
 
     const/16 v4, -0x402
 
-    if-ne v3, v4, :cond_not_virut_dmg
+    if-ne v3, v4, :cond_chk_pilaf_dmg
 
     :cond_vr_1pct
 
@@ -27224,6 +27224,19 @@
 
     :cond_virut_dmg_ok
     goto :cond_4d
+
+    :cond_chk_pilaf_dmg
+    const/16 v4, -0x403
+
+    if-gt v3, v4, :cond_not_virut_dmg
+
+    const/16 v4, -0x405
+
+    if-lt v3, v4, :cond_not_virut_dmg
+
+    const-wide/16 v1, 0x1
+
+    goto :cond_after_dmg_roll
 
     :cond_not_virut_dmg
     invoke-static {v8, v1, v2}, Lx/x6gh;->x3u4(Lx/x7cd;J)J
@@ -27263,6 +27276,15 @@
 
     div-long/2addr v1, v3
 
+    const-wide/16 v3, 0x1
+
+    cmp-long v5, v1, v3
+
+    if-gez v5, :cond_after_dmg_roll
+
+    move-wide v1, v3
+
+    :cond_after_dmg_roll
     invoke-static {v1, v2}, Lx/xzdk;->x3u4(J)J
 
     move-result-wide v1
@@ -31074,7 +31096,9 @@
 
     const/16 v2, 0x3e8
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31120,7 +31144,9 @@
 
     const/16 v2, 0x2710
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31166,7 +31192,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31212,7 +31240,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31258,7 +31288,9 @@
 
     const/16 v2, 0xbb8
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31304,7 +31336,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 

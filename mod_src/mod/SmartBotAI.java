@@ -89,8 +89,24 @@ public final class SmartBotAI implements x5j3 {
         "thôi bỏ đi"
     };
 
+    private static final String[] AFK_IDLE_CHATS = {
+        "chà chà chán ghê",
+        "đứng đây hóng gió tí",
+        "có gì vui không ta",
+        "hôm nay yên ắng quá nhỉ",
+        "ai đi săn boss không",
+        "treo máy mệt ghê",
+        "đợi boss ra lâu quá",
+        "buồn ngủ quá đi mất",
+        "nay không biết rớt đồ gì ngon không",
+        "ngồi chill tí rồi cày tiếp",
+        "ủa giờ làm gì tiếp nhỉ",
+        "đói bụng quá, đi kiếm đậu ăn đã"
+    };
+
     private static final int MAX_BH = 24;
     private static final int MAX_ULT_CD = 32;
+    private static final int MAX_AFK_CHAT = 32;
 
     private static boolean initAttempted = false;
     private static boolean resolved = false;
@@ -177,6 +193,10 @@ public final class SmartBotAI implements x5j3 {
     private static final int[] ultBotIds = new int[MAX_ULT_CD];
     private static final long[] ultLastAt = new long[MAX_ULT_CD];
     private static int ultRingIdx = 0;
+
+    private static final int[] afkBotIds = new int[MAX_AFK_CHAT];
+    private static final long[] afkNextChatAt = new long[MAX_AFK_CHAT];
+    private static int afkChatTickCounter = 0;
 
     private SmartBotAI() {}
 
@@ -738,6 +758,69 @@ public final class SmartBotAI implements x5j3 {
         }
     }
 
+    private static void clearAfkChatState() {
+        afkChatTickCounter = 0;
+        for (int i = 0; i < MAX_AFK_CHAT; i++) {
+            afkBotIds[i] = 0;
+            afkNextChatAt[i] = 0L;
+        }
+    }
+
+    private static void tickAfkIdleChat(long now) {
+        try {
+            afkChatTickCounter++;
+            if (afkChatTickCounter % 15 != 0) return;
+            if (fActiveDuel != null && fActiveDuel.get(null) != null) return;
+            if (mIsLanBusy != null && ((Boolean) mIsLanBusy.invoke(null)).booleanValue()) return;
+            Object player = mMyChar.invoke(null);
+            Object listObj = fMapChars.get(null);
+            if (!(listObj instanceof Vector<?>)) return;
+            Vector<?> chars = (Vector<?>) listObj;
+            int n = chars.size();
+            for (int i = 0; i < n; i++) {
+                Object ch = chars.elementAt(i);
+                if (ch == null || ch == player) continue;
+                int id = fCharId.getInt(ch);
+                if (id <= 0 || id == activeBotId) continue;
+                if (!isPlayerAlive(ch)) continue;
+                if (fCharFlag != null && fCharFlag.getBoolean(ch)) continue;
+                Object stObj = mGetBotState.invoke(null, Integer.valueOf(id), Boolean.FALSE);
+                if (stObj == null) continue;
+                byte active = fBotActive.getByte(stObj);
+                byte role = fBotRole.getByte(stObj);
+                byte st = fBotState.getByte(stObj);
+                if (active != 1 || role != 2 || st == 3) continue;
+
+                int slot = -1;
+                int free = -1;
+                int oldest = 0;
+                for (int j = 0; j < MAX_AFK_CHAT; j++) {
+                    if (afkBotIds[j] == id) {
+                        slot = j;
+                        break;
+                    }
+                    if (free < 0 && afkBotIds[j] <= 0) {
+                        free = j;
+                    }
+                    if (afkNextChatAt[j] < afkNextChatAt[oldest]) {
+                        oldest = j;
+                    }
+                }
+                if (slot < 0) {
+                    slot = free >= 0 ? free : oldest;
+                    afkBotIds[slot] = id;
+                    afkNextChatAt[slot] = now + 30000L + RNG.nextInt(90001);
+                    continue;
+                }
+                if (now >= afkNextChatAt[slot]) {
+                    chat(ch, pick(AFK_IDLE_CHATS));
+                    afkNextChatAt[slot] = now + 180000L;
+                    break;
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
     public static void tick(int currentMapId, long now) {
         try {
             lastNow = now;
@@ -754,6 +837,7 @@ public final class SmartBotAI implements x5j3 {
                 pendingEndChatAt = 0L;
                 pendingEndChatCapsule = false;
                 clearBossHunterState();
+                clearAfkChatState();
                 resetToIdle(now, 60000L, 60000L, false);
                 return;
             }
@@ -780,6 +864,7 @@ public final class SmartBotAI implements x5j3 {
             }
 
             tickBossHunterCombat(currentMapId, now);
+            tickAfkIdleChat(now);
 
             Object player = mMyChar.invoke(null);
             boolean blocked = isBusyForInvite() || !isPlayerAlive(player);

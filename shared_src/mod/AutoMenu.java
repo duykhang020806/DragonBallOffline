@@ -15,8 +15,6 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final AutoMenu me = new AutoMenu();
 
    // Mục mở menu con
-   private static final int CAPSULE = 1;
-   private static final int EARRING = 2;
    private static final int BOSSES = 3;
    private static final int AUTO = 4;
    private static final int TOOLS = 6;
@@ -91,8 +89,6 @@ public final class AutoMenu implements x5j3, CommandListener {
       add(v, "Tiện ích", TOOLS, null);
       add(v, "Chức năng", FEATURES, null);
       add(v, "Boss", BOSSES, null);
-      add(v, "Capsule", CAPSULE, null);
-      add(v, "Bông tai", EARRING, null);
       add(v, "Cài đặt", SETTINGS, null);
       show(v);
    }
@@ -230,8 +226,6 @@ public final class AutoMenu implements x5j3, CommandListener {
          return;
       }
       switch (cmd) {
-         case CAPSULE: useFirst(p, new int[]{194, 193}, "Không có Capsule"); break;
-         case EARRING: useFirst(p, new int[]{1819, 921, 454}, "Không có Bông tai"); break;
          case BOSSES: bosses(); break;
          case AUTO: auto(); break;
          case TOOLS: tools(); break;
@@ -322,16 +316,6 @@ public final class AutoMenu implements x5j3, CommandListener {
          case NEXT_MAP: AutoMap.enter((xgl2)arg); break;
          default:
       }
-   }
-
-   private static void useFirst(x7cd p, int[] ids, String none) {
-      for (int i = 0; i < ids.length; i++) {
-         if (AutoMod.find(p, ids[i]) >= 0) {
-            AutoMod.use(ids[i]);
-            return;
-         }
-      }
-      AutoMod.say(none);
    }
 
    /** Menu của một món trong hành trang: thêm "Auto sử dụng". */
