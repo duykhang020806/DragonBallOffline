@@ -55,18 +55,6 @@ public final class AutoPaint {
 
    // ---------------------------------------------------------------- ẩn, chỉ là không vẽ: game vẫn cần danh sách thật
 
-   /** Thay cho xcu2.xyhq trong vòng vẽ người; null = không vẽ. Boss vẫn hiện. */
-   public static xyhq who(xyhq c) {
-      xyhq r = xcu2.xyhq_xyhq(c);
-      return AutoSet.on[AutoSet.HIDE_CHARS] && r != null && r != AutoHunt.locked && !AutoHunt.isBoss(xyhq.x3u4_xyhq(), r) ? null : r;
-   }
-
-   public static void mob(x9io m, xrin g) {
-      if (!AutoSet.on[AutoSet.HIDE_MOBS]) {
-         m.x3u4_V(g);
-      }
-   }
-
    public static void drop(xjn4 it, xrin g) {
       if (!AutoSet.on[AutoSet.HIDE_ITEMS]) {
          it.x3u4_V(g);
@@ -96,8 +84,7 @@ public final class AutoPaint {
             for (int k = 0; k < l.length; k++) {
                l[k] = zoom(Image.createImage("/x1/effectdata/susano/" + k + ".png"), xrin.x3u4_I);
             }
-         } catch (Exception e) {
-            e.printStackTrace();
+         } catch (Exception ignored) {
          }
          frames = l;
       }
@@ -201,8 +188,7 @@ public final class AutoPaint {
          right(g, me);
          AutoMap.paint(g);
          AutoMenu.paint(g);
-      } catch (Exception e) {
-         e.printStackTrace();
+      } catch (Exception ignored) {
       }
    }
 

@@ -120,14 +120,11 @@ def mod_hooks():
     entry("x/xjcx", "keyPressed(I)V", "    invoke-static/range {p1 .. p1}, Lmod/AutoMenu;->key(I)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoMenu;->key")
     line = "    invoke-static {}, Lmod/AdminMenu;->handleFocusBossNativeTouch()V\n"
     swap("x/x1at", "x43l()V", line, line + "\n    invoke-static {}, Lmod/AutoMenu;->touch()V\n")
-    # Vẽ: thông tin trên màn hình, ẩn người / quái / item, chớp trắng, màu nền, hào quang
+    # Vẽ: thông tin trên màn hình, ẩn item, chớp trắng, màu nền, hào quang
     entry("x/x1at", scene, "    invoke-static {}, Lmod/AutoPaint;->before()V\n", "AutoPaint;->before")
     line = "    sget-object v0, Lx/xzuu;->x004:Lx/xzuu;\n\n    invoke-virtual {v0, v3}, Lx/xzuu;->x3u4(Lx/xrin;)V\n"
     swap("x/x1at", scene, line, "    invoke-static {v3}, Lmod/AutoPaint;->over(Lx/xrin;)V\n\n" + line)
-    swap_re("x/x1at", scene, r"invoke-virtual (\{v\d+, v3\}), Lx/x9io;->x3u4\(Lx/xrin;\)V", r"invoke-static \1, Lmod/AutoPaint;->mob(Lx/x9io;Lx/xrin;)V", 1)
     swap_re("x/x1at", scene, r"invoke-virtual (\{v\d+, v3\}), Lx/xjn4;->x3u4\(Lx/xrin;\)V", r"invoke-static \1, Lmod/AutoPaint;->drop(Lx/xjn4;Lx/xrin;)V", 1)
-    # Chỉ những vòng có xét null sau đó
-    swap_re("x/x1at", scene, r"Lx/xcu2;->xyhq\(Lx/xyhq;\)Lx/xyhq;(\n\n    move-result-object v\d+\n    :try_end_)", r"Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;\1", 5)
     entry("x/xjcx", "xyhq(Lx/xrin;)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoPaint;->ground(Lx/xrin;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoPaint;->ground")
     line = "    invoke-direct/range {p0 .. p1}, Lx/xyhq;->x1oh(Lx/xrin;)V\n"
     swap("x/xyhq", "xvkd(Lx/xrin;)V", line, "    invoke-static/range {p0 .. p1}, Lmod/AutoPaint;->aura(Lx/xyhq;Lx/xrin;)V\n\n" + line)

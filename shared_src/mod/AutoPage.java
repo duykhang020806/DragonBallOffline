@@ -16,7 +16,7 @@ final class AutoPage extends Page {
       "Đệ: đậu khi thể lực dưới", "Thoát khi đệ đạt", "Pha lê hóa tới", "Nội tại cần mở", "Bán Thỏi vàng khi vàng dưới", "Số Thỏi vàng mỗi lần"
    };
    private static final String[] USES = {
-      "atc, nhiều câu cách nhau chấm phẩy", "atc", "akb, fb, sb, cách nhau dấu phẩy", "akb", "anhat, để trống là nhặt hết", "bando, vutdo, cách nhau dấu phẩy",
+      "atc, nhiều câu cách nhau chấm phẩy", "atc", "akb, fb, cách nhau dấu phẩy", "akb", "anhat, để trống là nhặt hết", "bando, vutdo, cách nhau dấu phẩy",
       "buy, cần mở cửa hàng", "buy, mỗi lần", "buff", "buff", "abf", "abf",
       "abf", "Thoát khi đệ đủ sức mạnh", "Pha lê hóa auto", "ant, tên, chỉ số", "atv", "atv"
    };

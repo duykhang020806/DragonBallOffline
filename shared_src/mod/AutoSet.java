@@ -10,58 +10,54 @@ import javax.microedition.rms.RecordStore;
 /** Công tắc và cài đặt của menu mod (tàn sát, auto...). */
 final class AutoSet {
    private static final String STORE = "clientmod";
-   private static final int VERSION = 1;
+   private static final int VERSION = 2;
 
    // Nhớ qua các lần mở game
    static final int SHOW_BOSS = 0;
    static final int SHOW_CHARS = 1;
    static final int SHOW_ME = 2;
    static final int SHOW_PET = 3;
-   static final int HIDE_CHARS = 4;
-   static final int HIDE_MOBS = 5;
-   static final int HIDE_ITEMS = 6;
-   static final int NO_AURA = 7;
-   static final int NO_FLASH = 8;
-   static final int NO_FUSE = 9;
-   static final int AURA = 10;
-   static final int CLIMB = 11;
-   static final int BACK = 12;
-   static final int HIDE_NEXT = 13;
-   private static final int KEPT = 14;
+   static final int HIDE_ITEMS = 4;
+   static final int NO_AURA = 5;
+   static final int NO_FLASH = 6;
+   static final int NO_FUSE = 7;
+   static final int AURA = 8;
+   static final int BACK = 9;
+   static final int HIDE_NEXT = 10;
+   private static final int KEPT = 11;
    // Chỉ trong lần chơi này
-   static final int HUNT = 14;
-   static final int HIT = 15;
-   static final int HIT_BOSS = 16;
-   static final int FOCUS_BOSS = 17;
-   static final int SKILLS = 18;
-   static final int NAMEK = 19;
-   static final int CHAT = 20;
-   static final int PICK = 21;
-   static final int REVIVE = 22;
-   static final int BUY = 23;
-   static final int BEAN_ME = 24;
-   static final int BEAN_PET = 25;
-   static final int GOLD_BAR = 26;
-   static final int PASSIVE = 27;
-   static final int CAPSULE = 28;
-   static final int SELL = 29;
-   static final int DROP = 30;
-   static final int FIND_BOSS = 31;
-   static final int DODGE = 32;
-   static final int PET_HIT = 33;
-   static final int FLAG = 34;
-   static final int PET_EXIT = 35;
-   static final int JUMP = 36;
-   static final int BEAN_ASK = 37;
-   static final int BEAN_GIVE = 38;
-   static final int BEAN_TREE = 39;
+   static final int HUNT = 11;
+   static final int HIT = 12;
+   static final int HIT_BOSS = 13;
+   static final int FOCUS_BOSS = 14;
+   static final int SKILLS = 15;
+   static final int NAMEK = 16;
+   static final int CHAT = 17;
+   static final int PICK = 18;
+   static final int REVIVE = 19;
+   static final int BUY = 20;
+   static final int BEAN_ME = 21;
+   static final int BEAN_PET = 22;
+   static final int GOLD_BAR = 23;
+   static final int PASSIVE = 24;
+   static final int CAPSULE = 25;
+   static final int SELL = 26;
+   static final int DROP = 27;
+   static final int DODGE = 28;
+   static final int PET_HIT = 29;
+   static final int FLAG = 30;
+   static final int PET_EXIT = 31;
+   static final int JUMP = 32;
+   static final int BEAN_ASK = 33;
+   static final int BEAN_GIVE = 34;
+   static final int BEAN_TREE = 35;
 
    private static final String[] NAMES = {
-      "Thông báo Boss", "Người trong map", "Thông tin sư phụ", "Thông tin đệ tử", "Ẩn người", "Ẩn quái", "Ẩn item",
-      "Xóa hào quang", "Xóa hiệu ứng bom, QCKK", "Xóa hiệu ứng hợp thể", "Hào quang đặc biệt", "Vượt địa hình", "Vào lại map cũ", "Ẩn nút qua map",
+      "Thông báo Boss", "Người trong map", "Thông tin sư phụ", "Thông tin đệ tử", "Ẩn item",
+      "Xóa hào quang", "Xóa hiệu ứng bom, QCKK", "Xóa hiệu ứng hợp thể", "Hào quang đặc biệt", "Vào lại map cũ", "Ẩn nút qua map",
       "Tàn sát", "Tự đánh", "Tấn công boss", "Focus boss", "Auto skill", "Auto HS namek", "Auto chat", "Auto nhặt", "Auto hồi sinh",
       "Auto mua", "Buff đậu theo chỉ số sư phụ", "Buff đậu theo chỉ số đệ tử", "Auto bán Thỏi vàng", "Auto mở nội tại",
-      "Auto mở capsule kì bí", "Bán đồ", "Vứt đồ", "Tìm boss", "Chuyển map tránh boss", "Auto đệ", "Treo cờ chống PK",
+      "Auto mở capsule kì bí", "Bán đồ", "Vứt đồ", "Chuyển map tránh boss", "Auto đệ", "Treo cờ chống PK",
       "Thoát khi đệ đủ sức mạnh", "Auto nhảy", "Xin đậu", "Cho đậu", "Thu đậu"
    };
 
@@ -97,7 +93,7 @@ final class AutoSet {
    static final int JUNK = 3;
    static final int LOOT = 4;
 
-   static final String[] text = {"Mod by Hùng Hero", "broly;super broly", "galick;25", "76;188;189;190", "76;188;189;190"};
+   static final String[] text = {"Ngọc Rồng Offline", "broly;super broly", "galick;25", "76;188;189;190", "76;188;189;190"};
 
    /** Integer: id chiêu được tự dùng khi tàn sát và auto skill. */
    static final Vector skills = new Vector();
@@ -199,8 +195,7 @@ final class AutoSet {
          for (int i = 0; i < n; i++) {
             skills.addElement(new Integer(d.readInt()));
          }
-      } catch (Exception e) {
-         e.printStackTrace();
+      } catch (Exception ignored) {
       }
    }
 
@@ -244,8 +239,7 @@ final class AutoSet {
             s.addRecord(b, 0, b.length);
          }
          s.closeRecordStore();
-      } catch (Exception e) {
-         e.printStackTrace();
+      } catch (Exception ignored) {
       }
    }
 }

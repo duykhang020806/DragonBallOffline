@@ -5080,7 +5080,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_a7e
@@ -5449,7 +5449,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_bc4
@@ -5980,7 +5980,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_d92
@@ -6088,7 +6088,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_df0
@@ -6226,7 +6226,7 @@
 
     check-cast v2, Lx/x9io;
 
-    invoke-static {v2, v3}, Lmod/AutoPaint;->mob(Lx/x9io;Lx/xrin;)V
+    invoke-virtual {v2, v3}, Lx/x9io;->x3u4(Lx/xrin;)V
 
     add-int/lit8 v0, v0, 0x1
 
@@ -6280,7 +6280,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v18
     :try_end_e98

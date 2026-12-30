@@ -47,7 +47,6 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int PET = 44;
    private static final int BEANS = 45;
    private static final int USE = 46;
-   private static final int VISIT = 47;
    private static final int NOTHING = 48;
    static final int LAB_ONCE = 50;
    static final int LAB_AUTO = 51;
@@ -90,7 +89,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       add(v, "Menu\nAuto", AUTO, null);
       add(v, "Tiện ích", TOOLS, null);
       add(v, "Chức năng", FEATURES, null);
-      add(v, "Tìm boss", BOSSES, null);
+      add(v, "Boss", BOSSES, null);
       add(v, "Capsule", CAPSULE, null);
       add(v, "Bông tai", EARRING, null);
       add(v, "Rương đồ", CHEST, null);
@@ -105,7 +104,6 @@ public final class AutoMenu implements x5j3, CommandListener {
       flip(v, "Tự đánh", AutoSet.HIT);
       flip(v, "Auto skill", AutoSet.SKILLS);
       add(v, "Đậu khi\nHP, KI\ndưới " + AutoSet.num[AutoSet.BEAN_PERCENT] + "%", ASK + AutoSet.BEAN_PERCENT, null);
-      flip(v, "Vượt\nđịa hình", AutoSet.CLIMB);
       show(v);
    }
 
@@ -199,15 +197,6 @@ public final class AutoMenu implements x5j3, CommandListener {
 
    private static void bosses() {
       xfi1 v = new xfi1("");
-      Vector l = AutoMod.bosses();
-      for (int i = 0; i < l.size(); i++) {
-         BossRow b = (BossRow)l.elementAt(i);
-         add(v, b.name + "\n" + b.map, VISIT, b);
-      }
-      if (l.size() == 0) {
-         AutoMod.say("Chưa có boss nào ra");
-      }
-      flip(v, "Tự tới\nboss đã đặt", AutoSet.FIND_BOSS);
       flip(v, "Tránh\nboss", AutoSet.DODGE);
       flip(v, "Focus\nboss", AutoSet.FOCUS_BOSS);
       flip(v, "Đánh boss\nHP dưới " + Num.brief(AutoSet.num[AutoSet.BOSS_HP]), AutoSet.HIT_BOSS);
@@ -268,8 +257,8 @@ public final class AutoMenu implements x5j3, CommandListener {
                new int[]{AutoSet.SHOW_BOSS, AutoSet.SHOW_CHARS, AutoSet.SHOW_ME, AutoSet.SHOW_PET});
             break;
          case HIDE:
-            switches(new String[]{"Ẩn người", "Ẩn quái", "Ẩn item", "Ẩn nút\nqua map"},
-               new int[]{AutoSet.HIDE_CHARS, AutoSet.HIDE_MOBS, AutoSet.HIDE_ITEMS, AutoSet.HIDE_NEXT});
+            switches(new String[]{"Ẩn item", "Ẩn nút\nqua map"},
+               new int[]{AutoSet.HIDE_ITEMS, AutoSet.HIDE_NEXT});
             break;
          case EFFECTS:
             switches(new String[]{"Xóa\nhào quang", "Xóa bom\nvà QCKK", "Xóa\nhợp thể", "Hào quang\nđặc biệt"},
@@ -326,7 +315,6 @@ public final class AutoMenu implements x5j3, CommandListener {
                new int[]{AutoSet.BEAN_PET, AutoSet.BEAN_ASK, AutoSet.BEAN_GIVE, AutoSet.BEAN_TREE});
             break;
          case USE: AutoItem.flipUse((xkok)arg); break;
-         case VISIT: AutoMod.visit((BossRow)arg); break;
          case LAB_ONCE: AutoLab.one(); break;
          case LAB_AUTO: AutoLab.start(); break;
          case NEXT_MAP: AutoMap.enter((xgl2)arg); break;

@@ -7,12 +7,12 @@ import x.*;
 /** Menu mod: lệnh chat và các việc tự động khác ngoài tàn sát; chạy mỗi nhịp game. */
 public final class AutoMod {
    private static final String[] COMMANDS = {
-      "cd", "atv", "hs", "ats", "rsk", "atc", "buff", "abf", "ak", "anhat", "annguoi", "anquai", "anitem", "vdh", "sb", "nb", "fb", "akb", "ahs",
+      "cd", "atv", "hs", "ats", "rsk", "atc", "buff", "abf", "ak", "anhat", "anitem", "nb", "fb", "akb", "ahs",
       "bando", "vutdo", "buy", "ant", "cskb"
    };
    private static final int[] SWITCH = {
       -1, AutoSet.GOLD_BAR, AutoSet.NAMEK, AutoSet.SKILLS, -1, AutoSet.CHAT, AutoSet.BEAN_ME, AutoSet.BEAN_PET, AutoSet.HIT, AutoSet.PICK,
-      AutoSet.HIDE_CHARS, AutoSet.HIDE_MOBS, AutoSet.HIDE_ITEMS, AutoSet.CLIMB, AutoSet.FIND_BOSS, AutoSet.DODGE, AutoSet.FOCUS_BOSS,
+      AutoSet.HIDE_ITEMS, AutoSet.DODGE, AutoSet.FOCUS_BOSS,
       AutoSet.HIT_BOSS, AutoSet.REVIVE, AutoSet.SELL, AutoSet.DROP, AutoSet.BUY, AutoSet.PASSIVE, AutoSet.CAPSULE
    };
 
@@ -103,7 +103,7 @@ public final class AutoMod {
          xq8f.xvkd_Z(0);
       } else if (k == AutoSet.HUNT && !v) {
          AutoHunt.stop();
-      } else if (k == AutoSet.FIND_BOSS || k == AutoSet.DODGE) {
+      } else if (k == AutoSet.DODGE) {
          bossAt = 0L;
          fledFrom = -1;
       } else if (k == AutoSet.PASSIVE && v) {
@@ -113,8 +113,6 @@ public final class AutoMod {
 
    private static String why(x7cd p, int k) {
       switch (k) {
-         case AutoSet.HIDE_MOBS: return AutoSet.on[AutoSet.HUNT] ? "Đang tàn sát, tắt tàn sát rồi hãy ẩn quái" : null;
-         case AutoSet.HUNT: return AutoSet.on[AutoSet.HIDE_MOBS] ? "Đang ẩn quái, tắt ẩn quái rồi hãy tàn sát" : null;
          case AutoSet.NAMEK: return p.x3u4_B == 1 ? null : "Bạn không phải Namek";
          case AutoSet.GOLD_BAR: return find(p, GOLD_BAR) < 0 ? "Đã hết Thỏi vàng" : null;
          case AutoSet.CAPSULE: return find(p, SECRET_CAPSULE) < 0 ? "Đã hết Capsule kì bí" : null;
@@ -235,9 +233,6 @@ public final class AutoMod {
       }
       if (AutoSet.num[AutoSet.RUN] > 0L) {
          me.x38g_I = (int)AutoSet.num[AutoSet.RUN];
-      }
-      if (AutoSet.on[AutoSet.CLIMB]) {
-         climb(me);
       }
       AutoHunt.tick(p, me, now);
       AutoItem.tick(p, me, now);
@@ -366,30 +361,6 @@ public final class AutoMod {
       }
    }
 
-   // ---------------------------------------------------------------- vượt địa hình
-
-   private static boolean wall(int x, int y, int dir) {
-      return x2qg.x3u4_Z(x, y, dir > 0 ? 4 : 8);
-   }
-
-   /** Đang đi mà đụng vách thì nhảy lên đỉnh vách. */
-   private static void climb(xyhq me) {
-      if (me.x1oh_I != 2 && me.x1oh_I != 4 && me.x1oh_I != 10) {
-         return;
-      }
-      int x = me.xvkd_I + me.xv4z_I * 24;
-      int y = me.xyhq_I - 12;
-      if (x < 24 || x > x2qg.xyhq_I - 24 || !wall(x, y, me.xv4z_I)) {
-         return;
-      }
-      while (y > 48 && wall(x, y, me.xv4z_I)) {
-         y -= 24;
-      }
-      if (y > 48) {
-         jump(me, x, y / 24 * 24 + 24);
-      }
-   }
-
    // ---------------------------------------------------------------- cờ, đậu bang, cây đậu
 
    private static void guard(xyhq me, long now) {
@@ -502,27 +473,7 @@ public final class AutoMod {
       return v;
    }
 
-   static void visit(BossRow b) {
-      say("Đang tới " + b.name + " - " + b.map);
-      go(b.mapId, b.x, b.y);
-   }
-
    private static void boss(x7cd p, xyhq me, long now) {
-      if (AutoSet.on[AutoSet.FIND_BOSS] && now >= bossAt) {
-         Vector v = bosses();
-         for (int i = 0; i < v.size(); i++) {
-            BossRow b = (BossRow)v.elementAt(i);
-            if (AutoSet.bossNamed(b.name)) {
-               AutoSet.on[AutoSet.FIND_BOSS] = false;
-               visit(b);
-               return;
-            }
-         }
-         if (bossAt == 0L) {
-            say("Chưa có boss " + AutoSet.text[AutoSet.BOSSES] + ", có là tự tới");
-         }
-         bossAt = now + 5000L;
-      }
       if (!AutoSet.on[AutoSet.DODGE]) {
          return;
       }
