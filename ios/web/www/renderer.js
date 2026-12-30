@@ -83,7 +83,7 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.viewport(0, 0, NRO.W, NRO.H);
+    gl.viewport(0, gl.canvas.height - NRO.H, NRO.W, NRO.H);   // khớp góc trên bên trái, phần dư bị cắt
     gl.uniform2f(gl.getUniformLocation(program, 'viewScale'), 2 / NRO.W, 2 / NRO.H);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);

@@ -40,7 +40,7 @@
     function send(type, e) {
       const r = canvas.getBoundingClientRect();
       const clamp = (v, size) => Math.max(0, Math.min(size - 1, Math.floor(v)));
-      NRO.on(type, clamp(((e.clientX - r.left) * NRO.W) / r.width, NRO.W), clamp(((e.clientY - r.top) * NRO.H) / r.height, NRO.H), null);
+      NRO.on(type, clamp(((e.clientX - r.left) * canvas.width) / r.width, NRO.W), clamp(((e.clientY - r.top) * canvas.height) / r.height, NRO.H), null);
     }
     function release(e) {
       if (e.pointerId !== finger) return;

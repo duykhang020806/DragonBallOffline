@@ -49,7 +49,9 @@ static NSData *savesJson(void) {
     NSData *d;
     if ([f isEqualToString:@"saves.json"]) d = savesJson();
     else d = [NSData dataWithContentsOfFile:[[[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"www"] stringByAppendingPathComponent:f] options:1 error:0];
+    // Thêm loại file mới vào www/ thì khai ở đây: sai kiểu là WebKit bỏ qua cả file (.css mất hết giao diện)
     if ([x isEqualToString:@"html"]) type = @"text/html; charset=utf-8";
+    else if ([x isEqualToString:@"css"]) type = @"text/css; charset=utf-8";
     else if ([x isEqualToString:@"js"]) type = @"text/javascript; charset=utf-8";
     else if ([x isEqualToString:@"json"]) type = @"application/json; charset=utf-8";
     NSDictionary *h = [NSDictionary dictionaryWithObjectsAndKeys:type, @"Content-Type", [NSString stringWithFormat:@"%lu", [d length]], @"Content-Length", @"no-store", @"Cache-Control", nil];
