@@ -483,6 +483,10 @@ public final class AdminMenu {
     // Map name (x.xk3w), Teleport (x.x6uu), Yardrat DCTT (x.xq7s) & LAN state (x.x391)
     private static Method mMapInfo;       // Lx/xk3w;.x3u4:(I)[Ljava/lang/String;
     private static Method mTeleport;      // Lx/x6uu;.x3u4:(III)Z
+    private static Method mMapOpen;       // Lx/xeor;.xvkd:(Lx/x7cd;I)Z
+    private static int tpWaitMapId = -1;  // chờ xem có tới được map này không
+    private static long tpWaitUntil;
+    private static String tpWaitLabel;
     private static Method mDcttBoss;      // Lx/xq7s;.x_dctt_boss:(III)Z
     private static Method mIsLanClient;   // Lx/x391;.xyhq:()Z
     private static Field fBossLiveRef;    // Lx/xzs3;.x3u4:Lx/xyhq;
@@ -1088,6 +1092,10 @@ public final class AdminMenu {
             mMapInfo = findMethod(cXk3w, "x3u4", String[].class, true, int.class);
             mTeleport = findMethod(cX6uu, "x3u4", boolean.class, true, int.class, int.class, int.class);
             try {
+                Class<?> cXeor = Class.forName("x.xeor", false, cl);
+                mMapOpen = findMethod(cXeor, "xvkd", boolean.class, true, cX7cd, int.class);
+            } catch (Throwable ignored) {}
+            try {
                 Class<?> cXq7s = Class.forName("x.xq7s", false, cl);
                 mDcttBoss = findMethod(cXq7s, "x_dctt_boss", boolean.class, true, int.class, int.class, int.class);
             } catch (Throwable ignored) {}
@@ -1205,6 +1213,7 @@ public final class AdminMenu {
             syncBabyBoss();
             syncChilledBoss();
             processPendingMapTeleport();
+            checkTeleportArrival();
             if (pendingAdminOpen) {
                 pendingAdminOpen = false;
                 AdminBuff.open();
@@ -3285,10 +3294,8 @@ public final class AdminMenu {
                 return;
             }
             if (mTeleport != null) {
-                String mapName = getMapName(targetMap);
-                mTeleport.invoke(null, Integer.valueOf(targetMap), Integer.valueOf(targetX), Integer.valueOf(targetY));
                 ModLog.log("TP to boss: " + bt.name + " map=" + targetMap + " (" + targetX + "," + targetY + ")");
-                xab6.x3u4("Đang đến " + bt.name + " - " + mapName);
+                teleportWithCheck(targetMap, targetX, targetY, bt.name + " - " + getMapName(targetMap));
             }
         } catch (Throwable t) {
             ModLog.logError("AdminMenu.teleportToBoss", t);
@@ -3874,14 +3881,71 @@ public final class AdminMenu {
                 }
             }
             if (mTeleport != null) {
-                String mapName = getMapName(mapId);
-                mTeleport.invoke(null, Integer.valueOf(mapId), Integer.valueOf(300), Integer.valueOf(336));
-                xab6.x3u4("Đang đến " + mapName);
+                int[] p = landingPoint(mapId);
+                teleportWithCheck(mapId, p[0], p[1], getMapName(mapId));
             }
         } catch (Throwable t) {
             ModLog.logError("AdminMenu.chatTp(" + mapId + ")", t);
             xab6.x3u4("Không thể dịch chuyển tới map " + mapId);
         }
+    }
+
+    /** Điểm đến của một cổng dẫn vào map này (game đặt nhân vật ở đó khi đi bộ sang); không có thì (300, 336). */
+    private static int[] landingPoint(int mapId) {
+        try {
+            // đuôi mỗi cổng trong bảng map: ...,mapĐích,x,y]
+            java.util.regex.Pattern p = java.util.regex.Pattern.compile("," + mapId + ",(\\d+),(\\d+)\\]");
+            for (int id = 0; mMapInfo != null && id < 220; id++) {
+                String[] info = id == mapId ? null : (String[]) mMapInfo.invoke(null, Integer.valueOf(id));
+                if (info == null || info.length <= 10 || info[10] == null) continue;
+                java.util.regex.Matcher m = p.matcher(info[10]);
+                if (m.find()) return new int[] {Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2))};
+            }
+        } catch (Throwable t) {
+            ModLog.logError("AdminMenu.landingPoint(" + mapId + ")", t);
+        }
+        return new int[] {300, 336};
+    }
+
+    /**
+     * x6uu.x3u4(III) vẫn trả true khi map bị khoá, nên kiểm khoá trước (cùng điều kiện với xeor),
+     * còn "Đã đến" thì chờ {@link #checkTeleportArrival} thấy map hiện tại đúng là map đích.
+     */
+    private static void teleportWithCheck(int mapId, int x, int y, String label) throws Exception {
+        tpWaitMapId = -1;
+        Object player = getSavePlayer();
+        if (mMapOpen != null && player != null
+                && !((Boolean) mMapOpen.invoke(null, player, Integer.valueOf(mapId))).booleanValue()) {
+            xab6.x3u4(getMapName(mapId) + " còn khoá, chưa bay tới được");
+            return;
+        }
+        if (!((Boolean) mTeleport.invoke(null, Integer.valueOf(mapId), Integer.valueOf(x), Integer.valueOf(y))).booleanValue()) {
+            xab6.x3u4("Chưa chuyển map được, hãy thử lại sau");
+            return;
+        }
+        if (fMapIdStatic == null) {
+            xab6.x3u4("Đang đến " + label);
+            return;
+        }
+        tpWaitMapId = mapId;
+        tpWaitLabel = label;
+        tpWaitUntil = System.currentTimeMillis() + 5000L;
+    }
+
+    private static void checkTeleportArrival() {
+        if (tpWaitMapId < 0) return;
+        try {
+            if (fMapIdStatic.getInt(null) == tpWaitMapId) {
+                xab6.x3u4("Đã đến " + tpWaitLabel);
+            } else if (System.currentTimeMillis() < tpWaitUntil) {
+                return;
+            } else {
+                xab6.x3u4("Không đến được " + tpWaitLabel);
+            }
+        } catch (Throwable t) {
+            ModLog.logError("AdminMenu.checkTeleportArrival", t);
+        }
+        tpWaitMapId = -1;
     }
 
     // --- Boss Baby (Map 179 - Phòng thí nghiệm Myuu): 3 forms (200M / 300M / 500M HP) + +30% drops ---
