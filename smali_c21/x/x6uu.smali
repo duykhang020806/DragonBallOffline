@@ -10213,6 +10213,53 @@
     move v1, v2
 
     :cond_74
+    invoke-static {v10}, Lx/x6gh;->x_has_dophale(Lx/x7cd;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_spl_done
+
+    invoke-static {v11}, Lx/x6uu;->x004(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_spl_noncold
+
+    const/16 v4, 0xa
+
+    goto :goto_spl_roll
+
+    :cond_spl_noncold
+    const/4 v4, 0x5
+
+    :goto_spl_roll
+    invoke-static {v14}, Lx/x4jp;->x3u4(I)I
+
+    move-result v2
+
+    if-ge v2, v4, :cond_spl_done
+
+    array-length v5, v8
+
+    if-ge v1, v5, :cond_spl_done
+
+    const/4 v4, 0x7
+
+    invoke-static {v4}, Lx/x4jp;->x3u4(I)I
+
+    move-result v4
+
+    add-int/lit16 v4, v4, 0x1b9
+
+    invoke-static {v0, v4, v12, v3, v6}, Lx/x4jp;->xvkd(Lx/x9io;IIII)I
+
+    move-result v4
+
+    aput v4, v8, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    :cond_spl_done
     const/16 v2, 0xa1
 
     const/16 v15, 0x3e8
