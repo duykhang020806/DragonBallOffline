@@ -204,6 +204,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
 
    /** Trang đang mở ở màn PAGE. */
    private Page page;
+   private boolean alone;
    private String leftText;
    private Page boxPage;
    private TextBox box;
@@ -225,6 +226,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       me = s;
       s.typed.removeAllElements();
       s.seen = 0;
+      s.alone = false;
       s.go(s.tab);
       // Lời thoại đã có sẵn trước khi mở menu thì cất ngay
       popped = x004.xvkd_x004;
@@ -372,6 +374,13 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
 
    // ---------------------------------------------------------------- các trang riêng (Page)
 
+   /** Mở riêng một trang, quay lại là đóng luôn (menu mod dùng, không dính tới menu admin). */
+   static void alone(Page p) {
+      show();
+      me.alone = true;
+      open(p, null);
+   }
+
    /** Mở trang con; quay lại sẽ về đúng trang / tab đang đứng. */
    static void openChild(Page p) {
       open(p, me.view == PAGE ? me.page : null);
@@ -409,6 +418,8 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       BuffScr s = me;
       if (s.page != null && s.page.parent != null) {
          s.show(s.page.parent);
+      } else if (s.alone) {
+         s.close();
       } else {
          s.go(TOOLS);
       }
@@ -419,9 +430,13 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
    }
 
    static void askText(String title, String text) {
+      askText(title, text, 30);
+   }
+
+   static void askText(String title, String text, int max) {
       BuffScr s = me;
       s.boxPage = s.page;
-      s.box = new TextBox(title, "", 30, 0);
+      s.box = new TextBox(title, "", max, 0);
       s.box.setString(text);
       s.box.addCommand(OK);
       s.box.addCommand(CANCEL);

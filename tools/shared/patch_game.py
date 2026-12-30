@@ -3,7 +3,7 @@
   python -I patch_game.py <thư mục smali_c21> <refs.txt>
 
 1. Mở quyền public cho đúng những thành viên mà mã dùng chung chạm tới (refs.txt do SharedTool refs tạo ra).
-2. Gắn các điểm móc gọi mod.GameMod / mod.BuyDlg.
+2. Gắn các điểm móc gọi mod.GameMod / mod.BuyDlg và menu mod (mod.Auto*).
 """
 import os
 import re
@@ -100,6 +100,43 @@ def swap(cls, sig, old, new, count=1):
     print("móc:", cls, sig or old)
 
 
+def swap_re(cls, sig, old, new, count):
+    """Như swap nhưng tìm bằng biểu thức chính quy; mẫu new không được khớp lại old."""
+    text = load(cls)
+    a, b = method(cls, sig)
+    body, n = re.subn(old, new, text[a:b])
+    if n == 0:
+        return
+    if n != count:
+        raise SystemExit("%s.%s: cần %d chỗ, thấy %d" % (cls, sig, count, n))
+    store(cls, text[:a] + body + text[b:])
+    print("móc:", cls, sig)
+
+
+def mod_hooks():
+    """Menu mod (tàn sát, auto...): mod.AutoMenu, AutoMod, AutoPaint, AutoLab."""
+    scene = "x004(Lx/xrin;)V"
+    # Phím M và nút ở mép phải
+    entry("x/xjcx", "keyPressed(I)V", "    invoke-static/range {p1 .. p1}, Lmod/AutoMenu;->key(I)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoMenu;->key")
+    line = "    invoke-static {}, Lmod/AdminMenu;->handleFocusBossNativeTouch()V\n"
+    swap("x/x1at", "x43l()V", line, line + "\n    invoke-static {}, Lmod/AutoMenu;->touch()V\n")
+    # Vẽ: thông tin trên màn hình, ẩn người / quái / item, chớp trắng, màu nền, hào quang
+    entry("x/x1at", scene, "    invoke-static {}, Lmod/AutoPaint;->before()V\n", "AutoPaint;->before")
+    line = "    sget-object v0, Lx/xzuu;->x004:Lx/xzuu;\n\n    invoke-virtual {v0, v3}, Lx/xzuu;->x3u4(Lx/xrin;)V\n"
+    swap("x/x1at", scene, line, "    invoke-static {v3}, Lmod/AutoPaint;->over(Lx/xrin;)V\n\n" + line)
+    swap_re("x/x1at", scene, r"invoke-virtual (\{v\d+, v3\}), Lx/x9io;->x3u4\(Lx/xrin;\)V", r"invoke-static \1, Lmod/AutoPaint;->mob(Lx/x9io;Lx/xrin;)V", 1)
+    swap_re("x/x1at", scene, r"invoke-virtual (\{v\d+, v3\}), Lx/xjn4;->x3u4\(Lx/xrin;\)V", r"invoke-static \1, Lmod/AutoPaint;->drop(Lx/xjn4;Lx/xrin;)V", 1)
+    # Chỉ những vòng có xét null sau đó
+    swap_re("x/x1at", scene, r"Lx/xcu2;->xyhq\(Lx/xyhq;\)Lx/xyhq;(\n\n    move-result-object v\d+\n    :try_end_)", r"Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;\1", 5)
+    entry("x/xjcx", "xyhq(Lx/xrin;)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoPaint;->ground(Lx/xrin;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoPaint;->ground")
+    line = "    invoke-direct/range {p0 .. p1}, Lx/xyhq;->x1oh(Lx/xrin;)V\n"
+    swap("x/xyhq", "xvkd(Lx/xrin;)V", line, "    invoke-static/range {p0 .. p1}, Lmod/AutoPaint;->aura(Lx/xyhq;Lx/xrin;)V\n\n" + line)
+    # Tin boss, lời của đệ, nâng cấp tự động
+    entry("x/x1at", "x3u4(Ljava/lang/String;)V", "    invoke-static/range {p1 .. p1}, Lmod/AutoPaint;->news(Ljava/lang/String;)V\n", "AutoPaint;->news")
+    entry("x/xg8h", "x3u4(Ljava/lang/String;)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoMod;->petSaid(Ljava/lang/String;)V\n", "AutoMod;->petSaid")
+    entry("x/xv9c", "x3u4([I)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoLab;->ask([I)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoLab;->ask")
+
+
 def hooks():
     # TNSM: hệ số riêng cho người chơi và đệ
     swap("x/x6uu", None, "invoke-static {v0, v9, v10}, Lx/xc40;->xvkd(Lx/x7cd;J)J", "invoke-static {v0, v9, v10}, Lmod/GameMod;->exp(Lx/x7cd;J)J")
@@ -133,6 +170,7 @@ def hooks():
 
 open_members()
 hooks()
+mod_hooks()
 for cls in sorted(changed):
     with open(os.path.join(root, cls + ".smali"), "w", encoding="utf-8", newline="") as f:
         f.write(files[cls].replace("\n", "\r\n") if cls in crlf else files[cls])

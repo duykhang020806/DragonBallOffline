@@ -238,6 +238,7 @@ public final class BuyDlg extends xvcv implements x5j3, CommandListener {
    /** Trước khi menu hiện: nếu là menu mua trong cửa hàng thì nối thêm "Mua nhiều". */
    public static void menu(xfi1 v) {
       try {
+         AutoMenu.bagMenu(v);
          for (int i = 0; v != null && i < v.size(); i++) {
             Object o = v.elementAt(i);
             if (!(o instanceof xav5)) {

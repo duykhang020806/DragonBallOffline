@@ -244,7 +244,7 @@
 
 .field private static xa7i:[I
 
-.field private static xa8n:I
+.field public static xa8n:I
 
 .field private static xafd:I
 
@@ -266,7 +266,7 @@
 
 .field private static xayw:Z
 
-.field private static xbci:I
+.field public static xbci:I
 
 .field private static xbu9:I
 
@@ -302,7 +302,7 @@
 
 .field private static xfxq:Z
 
-.field private static xh1g:I
+.field public static xh1g:I
 
 .field public static xh52:I
 
@@ -344,7 +344,7 @@
 
 .field public static xjjj:Z
 
-.field private static xjjj:[I
+.field public static xjjj:[I
 
 .field private static xjvg:I
 
@@ -382,7 +382,7 @@
 
 .field public static xmrf:Z
 
-.field private static xmrf:[I
+.field public static xmrf:[I
 
 .field private static xo5j:I
 
@@ -416,7 +416,7 @@
 
 .field private static xrzw:Z
 
-.field private static xsqp:I
+.field public static xsqp:I
 
 .field public static xss0:I
 
@@ -592,7 +592,7 @@
 
 .field private x8mt:Z
 
-.field x99k:I
+.field public x99k:I
 
 .field public x9io:Z
 
@@ -606,7 +606,7 @@
 
 .field x9xs:Z
 
-.field private xaqf:J
+.field public xaqf:J
 
 .field public xaqf:Z
 
@@ -618,7 +618,7 @@
 
 .field private xf2c:I
 
-.field private xf2c:Z
+.field public xf2c:Z
 
 .field public xhyo:I
 
@@ -692,7 +692,7 @@
 
 .field private xvy0:I
 
-.field private xxcf:I
+.field public xxcf:I
 
 .field private xxx5:I
 
@@ -2093,6 +2093,8 @@
 
 .method private x004(Lx/xrin;)V
     .registers 38
+
+    invoke-static {}, Lmod/AutoPaint;->before()V
 
     move-object/from16 v1, p0
 
@@ -5078,7 +5080,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_a7e
@@ -5166,6 +5168,8 @@
     add-int/2addr v2, v12
 
     invoke-static {v3, v2, v12, v0}, Lx/x1at;->x3u4(Lx/xrin;III)V
+
+    invoke-static {v3}, Lmod/AutoPaint;->over(Lx/xrin;)V
 
     sget-object v0, Lx/xzuu;->x004:Lx/xzuu;
 
@@ -5445,7 +5449,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_bc4
@@ -5922,7 +5926,7 @@
 
     check-cast v2, Lx/xjn4;
 
-    invoke-virtual {v2, v3}, Lx/xjn4;->x3u4(Lx/xrin;)V
+    invoke-static {v2, v3}, Lmod/AutoPaint;->drop(Lx/xjn4;Lx/xrin;)V
 
     add-int/lit8 v0, v0, 0x1
 
@@ -5976,7 +5980,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_d92
@@ -6084,7 +6088,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v0
     :try_end_df0
@@ -6222,7 +6226,7 @@
 
     check-cast v2, Lx/x9io;
 
-    invoke-virtual {v2, v3}, Lx/x9io;->x3u4(Lx/xrin;)V
+    invoke-static {v2, v3}, Lmod/AutoPaint;->mob(Lx/x9io;Lx/xrin;)V
 
     add-int/lit8 v0, v0, 0x1
 
@@ -6276,7 +6280,7 @@
 
     check-cast v0, Lx/xyhq;
 
-    invoke-static {v0}, Lx/xcu2;->xyhq(Lx/xyhq;)Lx/xyhq;
+    invoke-static {v0}, Lmod/AutoPaint;->who(Lx/xyhq;)Lx/xyhq;
 
     move-result-object v18
     :try_end_e98
@@ -15994,6 +15998,8 @@
 
     :cond_248
     invoke-static {}, Lmod/AdminMenu;->handleFocusBossNativeTouch()V
+
+    invoke-static {}, Lmod/AutoMenu;->touch()V
 
     sget v1, Lx/x1at;->x43l:I
 
@@ -32122,6 +32128,8 @@
 
 .method public final x3u4(Ljava/lang/String;)V
     .registers 4
+
+    invoke-static/range {p1 .. p1}, Lmod/AutoPaint;->news(Ljava/lang/String;)V
 
     iget-boolean v0, p0, Lx/x1at;->xcor:Z
 

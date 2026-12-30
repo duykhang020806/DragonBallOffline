@@ -2540,7 +2540,7 @@ public final class AdminMenu {
         for (int idx = 0; idx < kept.size(); idx++) {
             BossEntry e = (BossEntry) kept.elementAt(idx);
             rows.addElement(new BossRow(BOSS_ID_OFFSET + e.index, e.name, e.alive ? getMapName(e.mapId) : "",
-                    e.hp, e.maxHp, e.alive, e.head, e.body, e.leg));
+                    e.hp, e.maxHp, e.alive, e.head, e.body, e.leg, e.mapId, e.tx, e.ty));
         }
         return rows;
     }
@@ -2867,6 +2867,9 @@ public final class AdminMenu {
             if ("xacnhancheat".equals(t)) {
                 setCheatUnlocked(true);
                 pendingAdminOpen = true;
+                return true;
+            }
+            if (AutoMod.command(t)) {
                 return true;
             }
             SmartBotAI.onPlayerChat(s);

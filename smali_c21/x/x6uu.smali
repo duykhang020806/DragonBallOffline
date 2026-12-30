@@ -19,7 +19,7 @@
 
 .field private static final x3u4:[J
 
-.field private static x3u4:[Lx/xgl2;
+.field public static x3u4:[Lx/xgl2;
 
 .field private static final x3u4:[[[I
 
@@ -9256,7 +9256,7 @@
     return p0
 .end method
 
-.method private static x3u4(Lx/xgl2;Lx/x7cd;Lx/xyhq;J)Z
+.method public static x3u4(Lx/xgl2;Lx/x7cd;Lx/xyhq;J)Z
     .registers 15
 
     invoke-static {p2}, Lx/x6uu;->x3u4(Lx/xyhq;)Z
