@@ -19861,6 +19861,15 @@
 
     if-gtz v1, :cond_72
 
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    if-eq p0, v1, :cond_skip_xi_hut
+
+    invoke-static {p0}, Lmod/AdminMenu;->sayDodgeMiss(Ljava/lang/Object;)V
+
+    :cond_skip_xi_hut
     iget-boolean v0, p0, Lx/xyhq;->xaqf:Z
 
     if-eqz v0, :cond_66

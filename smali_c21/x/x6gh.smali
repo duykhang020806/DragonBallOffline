@@ -11488,13 +11488,18 @@
     :cond_24
     iget-object p2, p0, Lx/xe73;->xvkd:[I
 
-    aget p3, p2, p1
+    aget v1, p2, p1
+
+    add-int/lit8 v1, v1, 0x2
+
+    if-le v1, p3, :cond_glt_ok
+
+    move v1, p3
+
+    :cond_glt_ok
+    aput v1, p2, p1
 
     const/4 p4, 0x1
-
-    add-int/2addr p3, p4
-
-    aput p3, p2, p1
 
     invoke-virtual {p0}, Lx/xe73;->xvkd()V
 
@@ -14132,6 +14137,8 @@
     iget p0, p0, Lx/x7cd;->x5e6:I
 
     if-ge v0, p0, :cond_12
+
+    invoke-static {}, Lmod/AdminMenu;->sayLocalDodgeMiss()V
 
     const/4 p0, 0x1
 
