@@ -20,7 +20,7 @@ Jar J2ME được TeaVM chuyển thành `game.js`, chạy trong một WKWebView 
 | `web/src` | Lớp J2ME (`javax.microedition.*`) viết lại cho iOS, gọi xuống JavaScript qua `ios/Js.java` |
 | `web/www` | Phần nền JavaScript: đọc PNG, vẽ WebGL, tiếng, lưu game, chạm, ô nhập chữ |
 | `shell` | App iOS bọc ngoài (`main.m`) và khai báo tối thiểu thay cho iOS SDK |
-| `tool` | `IosBuild.java` (jar -> `game.js`), `pack_assets.py` (gom tài nguyên), `pack_ipa.py` (đóng gói) |
+| `tool` | `IosBuild.java` (jar -> `game.js`), `PanelShift.java` (dời bảng tránh tai thỏ), `pack_assets.py` (gom tài nguyên), `pack_ipa.py` (đóng gói) |
 | `assets` | Ảnh và chữ riêng cho zoom 4 và 2 |
 
 ## Mức zoom
@@ -35,6 +35,10 @@ Chọn theo số điểm ảnh thật của màn hình, cùng bảng ngưỡng v
 | 1 | nhỏ hơn | | x1 trong jar |
 
 Bản gốc khóa zoom 2 và 4; `IosBuild.java` mở lại lúc chuyển mã, jar và APK không đổi. Thêm ảnh x4 đẹp hơn: bỏ file vào `assets/x4` theo đúng đường dẫn của ảnh x3, cỡ bằng 4/3. `tool/make_zoom_assets.py` tạo lại cả thư mục `assets`.
+
+## Tai thỏ và Dynamic Island
+
+Cảnh game vẽ tràn cả màn hình. Bảng hai bên và menu admin thì chừa `NRO.side` ở mỗi bên (lấy từ vùng an toàn của iOS, máy không có tai thỏ là 0). Menu admin nhận lề qua `BuffScr.margin`; bảng của game do `PanelShift.java` sửa lúc chuyển mã.
 
 ## Thử nhanh trên máy tính
 

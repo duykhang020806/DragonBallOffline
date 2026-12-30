@@ -22,6 +22,7 @@ html, body {
 #cv {
   position: fixed;
   top: 0;
+  left: 0;
   image-rendering: pixelated;
   touch-action: none;
 }

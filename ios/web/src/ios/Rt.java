@@ -33,6 +33,18 @@ public final class Rt {
       return "microedition.platform".equals(k) ? "iOS" : null;
    }
 
+   private static final int SIDE = Js.side();
+
+   /** Lề hai bên màn hình cho các bảng, đơn vị của game. */
+   public static int side() {
+      return SIDE;
+   }
+
+   /** X của bảng khi chưa dời; position: 0 = bảng trái, 1 = bảng phải. */
+   public static int unshifted(int x, int position) {
+      return position == 1 ? x + SIDE : x - SIDE;
+   }
+
    public static int threads() {
       return 1;
    }

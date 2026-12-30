@@ -18,6 +18,7 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.MethodNode;
 import org.teavm.diagnostics.DefaultProblemTextConsumer;
 import org.teavm.diagnostics.Problem;
 import org.teavm.tooling.ConsoleTeaVMToolLog;
@@ -27,7 +28,8 @@ import org.teavm.vm.TeaVMOptimizationLevel;
 
 /**
  * IosBuild game.jar shimClasses gameClasses outDir teavmLibs [debug]
- * 1. Chỉnh bytecode của game: bỏ khóa luồng (luồng TeaVM chỉ đổi nhau khi ngủ), đổi vài hàm hệ thống sang ios.Rt.
+ * 1. Chỉnh bytecode của game: bỏ khóa luồng (luồng TeaVM chỉ đổi nhau khi ngủ), đổi vài hàm hệ thống sang ios.Rt,
+ *    mở zoom 4 và 2, dời bảng hai bên tránh tai thỏ (PanelShift).
  * 2. Biên dịch tất cả sang outDir/game.js.
  */
 public class IosBuild {
@@ -46,6 +48,9 @@ public class IosBuild {
       convert(new File(a[0]), game.toPath(), shim.toPath());
       if (zooms != 4) {
          throw new IOException("zoom unlock: expected 4 instructions to patch, found " + zooms);
+      }
+      if (PanelShift.count != PanelShift.EXPECTED) {
+         throw new IOException("panel shift: expected " + PanelShift.EXPECTED + " places to patch, found " + PanelShift.count);
       }
       List<File> cp = new ArrayList<>();
       cp.add(shim);
@@ -146,7 +151,21 @@ public class IosBuild {
             locks++;
          }
          final String method = n + d;
-         return new MethodVisitor(Opcodes.ASM9, super.visitMethod(ac & ~Opcodes.ACC_SYNCHRONIZED, n, d, s, ex)) {
+         final MethodVisitor out = rewrite(method, super.visitMethod(ac & ~Opcodes.ACC_SYNCHRONIZED, n, d, s, ex));
+         if (!cls.equals(PanelShift.CLASS)) {
+            return out;
+         }
+         return new MethodNode(Opcodes.ASM9, ac, n, d, s, ex) {
+            @Override
+            public void visitEnd() {
+               PanelShift.apply(this);
+               accept(out);
+            }
+         };
+      }
+
+      private MethodVisitor rewrite(final String method, MethodVisitor to) {
+         return new MethodVisitor(Opcodes.ASM9, to) {
             @Override
             public void visitInsn(int op) {
                if (op == Opcodes.MONITORENTER || op == Opcodes.MONITOREXIT) {

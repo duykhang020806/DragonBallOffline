@@ -3,6 +3,7 @@ package ios;
 import javax.microedition.lcdui.Display;
 import javax.microedition.media.Manager;
 import main.GameMidlet;
+import mod.BuffScr;
 
 public final class Main {
    /** Cùng số với NRO.EVENT trong www/core.js; các số khác do Display và Canvas xử lý. */
@@ -31,6 +32,7 @@ public final class Main {
             }).start();
          }
       });
+      BuffScr.margin(Rt.side());
       midlet = new GameMidlet();
       midlet.startApp();
    }

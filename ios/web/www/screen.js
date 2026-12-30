@@ -9,12 +9,14 @@
   const SETTLE_STEP = 50, SETTLE_SAME = 4, SETTLE_MAX = 4000;
   let canvas, pixelScale = 1;
 
-  /** Vùng dùng được, tính bằng pt, luôn theo chiều ngang và đã trừ tai thỏ. */
+  /** Cả màn hình, tính bằng pt, luôn theo chiều ngang; side: phần mép bị tai thỏ và góc bo che. */
   function layout() {
-    const style = getComputedStyle(document.getElementById('safe'));
-    const left = parseFloat(style.paddingLeft) || 0, right = parseFloat(style.paddingRight) || 0;
-    const w = Math.max(window.innerWidth, window.innerHeight), h = Math.min(window.innerWidth, window.innerHeight);
-    return { w: w - left - right, h, left };
+    const safe = getComputedStyle(document.getElementById('safe'));
+    return {
+      w: Math.max(window.innerWidth, window.innerHeight),
+      h: Math.min(window.innerWidth, window.innerHeight),
+      side: Math.max(parseFloat(safe.paddingLeft) || 0, parseFloat(safe.paddingRight) || 0),
+    };
   }
 
   const density = () => window.devicePixelRatio || 1;
@@ -25,21 +27,25 @@
     return Number.isInteger(d) && zoom % d ? zoom * d : zoom;
   }
 
+  /** Cảnh game vẽ tràn cả màn hình; bảng và menu thì chừa NRO.side (đơn vị của game) ở hai bên. */
   sys.pickZoom = function () {
     const area = layout(), w = Math.round(area.w * density()), h = Math.round(area.h * density());
     for (const zoom of [4, 3, 2]) {
       const step = commonStep(zoom), [minW, minH] = MIN_SIZE[zoom];
-      NRO.W = Math.floor(w / step) * step;
-      NRO.H = Math.floor(h / step) * step;
-      if (sys.index[`x${zoom}/graphics.ready`] && NRO.W >= minW && NRO.H >= minH) {
+      // Làm tròn lên: dư vài điểm ảnh ngoài mép còn hơn hở viền đen
+      NRO.W = Math.ceil(w / step) * step;
+      NRO.H = Math.ceil(h / step) * step;
+      if (sys.index[`x${zoom}/graphics.ready`] && w >= minW && h >= minH) {
         NRO.zoom = zoom;
+        NRO.side = Math.ceil((area.side * density()) / zoom);
         return;
       }
     }
     pixelScale = Math.max(1, Math.round(h / ZOOM1_HEIGHT));
     NRO.zoom = 1;
-    NRO.W = Math.floor(w / pixelScale);
-    NRO.H = Math.floor(h / pixelScale);
+    NRO.side = Math.ceil((area.side * density()) / pixelScale);
+    NRO.W = Math.ceil(w / pixelScale);
+    NRO.H = Math.ceil(h / pixelScale);
   };
 
   /** Lúc app đang mở, iPhone có thể còn báo màn hình dọc và chưa có vùng tai thỏ: đợi nằm ngang và ổn định. */
@@ -57,10 +63,9 @@
   });
 
   function placeCanvas() {
-    const area = layout(), d = density(), w = NRO.W * pixelScale, h = NRO.H * pixelScale;
-    canvas.style.left = area.left + Math.floor((area.w * d - w) / 2) / d + 'px';
-    canvas.style.width = w / d + 'px';
-    canvas.style.height = h / d + 'px';
+    const d = density();
+    canvas.style.width = (NRO.W * pixelScale) / d + 'px';
+    canvas.style.height = (NRO.H * pixelScale) / d + 'px';
   }
 
   sys.openScreen = function () {

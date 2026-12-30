@@ -78,6 +78,8 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
    private static final int C_WARN = 0xF1CDBF;
 
    private static BuffScr me;
+   /** Lề hai bên để tai thỏ không che; chỉ bản iOS đặt khác 0. */
+   private static int side;
 
    private int w;
    private int h;
@@ -443,6 +445,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       if (t == null ? this.leftText != null : !t.equals(this.leftText)) {
          this.leftText = t;
          super.xyhq_xav5 = t == null ? null : new xav5(t, this, CMD_LEFT, null);
+         this.placeButtons();
       }
    }
 
@@ -482,10 +485,35 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       return this.view <= MINE ? this.tfItem : (this.view == TOOLS ? this.tfTool : (this.view == OPTS ? this.tfOpt : (this.view == MAPS ? this.tfMap : null)));
    }
 
+   public static void margin(int m) {
+      side = m;
+   }
+
+   private static int width() {
+      return xjcx.x652_I - 2 * side;
+   }
+
+   /** Có lề thì phải tự đặt chỗ cho nút dưới cùng, không thì game đặt sát mép. */
+   private void placeButtons() {
+      if (side > 0) {
+         place(super.xyhq_xav5, side + 1);
+         place(super.x004_xav5, xjcx.x652_I / 2 - 35);
+         place(super.x4qd_xav5, side + this.w - 71);
+      }
+   }
+
+   private static void place(xav5 b, int x) {
+      if (b != null) {
+         b.xvkd_I = x;
+         b.xyhq_I = xjcx.xaqf_I - xqfu.xy1y_I - 1;
+      }
+   }
+
    /** Tính lại bố cục theo kích thước màn hình hiện tại. */
    private void resize() {
-      this.w = xjcx.x652_I;
+      this.w = width();
       this.h = xjcx.xaqf_I;
+      this.placeButtons();
       boolean big = xjcx.x004_Z && this.h >= 300;
       this.itemH = big ? 33 : 27;
       this.lineH = big ? 25 : 20;
@@ -496,7 +524,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       this.cols = this.isForm() ? 1 : Math.max(1, Math.min(5, (this.w - 6) / (this.view == FILTER || this.view == MAPS ? 150 : (this.view == PAGE || this.view == TOOLS ? 240 : 205))));
       xj8y t = this.activeField();
       if (t != null) {
-         t.x3u4_I = 3;
+         t.x3u4_I = side + 3;
          t.xvkd_I = this.top + 1;
          t.xyhq_I = this.w - 6;
          this.top += t.x004_I + 4;
@@ -1748,7 +1776,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
          this.close();
          return;
       }
-      if (this.w != xjcx.x652_I || this.h != xjcx.xaqf_I) {
+      if (this.w != width() || this.h != xjcx.xaqf_I) {
          this.resize();
       }
       // Trễ một nhịp: lúc đó phím đã được game ghi nhận xong, không lọt sang màn hình khác
@@ -1913,7 +1941,7 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
    }
 
    private void pointer() {
-      int x = xjcx.xvkd_I;
+      int x = xjcx.xvkd_I - side;
       int y = xjcx.xyhq_I;
       if (xjcx.x1oh_Z) {
          if (!this.down) {
@@ -2105,6 +2133,8 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       g.x4qd_V(0, 0, xjcx.x652_I, xjcx.xaqf_I);
       fill(g, 0, 0, xjcx.x652_I, xjcx.xaqf_I, C_BG);
       if (this.w != 0) {
+         fill(g, 0, 0, xjcx.x652_I, this.tabH, C_BAR);
+         g.x3u4_V(side, 0);
          this.paintHead(g);
          g.x4qd_V(0, this.top, this.bodyW, this.bottom - this.top);
          this.paintRows(g);
@@ -2120,7 +2150,10 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
          this.paintScrollBar(g);
          xj8y t = this.activeField();
          if (t != null) {
+            // Ô chữ tự kiểm tra chạm nên dùng tọa độ thật của màn hình
+            g.x3u4_V(-side, 0);
             t.x3u4_V(g);
+            g.x3u4_V(side - g.x3u4_I(), -g.xvkd_I());
             g.x4qd_V(0, 0, this.w, this.h);
          }
          this.paintNote(g);

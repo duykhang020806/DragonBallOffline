@@ -24,6 +24,9 @@ public final class Js {
    @JSBody(script = "return NRO.H;")
    public static native int height();
 
+   @JSBody(script = "return NRO.side;")
+   public static native int side();
+
    @JSBody(params = "s", script = "NRO.log(s);")
    public static native void log(String s);
 
