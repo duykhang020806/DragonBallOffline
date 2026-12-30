@@ -3083,7 +3083,7 @@
 
     if-gt p2, v10, :cond_early_miss
 
-    const/16 v10, 0x64
+    const/16 v10, 0xc8
 
     invoke-static {v10}, Lx/x4jp;->x3u4(I)I
 
@@ -11085,7 +11085,7 @@
 .method private static x4qd(I)I
     .registers 2
 
-    const/16 v0, 0xfa
+    const/16 v0, 0x7d
 
     if-ge p0, v0, :cond_6
 
@@ -11094,7 +11094,7 @@
     return p0
 
     :cond_6
-    const/16 v0, 0x190
+    const/16 v0, 0xc8
 
     if-ge p0, v0, :cond_c
 
@@ -11103,7 +11103,7 @@
     return p0
 
     :cond_c
-    const/16 v0, 0x1a4
+    const/16 v0, 0xd2
 
     if-ge p0, v0, :cond_12
 
