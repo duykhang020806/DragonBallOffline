@@ -6428,7 +6428,7 @@
 
     if-ge v3, v2, :cond_4a
 
-    const-string p0, "H\u1ee5t"
+    const-string p0, "X\u00ed h\u1ee5t"
 
     invoke-virtual {v1, p0}, Lx/xyhq;->x3u4(Ljava/lang/String;)V
 
@@ -10912,6 +10912,10 @@
 
     invoke-static {v0}, Lx/xg8h;->xyhq(Lx/xyhq;)V
 
+    move-object/from16 v2, p2
+
+    invoke-static {v0, v2}, Lmod/AdminMenu;->sayReviveThanks(Ljava/lang/Object;Ljava/lang/Object;)V
+
     sget-object v0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     const/4 p0, 0x1
@@ -10966,6 +10970,14 @@
     iput v0, v1, Lx/x7cd;->xvy0:I
 
     invoke-static {v1, v3}, Lx/xg8h;->xyhq(Lx/x7cd;Lx/xyhq;)V
+
+    invoke-static {v1}, Lx/xg8h;->x3u4(Lx/x7cd;)Lx/xyhq;
+
+    move-result-object v0
+
+    move-object/from16 v2, p2
+
+    invoke-static {v0, v2}, Lmod/AdminMenu;->sayReviveThanks(Ljava/lang/Object;Ljava/lang/Object;)V
 
     :goto_c9
     return p0
@@ -12676,15 +12688,27 @@
 
     move-result v1
 
-    if-gez v1, :cond_29
+    if-ltz v1, :cond_try_main_bag
+
+    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
+
+    goto :goto_have_bean
+
+    :cond_try_main_bag
+    invoke-static {p0}, Lx/xg8h;->x_find_bag_bean(Lx/x7cd;)I
+
+    move-result v1
+
+    if-gez v1, :cond_use_main_bag
 
     invoke-static/range {p1 .. p3}, Lx/xg8h;->xyhq(Lx/xyhq;J)V
 
     return v0
 
-    :cond_29
-    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
+    :cond_use_main_bag
+    iget-object v2, p0, Lx/x7cd;->x004:[Lx/xe73;
 
+    :goto_have_bean
     aget-object v1, v2, v1
 
     iget v2, v1, Lx/xe73;->x3u4:I
@@ -12798,6 +12822,8 @@
     iget v0, p0, Lx/x7cd;->x4c3:I
 
     iput v0, p1, Lx/xyhq;->xma4:I
+
+    invoke-static {p0}, Lx/xpp4;->x3u4(Lx/x7cd;)V
 
     iget-object p0, p0, Lx/x7cd;->xvkd:[Lx/xe73;
 
@@ -15948,6 +15974,59 @@
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_5
+.end method
+
+.method private static x_find_bag_bean(Lx/x7cd;)I
+    .registers 5
+
+    const/4 v0, -0x1
+
+    if-nez p0, :cond_fb_ok
+
+    return v0
+
+    :cond_fb_ok
+    iget-object v2, p0, Lx/x7cd;->x004:[Lx/xe73;
+
+    if-nez v2, :cond_fb_init
+
+    return v0
+
+    :cond_fb_init
+    const/4 v1, 0x0
+
+    :goto_fb_loop
+    array-length v3, v2
+
+    if-lt v1, v3, :cond_fb_check
+
+    return v0
+
+    :cond_fb_check
+    aget-object v3, v2, v1
+
+    if-eqz v3, :cond_fb_next
+
+    invoke-virtual {v3}, Lx/xe73;->x3u4()Z
+
+    move-result p0
+
+    if-nez p0, :cond_fb_next
+
+    iget p0, v3, Lx/xe73;->x3u4:I
+
+    invoke-static {p0}, Lx/xbmw;->x3u4(I)I
+
+    move-result p0
+
+    if-ltz p0, :cond_fb_next
+
+    return v1
+
+    :cond_fb_next
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_fb_loop
 .end method
 
 .method private static x652()V
