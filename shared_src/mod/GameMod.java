@@ -97,6 +97,7 @@ public final class GameMod {
          if (p != null) {
             BuffScr.popup();
             AdminTool.tick(p);
+            AutoMod.tick(p);
          }
       } catch (Exception e) {
          e.printStackTrace();

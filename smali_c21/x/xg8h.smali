@@ -6460,6 +6460,8 @@
 .method public static x3u4(Ljava/lang/String;)V
     .registers 2
 
+    invoke-static/range {p0 .. p0}, Lmod/AutoMod;->petSaid(Ljava/lang/String;)V
+
     invoke-static {}, Lx/xyhq;->xyhq()Lx/xyhq;
 
     move-result-object v0
@@ -6873,7 +6875,7 @@
     return-void
 .end method
 
-.method private static x3u4(Lx/x7cd;I)V
+.method public static x3u4(Lx/x7cd;I)V
     .registers 6
 
     if-eqz p0, :cond_72

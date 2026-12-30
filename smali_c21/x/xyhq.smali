@@ -148,7 +148,7 @@
 
 .field public x38g:I
 
-.field private x38g:J
+.field public x38g:J
 
 .field public x38g:Z
 
@@ -536,7 +536,7 @@
 
 .field public xpwz:I
 
-.field xpwz:Z
+.field public xpwz:Z
 
 .field public xqdt:I
 
@@ -28802,6 +28802,8 @@
     invoke-virtual/range {v1 .. v7}, Lx/xt1s;->x3u4(IIIIILx/xrin;)V
 
     :cond_2f9
+    invoke-static/range {p0 .. p1}, Lmod/AutoPaint;->aura(Lx/xyhq;Lx/xrin;)V
+
     invoke-direct/range {p0 .. p1}, Lx/xyhq;->x1oh(Lx/xrin;)V
 
     iget-short v1, v0, Lx/xyhq;->x9io:S
