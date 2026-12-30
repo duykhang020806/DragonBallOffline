@@ -6,21 +6,21 @@ import x.*;
 final class AutoPage extends Page {
    /** Dòng nào sửa chữ: số thứ tự trong AutoSet.text; sửa số: 100 + số thứ tự trong AutoSet.num. */
    private static final int[] ROWS = {
-      AutoSet.CHAT_TEXT, 100 + AutoSet.CHAT_GAP, AutoSet.BOSSES, 100 + AutoSet.BOSS_HP, AutoSet.LOOT, AutoSet.JUNK,
+      AutoSet.CHAT_TEXT, 100 + AutoSet.CHAT_GAP, AutoSet.BOSSES, AutoSet.LOOT, AutoSet.JUNK,
       100 + AutoSet.BUY_ID, 100 + AutoSet.BUY_COUNT, 100 + AutoSet.ME_HP, 100 + AutoSet.ME_KI, 100 + AutoSet.PET_HP, 100 + AutoSet.PET_KI,
       100 + AutoSet.PET_STAMINA, 100 + AutoSet.PET_POWER, 100 + AutoSet.STARS, AutoSet.WANT, 100 + AutoSet.GOLD_LOW, 100 + AutoSet.GOLD_BARS
    };
    private static final String[] NAMES = {
-      "Nội dung chat", "Giãn cách chat (ms)", "Tên boss", "Đánh boss khi HP dưới", "ID item nhặt", "ID đồ cần lọc",
+      "Nội dung chat", "Giãn cách chat (ms)", "Tên boss", "ID item nhặt", "ID đồ cần lọc",
       "ID item cần mua", "Số lượng mua", "Sư phụ: đậu khi HP dưới", "Sư phụ: đậu khi KI dưới", "Đệ: đậu khi HP dưới", "Đệ: đậu khi KI dưới",
       "Đệ: đậu khi thể lực dưới", "Thoát khi đệ đạt", "Pha lê hóa tới", "Nội tại cần mở", "Bán Thỏi vàng khi vàng dưới", "Số Thỏi vàng mỗi lần"
    };
    private static final String[] USES = {
-      "atc, nhiều câu cách nhau chấm phẩy", "atc", "akb, fb, cách nhau dấu phẩy", "akb", "anhat, để trống là nhặt hết", "bando, vutdo, cách nhau dấu phẩy",
+      "atc, nhiều câu cách nhau chấm phẩy", "atc", "fb, cách nhau dấu phẩy", "anhat, để trống là nhặt hết", "bando, vutdo, cách nhau dấu phẩy",
       "buy, cần mở cửa hàng", "buy, mỗi lần", "buff", "buff", "abf", "abf",
       "abf", "Thoát khi đệ đủ sức mạnh", "Pha lê hóa auto", "ant, tên, chỉ số", "atv", "atv"
    };
-   private static final int[] ICONS = {12, 12, 12, 12, 188, 518, 521, 521, 382, 383, 382, 383, 667, 401, 441, 12, 457, 457};
+   private static final int[] ICONS = {12, 12, 12, 188, 518, 521, 521, 382, 383, 382, 383, 667, 401, 441, 12, 457, 457};
 
    private int typing;
 

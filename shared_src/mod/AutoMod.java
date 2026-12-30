@@ -7,13 +7,13 @@ import x.*;
 /** Menu mod: lệnh chat và các việc tự động khác ngoài tàn sát; chạy mỗi nhịp game. */
 public final class AutoMod {
    private static final String[] COMMANDS = {
-      "cd", "atv", "hs", "ats", "rsk", "atc", "buff", "abf", "ak", "anhat", "anitem", "nb", "fb", "akb", "ahs",
+      "cd", "atv", "hs", "ats", "rsk", "atc", "buff", "abf", "ak", "anhat", "anitem", "fb", "ahs",
       "bando", "vutdo", "buy", "ant", "cskb"
    };
    private static final int[] SWITCH = {
       -1, AutoSet.GOLD_BAR, AutoSet.NAMEK, AutoSet.SKILLS, -1, AutoSet.CHAT, AutoSet.BEAN_ME, AutoSet.BEAN_PET, AutoSet.HIT, AutoSet.PICK,
-      AutoSet.HIDE_ITEMS, AutoSet.DODGE, AutoSet.FOCUS_BOSS,
-      AutoSet.HIT_BOSS, AutoSet.REVIVE, AutoSet.SELL, AutoSet.DROP, AutoSet.BUY, AutoSet.PASSIVE, AutoSet.CAPSULE
+      AutoSet.HIDE_ITEMS, AutoSet.FOCUS_BOSS,
+      AutoSet.REVIVE, AutoSet.SELL, AutoSet.DROP, AutoSet.BUY, AutoSet.PASSIVE, AutoSet.CAPSULE
    };
 
    private static final int BEAN = 6;
@@ -103,9 +103,6 @@ public final class AutoMod {
          xq8f.xvkd_Z(0);
       } else if (k == AutoSet.HUNT && !v) {
          AutoHunt.stop();
-      } else if (k == AutoSet.DODGE) {
-         bossAt = 0L;
-         fledFrom = -1;
       } else if (k == AutoSet.PASSIVE && v) {
          passiveAt = 0L;
       }
@@ -246,7 +243,6 @@ public final class AutoMod {
       }
       if (now - slowAt >= 3000L) {
          slowAt = now;
-         boss(p, me, now);
          tree(p, now);
       }
    }
@@ -449,58 +445,5 @@ public final class AutoMod {
          return;
       }
       xk5k.x3u4_V(true);
-   }
-
-   // ---------------------------------------------------------------- boss
-
-   private static long bossAt;
-   private static int fledFrom = -1;
-   private static int fledX;
-   private static int fledY;
-
-   static Vector bosses() {
-      Vector v = new Vector();
-      int[] groups = {Host.WORLD, Host.ALL_MINI};
-      for (int g = 0; g < groups.length; g++) {
-         Vector l = Host.it == null ? new Vector() : Host.it.bosses(groups[g]);
-         for (int i = 0; i < l.size(); i++) {
-            BossRow b = (BossRow)l.elementAt(i);
-            if (b.alive && b.mapId >= 0) {
-               v.addElement(b);
-            }
-         }
-      }
-      return v;
-   }
-
-   private static void boss(x7cd p, xyhq me, long now) {
-      if (!AutoSet.on[AutoSet.DODGE]) {
-         return;
-      }
-      if (fledFrom >= 0) {
-         if (now < bossAt) {
-            return;
-         }
-         bossAt = now + 5000L;
-         Vector v = bosses();
-         for (int i = 0; i < v.size(); i++) {
-            if (((BossRow)v.elementAt(i)).mapId == fledFrom) {
-               return;
-            }
-         }
-         int map = fledFrom;
-         fledFrom = -1;
-         say("Boss đã đi, quay lại map cũ");
-         go(map, fledX, fledY);
-         return;
-      }
-      if (AutoHunt.boss(me, false) != null && x2qg.xz82_I != home(p)) {
-         fledFrom = x2qg.xz82_I;
-         fledX = me.xvkd_I;
-         fledY = me.xyhq_I;
-         bossAt = now + 10000L;
-         say("Có boss, tạm lánh về nhà");
-         go(home(p), 300, 336);
-      }
    }
 }

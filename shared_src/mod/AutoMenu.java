@@ -19,7 +19,6 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int EARRING = 2;
    private static final int BOSSES = 3;
    private static final int AUTO = 4;
-   private static final int CHEST = 5;
    private static final int TOOLS = 6;
    private static final int FEATURES = 7;
    private static final int SETTINGS = 8;
@@ -47,7 +46,9 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int PET = 44;
    private static final int BEANS = 45;
    private static final int USE = 46;
+   private static final int WORLD_BOSS = 47;
    private static final int NOTHING = 48;
+   private static final int MINI_BOSS = 49;
    static final int LAB_ONCE = 50;
    static final int LAB_AUTO = 51;
    static final int NEXT_MAP = 52;
@@ -92,7 +93,6 @@ public final class AutoMenu implements x5j3, CommandListener {
       add(v, "Boss", BOSSES, null);
       add(v, "Capsule", CAPSULE, null);
       add(v, "Bông tai", EARRING, null);
-      add(v, "Rương đồ", CHEST, null);
       add(v, "Cài đặt", SETTINGS, null);
       show(v);
    }
@@ -197,9 +197,9 @@ public final class AutoMenu implements x5j3, CommandListener {
 
    private static void bosses() {
       xfi1 v = new xfi1("");
-      flip(v, "Tránh\nboss", AutoSet.DODGE);
+      add(v, "Boss\nthế giới", WORLD_BOSS, null);
+      add(v, "Mini\nboss", MINI_BOSS, null);
       flip(v, "Focus\nboss", AutoSet.FOCUS_BOSS);
-      flip(v, "Đánh boss\nHP dưới " + Num.brief(AutoSet.num[AutoSet.BOSS_HP]), AutoSet.HIT_BOSS);
       show(v);
    }
 
@@ -234,13 +234,6 @@ public final class AutoMenu implements x5j3, CommandListener {
          case EARRING: useFirst(p, new int[]{1819, 921, 454}, "Không có Bông tai"); break;
          case BOSSES: bosses(); break;
          case AUTO: auto(); break;
-         case CHEST:
-            if (x2qg.xz82_I == AutoMod.home(p)) {
-               xkj0.x3u4_V();
-            } else {
-               AutoMod.say("Bạn không thể cất hoặc lấy vật phẩm tại đây");
-            }
-            break;
          case TOOLS: tools(); break;
          case FEATURES: features(); break;
          case SETTINGS: AutoMod.settings(); break;
@@ -305,7 +298,6 @@ public final class AutoMenu implements x5j3, CommandListener {
             flip(v, "Treo cờ\nchống PK", AutoSet.FLAG);
             flip(v, "Thoát khi\nđệ đạt\n" + Num.brief(AutoSet.num[AutoSet.PET_POWER]), AutoSet.PET_EXIT);
             flip(v, "Auto nhảy", AutoSet.JUMP);
-            flip(v, "Tránh\nboss", AutoSet.DODGE);
             add(v, "Auto đậu", BEANS, null);
             show(v);
             break;
@@ -315,6 +307,16 @@ public final class AutoMenu implements x5j3, CommandListener {
                new int[]{AutoSet.BEAN_PET, AutoSet.BEAN_ASK, AutoSet.BEAN_GIVE, AutoSet.BEAN_TREE});
             break;
          case USE: AutoItem.flipUse((xkok)arg); break;
+         case WORLD_BOSS:
+            if (Host.it != null) {
+               BuffScr.alone(new BossPage(Host.WORLD));
+            }
+            break;
+         case MINI_BOSS:
+            if (Host.it != null) {
+               BuffScr.alone(new BossPage(Host.ALL_MINI));
+            }
+            break;
          case LAB_ONCE: AutoLab.one(); break;
          case LAB_AUTO: AutoLab.start(); break;
          case NEXT_MAP: AutoMap.enter((xgl2)arg); break;

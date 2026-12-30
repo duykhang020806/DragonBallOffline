@@ -396,6 +396,15 @@
 .method public static x3u4()V
     .registers 8
 
+    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+
+    move-result v0
+
+    if-nez v0, :cond_unlocked
+
+    return-void
+
+    :cond_unlocked
     invoke-static {}, Lx/xc6c;->x4qd()Z
 
     move-result v0

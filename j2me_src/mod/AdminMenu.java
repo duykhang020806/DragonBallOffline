@@ -577,9 +577,7 @@ public final class AdminMenu {
             syncBabyBoss();
             syncChilledBoss();
             processPendingMapTeleport();
-            if (Host.it == null) {
-                Host.it = new HostImpl();
-            }
+            ensureHost();
             if (pendingAdminOpen) {
                 pendingAdminOpen = false;
                 AdminBuff.open();
@@ -602,18 +600,8 @@ public final class AdminMenu {
             // 1. Inject "Admin", "Menu TNSM", and "Nhiệm vụ" inside "offline cheat" menu
             String vecTag = true ? (String) XAccess.getVecName(items) : null;
             if (CHEAT_MENU_TAG.equals(vecTag)) {
-                Object first = items.elementAt(0);
-                if (first instanceof xav5) {
-                    String cap = (String) XAccess.getCmdCaption(first);
-                    if ("Tốc độ game".equals(cap)) return;
-                }
                 if (!isCheatUnlocked()) {
-                    xfi1 restricted = new xfi1(CHEAT_MENU_TAG);
-                    restricted.addElement(new xav5("Tốc độ game", ADMIN_LISTENER, 11, null));
-                    restricted.addElement(new xav5("Boss", ADMIN_LISTENER, 3, null));
-                    restricted.addElement(new xav5("Mini Boss", ADMIN_LISTENER, 4, null));
                     XAccess.setMenuShow(menu, false);
-                    menu.x3u4(restricted);
                     return;
                 }
                 // Menu mới (mod.BuffScr) gom mọi chức năng của menu hack gốc
@@ -3047,7 +3035,14 @@ public final class AdminMenu {
         return false;
     }
 
+    public static void ensureHost() {
+        if (Host.it == null) {
+            Host.it = new HostImpl();
+        }
+    }
+
     public static void setCheatUnlocked(boolean unlocked) {
+        ensureHost();
         loadRmsPrefs();
         cheatUnlockedFallback = unlocked;
         saveRmsPrefs();

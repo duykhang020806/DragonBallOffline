@@ -10,7 +10,7 @@ import javax.microedition.rms.RecordStore;
 /** Công tắc và cài đặt của menu mod (tàn sát, auto...). */
 final class AutoSet {
    private static final String STORE = "clientmod";
-   private static final int VERSION = 2;
+   private static final int VERSION = 3;
 
    // Nhớ qua các lần mở game
    static final int SHOW_BOSS = 0;
@@ -28,36 +28,34 @@ final class AutoSet {
    // Chỉ trong lần chơi này
    static final int HUNT = 11;
    static final int HIT = 12;
-   static final int HIT_BOSS = 13;
-   static final int FOCUS_BOSS = 14;
-   static final int SKILLS = 15;
-   static final int NAMEK = 16;
-   static final int CHAT = 17;
-   static final int PICK = 18;
-   static final int REVIVE = 19;
-   static final int BUY = 20;
-   static final int BEAN_ME = 21;
-   static final int BEAN_PET = 22;
-   static final int GOLD_BAR = 23;
-   static final int PASSIVE = 24;
-   static final int CAPSULE = 25;
-   static final int SELL = 26;
-   static final int DROP = 27;
-   static final int DODGE = 28;
-   static final int PET_HIT = 29;
-   static final int FLAG = 30;
-   static final int PET_EXIT = 31;
-   static final int JUMP = 32;
-   static final int BEAN_ASK = 33;
-   static final int BEAN_GIVE = 34;
-   static final int BEAN_TREE = 35;
+   static final int FOCUS_BOSS = 13;
+   static final int SKILLS = 14;
+   static final int NAMEK = 15;
+   static final int CHAT = 16;
+   static final int PICK = 17;
+   static final int REVIVE = 18;
+   static final int BUY = 19;
+   static final int BEAN_ME = 20;
+   static final int BEAN_PET = 21;
+   static final int GOLD_BAR = 22;
+   static final int PASSIVE = 23;
+   static final int CAPSULE = 24;
+   static final int SELL = 25;
+   static final int DROP = 26;
+   static final int PET_HIT = 27;
+   static final int FLAG = 28;
+   static final int PET_EXIT = 29;
+   static final int JUMP = 30;
+   static final int BEAN_ASK = 31;
+   static final int BEAN_GIVE = 32;
+   static final int BEAN_TREE = 33;
 
    private static final String[] NAMES = {
       "Thông báo Boss", "Người trong map", "Thông tin sư phụ", "Thông tin đệ tử", "Ẩn item",
       "Xóa hào quang", "Xóa hiệu ứng bom, QCKK", "Xóa hiệu ứng hợp thể", "Hào quang đặc biệt", "Vào lại map cũ", "Ẩn nút qua map",
-      "Tàn sát", "Tự đánh", "Tấn công boss", "Focus boss", "Auto skill", "Auto HS namek", "Auto chat", "Auto nhặt", "Auto hồi sinh",
+      "Tàn sát", "Tự đánh", "Focus boss", "Auto skill", "Auto HS namek", "Auto chat", "Auto nhặt", "Auto hồi sinh",
       "Auto mua", "Buff đậu theo chỉ số sư phụ", "Buff đậu theo chỉ số đệ tử", "Auto bán Thỏi vàng", "Auto mở nội tại",
-      "Auto mở capsule kì bí", "Bán đồ", "Vứt đồ", "Chuyển map tránh boss", "Auto đệ", "Treo cờ chống PK",
+      "Auto mở capsule kì bí", "Bán đồ", "Vứt đồ", "Auto đệ", "Treo cờ chống PK",
       "Thoát khi đệ đủ sức mạnh", "Auto nhảy", "Xin đậu", "Cho đậu", "Thu đậu"
    };
 
@@ -65,26 +63,25 @@ final class AutoSet {
 
    // Số
    static final int CHAT_GAP = 0;
-   static final int BOSS_HP = 1;
-   static final int BUY_ID = 2;
-   static final int BUY_COUNT = 3;
-   static final int ME_HP = 4;
-   static final int ME_KI = 5;
-   static final int PET_HP = 6;
-   static final int PET_KI = 7;
-   static final int PET_STAMINA = 8;
-   static final int PET_POWER = 9;
-   static final int STARS = 10;
-   static final int GOLD_LOW = 11;
-   static final int GOLD_BARS = 12;
+   static final int BUY_ID = 1;
+   static final int BUY_COUNT = 2;
+   static final int ME_HP = 3;
+   static final int ME_KI = 4;
+   static final int PET_HP = 5;
+   static final int PET_KI = 6;
+   static final int PET_STAMINA = 7;
+   static final int PET_POWER = 8;
+   static final int STARS = 9;
+   static final int GOLD_LOW = 10;
+   static final int GOLD_BARS = 11;
    /** Dùng đậu khi HP hoặc KI dưới số phần trăm này. */
-   static final int BEAN_PERCENT = 13;
+   static final int BEAN_PERCENT = 12;
    /** Màu nền, -1 = nền gốc. */
-   static final int BACKGROUND = 14;
+   static final int BACKGROUND = 13;
    /** Tốc độ chạy, 0 = như gốc. */
-   static final int RUN = 15;
+   static final int RUN = 14;
 
-   static final long[] num = {6000L, 1L, 521L, 99L, 1000L, 1000L, 1000L, 1000L, 1L, 149000000L, 7L, 200000000L, 1L, 20L, -1L, 0L};
+   static final long[] num = {6000L, 521L, 99L, 1000L, 1000L, 1000L, 1000L, 1L, 149000000L, 7L, 200000000L, 1L, 20L, -1L, 0L};
 
    // Chữ
    static final int CHAT_TEXT = 0;
@@ -103,7 +100,7 @@ final class AutoSet {
    private static long dirtyAt;
 
    static String name(int k) {
-      return k == HIT_BOSS ? "Tấn công boss có HP dưới " + Num.brief(num[BOSS_HP]) : (k == BUY ? "Auto mua item có ID " + num[BUY_ID] : NAMES[k]);
+      return k == BUY ? "Auto mua item có ID " + num[BUY_ID] : NAMES[k];
    }
 
    /** Đổi công tắc và báo như bản mod cũ. */

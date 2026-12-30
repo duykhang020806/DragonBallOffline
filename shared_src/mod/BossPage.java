@@ -73,7 +73,7 @@ public final class BossPage extends Page {
       }
       BossRow b = this.row(i);
       if (!b.alive) {
-         BuffScr.note(b.name + " chưa ra, vào Gọi boss để gọi ngay");
+         BuffScr.note(Host.it.unlocked() ? b.name + " chưa ra, vào Gọi boss để gọi ngay" : b.name + " chưa ra");
          return;
       }
       BuffScr.shut();

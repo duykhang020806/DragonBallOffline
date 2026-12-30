@@ -467,7 +467,9 @@ public class J2meLowerAndBridge {
                                     super.visitMethodInsn(Opcodes.INVOKESTATIC, "mod/J2meBridge", "filterTextBoxString", "(Ljavax/microedition/lcdui/TextBox;)Ljava/lang/String;", false);
                                     return;
                                 }
-                                if (clsName.equals("x/x36u") && name.equals("x3u4") && desc.equals("(ILjava/lang/Object;)V")
+                                if (clsName.equals("x/x36u")
+                                        && ((name.equals("x3u4") && desc.equals("(ILjava/lang/Object;)V"))
+                                            || (name.equals("xvkd") && desc.equals("()V")))
                                         && owner.equals("x/xj8y") && mname.equals("x3u4") && mdesc.equals("()Ljava/lang/String;")) {
                                     super.visitMethodInsn(Opcodes.INVOKESTATIC, "mod/J2meBridge", "filterChatFieldText", "(Ljava/lang/Object;)Ljava/lang/String;", false);
                                     return;

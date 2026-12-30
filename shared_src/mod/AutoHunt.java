@@ -227,11 +227,7 @@ final class AutoHunt {
          hitAt = now;
          return;
       }
-      if (AutoSet.on[AutoSet.HIT_BOSS] && hitBoss(me, now)) {
-         hitAt = now;
-         return;
-      }
-      if ((AutoSet.on[AutoSet.HIT] || AutoSet.on[AutoSet.HIT_BOSS]) && hit(me, normal(me))) {
+      if (AutoSet.on[AutoSet.HIT] && hit(me, normal(me))) {
          hitAt = now;
       }
    }
@@ -361,25 +357,6 @@ final class AutoHunt {
       }
       fire(me, s, x);
       return true;
-   }
-
-   private static boolean hitBoss(xyhq me, long now) {
-      xyhq b = null;
-      for (int i = 0; i < x1at.x004_xfi1.size() && b == null; i++) {
-         xyhq c = (xyhq)x1at.x004_xfi1.elementAt(i);
-         if (isBoss(me, c) && AutoMod.alive(c) && c.xyhq_J <= AutoSet.num[AutoSet.BOSS_HP] && AutoSet.bossNamed(c.x004_String) && me.xvkd_Z(c)) {
-            b = c;
-         }
-      }
-      if (b == null) {
-         return false;
-      }
-      aim(me, b);
-      if ((Math.abs(me.xvkd_I - b.xvkd_I) > 40 || Math.abs(me.xyhq_I - b.xyhq_I) > 40) && now - jumpAt > 500L) {
-         jumpAt = now;
-         AutoMod.jump(me, b.xvkd_I + (me.xvkd_I < b.xvkd_I ? -20 : 20), b.xyhq_I);
-      }
-      return hit(me, normal(me));
    }
 
    // ---------------------------------------------------------------- đệ tử
