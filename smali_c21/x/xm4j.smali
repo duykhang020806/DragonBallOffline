@@ -14100,6 +14100,35 @@
 
     add-int/2addr v0, v1
 
+    const/4 v1, 0x0
+
+    :goto_boss_map
+    sget v2, Lx/xm4j;->x7p7:I
+
+    if-ge v1, v2, :cond_boss_map_end
+
+    sget-object v2, Lx/xm4j;->x3u4:[Lx/xzs3;
+
+    aget-object v2, v2, v1
+
+    invoke-static {v2}, Lx/xm4j;->x3u4(Lx/xzs3;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_boss_map_next
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget v2, v2, Lx/xzs3;->xz82:I
+
+    add-int/2addr v0, v2
+
+    :cond_boss_map_next
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_boss_map
+
+    :cond_boss_map_end
     return v0
 
     :cond_93
@@ -30408,6 +30437,14 @@
 
     if-eqz v4, :cond_1c
 
+    iget v4, v3, Lx/xzs3;->xz82:I
+
+    iget-object v5, v2, Lx/x79f;->x3u4:Lx/xzs3;
+
+    iget v5, v5, Lx/xzs3;->xz82:I
+
+    if-ne v4, v5, :cond_1c
+
     goto/16 :goto_173
 
     :cond_1c
@@ -39527,7 +39564,17 @@
 
     iget v11, v8, Lx/xzs3;->xz82:I
 
-    if-ne v10, v11, :cond_1f0
+    if-eq v10, v11, :cond_boss_map_ok
+
+    if-gez v1, :cond_1f0
+
+    invoke-static {}, Lx/x391;->xyhq()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_1f0
+
+    :cond_boss_map_ok
 
     if-ltz v1, :cond_10d
 
