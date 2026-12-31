@@ -44176,6 +44176,15 @@
     invoke-static {p0, v0, v2}, Lx/xm4j;->xvkd(Lx/xyhq;II)V
 
     :cond_7a
+    iget v0, p1, Lx/xzs3;->x004:I
+
+    const/16 v2, -0x4f
+
+    if-ne v0, v2, :cond_not_xinbato_atk
+
+    return-void
+
+    :cond_not_xinbato_atk
     iget-object v0, p1, Lx/xzs3;->x3u4:[[I
 
     const/4 v2, 0x0
@@ -51623,6 +51632,17 @@
 
     iput v14, v0, Lx/xyhq;->x9io:I
 
+    iget v10, p0, Lx/xzs3;->x004:I
+
+    const/16 v11, -0x4f
+
+    if-ne v10, v11, :cond_not_xinbato_pk
+
+    const/4 v12, 0x0
+
+    goto/16 :goto_2ba
+
+    :cond_not_xinbato_pk
     iget-boolean v10, p0, Lx/xzs3;->xa7i:Z
 
     const/16 v11, -0x16c
@@ -68158,6 +68178,15 @@
     goto :cond_12e
 
     :cond_not_soi
+    const/16 v15, -0x4f
+
+    if-ne v10, v15, :cond_not_xinbato_dmg
+
+    const-wide/16 v4, 0x0
+
+    goto :cond_12e
+
+    :cond_not_xinbato_dmg
     const/16 v10, -0x16d
 
     if-nez v6, :cond_112

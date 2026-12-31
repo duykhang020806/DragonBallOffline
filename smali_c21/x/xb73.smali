@@ -3897,6 +3897,8 @@
     :cond_e
     iput v0, p0, Lx/x7cd;->xc32:I
 
+    invoke-static {v0}, Lmod/KyGuiMod;->clearBought(I)V
+
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lx/x7cd;->xi3g:J
@@ -4311,17 +4313,28 @@
     goto :goto_12c
 
     :cond_122
+    iget v1, v1, Lx/xns7;->x3u4:I
+
+    const/16 v6, 0x3f
+
+    if-ge v1, v6, :cond_mark_ext
+
     iget-wide v2, v0, Lx/x7cd;->xi3g:J
 
     const-wide/16 v6, 0x1
-
-    iget v1, v1, Lx/xns7;->x3u4:I
 
     shl-long/2addr v6, v1
 
     or-long/2addr v2, v6
 
     iput-wide v2, v0, Lx/x7cd;->xi3g:J
+
+    goto :goto_12c
+
+    :cond_mark_ext
+    iget v2, v0, Lx/x7cd;->xc32:I
+
+    invoke-static {v2, v1}, Lmod/KyGuiMod;->markBoughtExt(II)V
 
     :goto_12c
     invoke-static {v0}, Lx/xb73;->x4qd(Lx/x7cd;)V
@@ -6068,7 +6081,7 @@
 
     const/16 v0, 0x3f
 
-    if-ge p1, v0, :cond_15
+    if-ge p1, v0, :cond_chk_ext
 
     iget-wide v0, p0, Lx/x7cd;->xi3g:J
 
@@ -6085,6 +6098,15 @@
     if-eqz v2, :cond_15
 
     const/4 p0, 0x1
+
+    return p0
+
+    :cond_chk_ext
+    iget v0, p0, Lx/x7cd;->xc32:I
+
+    invoke-static {v0, p1}, Lmod/KyGuiMod;->isBoughtExt(II)Z
+
+    move-result p0
 
     return p0
 

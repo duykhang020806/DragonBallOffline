@@ -28,8 +28,34 @@ public final class KyGuiMod {
 
     private static final int[] STONE_QTYS = { 99, 200, 300 };
     private static final int[] currPages = new int[5];
+    private static final boolean[] boughtExt = new boolean[MAX_LISTINGS];
+    private static int boughtExtCycle = -1;
 
     private KyGuiMod() {
+    }
+
+    public static void clearBought(int cycle) {
+        boughtExtCycle = cycle;
+        for (int i = 0; i < boughtExt.length; i++) {
+            boughtExt[i] = false;
+        }
+    }
+
+    public static void markBoughtExt(int cycle, int id) {
+        if (cycle != boughtExtCycle) {
+            clearBought(cycle);
+        }
+        if (id >= 0 && id < boughtExt.length) {
+            boughtExt[id] = true;
+        }
+    }
+
+    public static boolean isBoughtExt(int cycle, int id) {
+        if (cycle != boughtExtCycle) {
+            clearBought(cycle);
+            return false;
+        }
+        return id >= 0 && id < boughtExt.length && boughtExt[id];
     }
 
     public static void setPage(int tab, int page) {
