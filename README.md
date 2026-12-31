@@ -4,9 +4,10 @@
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
 ## Giới thiệu sơ lược:
-
 Giống bản Teamobi nhất nhưng có thể chơi Offline (tắt mạng vẫn chơi được), lược bỏ đeo lưng, pet, đổi khu vực.
-**Người chơi ảo BOT PLAYER** có thể:
+Tính năng Cheat:  hãy chat "xacnhancheat" sẽ mở đầy đủ MENU MOD lấy đồ siêu xịn.
+
+Bạn không cô dơn vì **Người chơi ảo BOT PLAYER** có thể:
 + Tham bang hội khi bạn mời vào(Triệu hồi, dắt theo như đệ tử, Xayda có thể trói Boss giúp bạn, Namek hồi sinh cả team nếu bạn yêu cầu)
 + Đi đại hội võ thuật ngoại hạng (thắng 1 vòng +50 ngọc, vô địch +500 ngọc) mỗi giờ 1 lần.
 + Bán item, vật phẩm tại vách núi KKR và Siêu thị, có thể buôn bán ở Cửa hàng ký gửi (ký lên sẽ có người mua nếu giá hợp lý).
@@ -24,7 +25,7 @@ Các tính năng thú vị quay trở lại:
 + Có đầy đủ Boss Chilled, SSJ Broly, Baby sát tiến trình game gốc
 
 
-Tính năng Cheat:  hãy chat "xacnhancheat" sẽ mở đầy đủ MENU MOD lấy đồ siêu xịn.
+
 
 Cách tải Game: 
 PC: tải MicroEmulator về giải nén ra chạy lên -> Tải .JAR kéo file vào và chạy
