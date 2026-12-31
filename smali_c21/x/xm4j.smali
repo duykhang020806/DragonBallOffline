@@ -75754,6 +75754,15 @@
 
     if-eqz v0, :cond_27
 
+    iget v2, v0, Lx/xzs3;->x004:I
+
+    const/16 v3, -0x4f
+
+    if-ne v2, v3, :cond_not_xinbato_target
+
+    return v1
+
+    :cond_not_xinbato_target
     iget-boolean v2, v0, Lx/xzs3;->xrin:Z
 
     if-eqz v2, :cond_27

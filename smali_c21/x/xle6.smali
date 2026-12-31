@@ -53438,10 +53438,6 @@
     goto :goto_188
 
     :cond_198
-    iget-byte p3, v2, Lx/xjx9;->x1oh:B
-
-    if-ne p3, p1, :cond_not_bf_die1
-
     iget-byte p3, p2, Lx/xyhq;->x4qd:B
 
     const/16 p4, 0x8
@@ -94582,10 +94578,6 @@
     goto :goto_dd
 
     :cond_ed
-    iget-byte v2, v8, Lx/xjx9;->x1oh:B
-
-    if-ne v2, p1, :cond_not_bf_die2
-
     iget-byte v2, v1, Lx/xyhq;->x4qd:B
 
     const/16 v3, 0x8

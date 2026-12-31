@@ -7,8 +7,8 @@ import x.*;
  * - Phan trang 20 mon / trang (hien thi 1/2, 2/2...)
  * - Gioi han sao: <= 5 sao cho do, <= 4 sao cho nhan ban bang vang (tran gia nhan vang 500tr)
  * - Gang than linh (562, 564, 566) gia vang x10 (ngoc giu nguyen); do than linh khac gia vang x3
- * - Sao pha le: 5 mau (do/lam/hong/vang/luc), random 3-15 vien, 500k vang / 1 vien
- * - Thoi vang (457): ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi
+ * - Sao pha le: 5 mau (do/lam/hong/vang/luc), random 3-15 vien, 1tr vang / 1 vien
+ * - Thoi vang (457): ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi, option +1% vang roi tu quai
  * - Dau than x99; da nang cap x99 / x200 / x300; buff & NRO so luong nhieu hon
  * - Them 4 Nhan than linh (561)
  */
@@ -24,7 +24,7 @@ public final class KyGuiMod {
     // Chi ban 5 loai SPL: do (hut HP), lam (hut KI), hong (PST), vang (vang), luc (TNSM)
     private static final int[] SPL_IDS = { 441, 442, 443, 446, 447 };
     private static final int[] SPL_OPTS = { 95, 96, 97, 100, 101 };
-    private static final int SPL_UNIT_PRICE = 500000;
+    private static final int SPL_UNIT_PRICE = 1000000;
 
     private static final int[] STONE_QTYS = { 99, 200, 300 };
     private static final int[] currPages = new int[5];
@@ -176,6 +176,7 @@ public final class KyGuiMod {
         }
         try {
             int maxId = -1;
+            boolean hasGoldBar = false;
             for (int i = 0; i < list.length; i++) {
                 xns7 l = list[i];
                 if (l == null) continue;
@@ -188,10 +189,16 @@ public final class KyGuiMod {
                 int oldQty = it.xvkd_I;
                 if (oldQty < 1) oldQty = 1;
 
-                // Thoi vang (457): ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi
+                // Thoi vang (457): ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi, +1% vang roi tu quai
                 if (id == 457) {
+                    hasGoldBar = true;
                     int qty = 2 + rng.x3u4_I(7);
-                    it.xvkd_I = qty;
+                    xe73 bar = xe73.x3u4_xe73(457, qty, 100, 1);
+                    if (bar != null) {
+                        l.x3u4_xe73 = bar;
+                    } else {
+                        it.xvkd_I = qty;
+                    }
                     l.x3u4_B = 1;
                     l.xyhq_I = qty * 20;
                     continue;
@@ -233,6 +240,9 @@ public final class KyGuiMod {
                 if (isRing && l.x3u4_B == 0 && l.xyhq_I > MAX_GOLD_RING) {
                     l.xyhq_I = MAX_GOLD_RING;
                 }
+                if (l.x004_I == 2 || isUpgradeStone(id)) {
+                    l.xyhq_I = clampPrice((long) l.xyhq_I * 2L, l.x3u4_B);
+                }
             }
 
             int room = MAX_LISTINGS - list.length;
@@ -247,7 +257,7 @@ public final class KyGuiMod {
                 nextId = list.length;
             }
 
-            // 15 loai Sao pha le: 5 mau x 3 lo, so luong random 3-15 vien @ 500k vang / vien
+            // 15 loai Sao pha le: 5 mau x 3 lo, so luong random 3-15 vien @ 1tr vang / vien
             for (int t = 0; t < SPL_IDS.length && added < room; t++) {
                 for (int c = 0; c < 3 && added < room; c++) {
                     int qty = 3 + rng.x3u4_I(13);
@@ -265,20 +275,21 @@ public final class KyGuiMod {
                 }
             }
 
-            // 2 lo Thoi vang (457): ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi
-            for (int i = 0; i < 2 && added < room; i++) {
+            // 1 lo Thoi vang (457) neu chua co trong list: ban bang ngoc, 20 ngoc / 1 thoi, random 2-8 thoi, +1% vang
+            if (!hasGoldBar && added < room) {
                 int qty = 2 + rng.x3u4_I(7);
-                xe73 bar = xe73.x3u4_xe73(457, qty, -1, 0);
-                if (bar == null) continue;
-                xns7 entry = new xns7(null);
-                entry.x3u4_I = nextId;
-                entry.xvkd_I = nextId + 1000;
-                nextId++;
-                entry.x3u4_xe73 = bar;
-                entry.x3u4_B = 1;
-                entry.x004_I = 2;
-                entry.xyhq_I = qty * 20;
-                extra[added++] = entry;
+                xe73 bar = xe73.x3u4_xe73(457, qty, 100, 1);
+                if (bar != null) {
+                    xns7 entry = new xns7(null);
+                    entry.x3u4_I = nextId;
+                    entry.xvkd_I = nextId + 1000;
+                    nextId++;
+                    entry.x3u4_xe73 = bar;
+                    entry.x3u4_B = 1;
+                    entry.x004_I = 2;
+                    entry.xyhq_I = qty * 20;
+                    extra[added++] = entry;
+                }
             }
 
             // 4 Nhan than linh (561): 2 vang (200tr-500tr, <=4 sao), 2 ngoc (200-500, <=5 sao)

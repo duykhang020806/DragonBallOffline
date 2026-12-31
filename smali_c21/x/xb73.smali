@@ -6533,7 +6533,7 @@
 
     iget v5, v4, Lx/xo73;->xvkd:I
 
-    const v8, 0xbebc200
+    const v8, 0x77359400
 
     if-gt v5, v8, :cond_c0
 
