@@ -18,6 +18,8 @@
   };
   /** Gói UDP là vị trí nhân vật: game chưa kịp đọc thì bỏ gói cũ, giữ gói mới. */
   const MAX_PACKETS = 256;
+  /** TCP không được bỏ dữ liệu, nên chờ quá chừng này byte thì ngắt (bằng MAX_PENDING của net.c). */
+  const MAX_BYTES = 1 << 20;
   const links = new Map();
   let lastId = 0;
 
@@ -54,6 +56,11 @@
       push(link, child, 1);
     },
     data(link, info, bytes) {
+      if (link.size + bytes.length > MAX_BYTES) {
+        command('close', link.id);
+        end(link, ERRORS[55]);
+        return;
+      }
       push(link, bytes, bytes.length);
     },
     packet(link, info, bytes) {
