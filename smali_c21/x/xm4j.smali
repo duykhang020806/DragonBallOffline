@@ -101,7 +101,7 @@
 
 .field private static final x3u4:[Lx/xyhq;
 
-.field private static final x3u4:[Lx/xzs3;
+.field public static final x3u4:[Lx/xzs3;
 
 .field private static final x3u4:[Z
 
@@ -191,7 +191,7 @@
 
 .field private static final x652:[[I
 
-.field private static x7p7:I
+.field public static x7p7:I
 
 .field private static final x7p7:[[I
 
@@ -14398,6 +14398,10 @@
 .method private static x3u4(I[I)I
     .registers 9
 
+    invoke-static {p0, p1}, Lmod/BossSafe;->maps(I[I)[I
+
+    move-result-object p1
+
     const/4 v0, -0x1
 
     if-eqz p1, :cond_42
@@ -15326,7 +15330,7 @@
     return p0
 .end method
 
-.method private static x3u4(Lx/xzs3;)I
+.method public static x3u4(Lx/xzs3;)I
     .registers 4
 
     const/4 v0, -0x1
@@ -72790,6 +72794,34 @@
 .end method
 
 .method public static xyhq(I)V
+    .registers 2
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lmod/BossSafe;->manual:Z
+
+    :try_start_manual
+    invoke-static {p0}, Lx/xm4j;->x_call_boss(I)V
+    :try_end_manual
+    .catchall {:try_start_manual .. :try_end_manual} :catchall_manual
+
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lmod/BossSafe;->manual:Z
+
+    return-void
+
+    :catchall_manual
+    move-exception v0
+
+    const/4 p0, 0x0
+
+    sput-boolean p0, Lmod/BossSafe;->manual:Z
+
+    throw v0
+.end method
+
+.method private static x_call_boss(I)V
     .registers 10
 
     invoke-static {}, Lx/x391;->xyhq()Z
