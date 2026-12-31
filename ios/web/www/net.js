@@ -78,7 +78,7 @@
   /** App gọi. Socket đã đóng thì có thể còn vài tin tới muộn, bỏ qua. */
   sys.netEvent = function (id, what, info, base64) {
     const link = links.get(id);
-    if (link) events[what](link, info, base64 ? sys.decode(base64) : null);
+    if (link) events[what](link, info, sys.decode(base64));
   };
 
   // ---------- Java gọi ----------
