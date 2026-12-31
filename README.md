@@ -39,10 +39,10 @@ Load lại bản Save: Đổi tài khoản -> Chọn acc ô trống -> Dán mã 
 
 Cơ chế Game đầy đủ:
 + UP SKH: 3 map đầu, săn boss kiếm mảnh Capsule vỡ, quay thượng đế vòng quay đặc biệt -> Ra bà hạt mít (Đảo Kame) tái tạo.
-Kiếm ngọc: Đi dhvt, bán đồ ký gửi ngọc trên Cửa hàng ký gửi, săn boss Bojack, TDST Namek, Ăn trộm, làm NV Bò mộng, đánh quái.
++ Kiếm ngọc: Đi dhvt, bán đồ ký gửi ngọc trên Cửa hàng ký gửi, săn boss Bojack, TDST Namek, Ăn trộm, làm NV Bò mộng, đánh quái.
 + KIẾM VÀNG: dùng ngọc mua thỏi vàng tại Cửa hàng ký gửi, up quái rơi, bán đồ ký gửi vàng.
 + ĐỆ TỬ: Săn Super Broly, săn Hirudegarn có trứng Mabu, up đệ Mabu 40 tỷ sm -> Săn Hirudegarn có rơi bình hút năng lượng. Theo Osin tại DHVT để up đủ 3000kilis sẽ có đệ tử 2 Uub, Beerus, Jiren.
-+ Item tăng chỉ số: Mua ở Cửa hàng ký gửi.
++ Item buff, sao pha lê: Mua ở Cửa hàng ký gửi.
 
 
 
