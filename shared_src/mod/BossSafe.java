@@ -74,7 +74,7 @@ public final class BossSafe {
     * 4 lần sức mạnh trần của bậc, trừ khi người chơi đã mạnh bằng máu boss.
     */
    private static boolean allowed(int map, int task, long power, long bossHp) {
-      if (map == 21 || map == 22 || map == 23) {
+      if (map == 21 || map == 22 || map == 23 || map == 24 || map == 25 || map == 26 || map == 10 || map == 12) {
          return false;
       }
       if (task < SAFE_TASK && has(NEWBIE_MAPS, map)) {

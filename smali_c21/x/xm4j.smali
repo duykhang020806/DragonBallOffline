@@ -167,6 +167,10 @@
 
 .field private static x5x9:Z
 
+.field private static x_sb2_next:J
+
+.field private static x_sb2_had_alive:Z
+
 .field private static final x5x9:[[I
 
 .field private static x5y7:I
@@ -30968,7 +30972,7 @@
 .end method
 
 .method private static x_sb2()V
-    .registers 11
+    .registers 12
 
     invoke-static {}, Lx/x391;->xyhq()Z
 
@@ -30996,7 +31000,7 @@
     :cond_ok
     array-length v3, v0
 
-    const/4 v4, 0x2
+    const/4 v4, 0x1
 
     if-ge v3, v4, :cond_cnt_init
 
@@ -31010,21 +31014,52 @@
     :goto_cnt
     if-lt v5, v3, :cond_chk
 
-    :goto_fill
-    if-lt v6, v4, :cond_pick
+    if-lt v6, v4, :cond_sb2_none_alive
+
+    sput-boolean v4, Lx/xm4j;->x_sb2_had_alive:Z
+
+    return-void
+
+    :cond_sb2_none_alive
+    invoke-static {}, Lx/x92o;->x3u4()J
+
+    move-result-wide v9
+
+    sget-boolean v4, Lx/xm4j;->x_sb2_had_alive:Z
+
+    if-eqz v4, :cond_sb2_chk_cd
+
+    const/4 v4, 0x0
+
+    sput-boolean v4, Lx/xm4j;->x_sb2_had_alive:Z
+
+    const-wide/32 v4, 0x1d4c0
+
+    add-long/2addr v9, v4
+
+    sput-wide v9, Lx/xm4j;->x_sb2_next:J
+
+    return-void
+
+    :cond_sb2_chk_cd
+    sget-wide v4, Lx/xm4j;->x_sb2_next:J
+
+    cmp-long v6, v9, v4
+
+    if-gez v6, :cond_pick
 
     return-void
 
     :cond_chk
     aget-byte v7, v0, v5
 
-    const/4 v8, 0x1
-
-    if-ne v7, v8, :cond_next_cnt
+    if-ne v7, v4, :cond_next_cnt
 
     aget-byte v7, v1, v5
 
-    if-ne v7, v4, :cond_next_cnt
+    const/4 v8, 0x2
+
+    if-ne v7, v8, :cond_next_cnt
 
     add-int/lit8 v6, v6, 0x1
 
@@ -31055,15 +31090,66 @@
 
     aput-byte v9, v0, v8
 
+    const/4 v4, 0x2
+
     aput-byte v4, v1, v8
 
     const-wide/16 v9, 0x0
 
     aput-wide v9, v2, v8
 
-    add-int/lit8 v6, v6, 0x1
+    const/4 v4, 0x1
 
-    goto :goto_fill
+    sput-boolean v4, Lx/xm4j;->x_sb2_had_alive:Z
+
+    sget-object v0, Lx/xm4j;->xvkd:[I
+
+    if-eqz v0, :cond_sb2_done
+
+    array-length v1, v0
+
+    if-ge v8, v1, :cond_sb2_done
+
+    aget v0, v0, v8
+
+    invoke-static {v0}, Lx/xm4j;->x1oh(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/lang/StringBuffer;
+
+    const-string v3, "BOSS Super Broly v\u1eeba xu\u1ea5t hi\u1ec7n t\u1ea1i "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lx/x7z2;->x3u4(Ljava/lang/String;)V
+
+    new-instance v2, Ljava/lang/StringBuffer;
+
+    const-string v3, "Super Broly v\u1eeba xu\u1ea5t hi\u1ec7n t\u1ea1i "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lx/xyha;->x3u4(Ljava/lang/String;)V
+
+    :cond_sb2_done
+    return-void
 
     :cond_next_scan
     add-int/lit8 v7, v7, 0x1
@@ -31198,6 +31284,10 @@
     if-eq v1, v3, :cond_set_xfxq
 
     const/16 v3, -0x4e
+
+    if-eq v1, v3, :cond_set_xfxq
+
+    const/16 v3, -0x4f
 
     if-eq v1, v3, :cond_set_xfxq
 
@@ -31465,6 +31555,54 @@
     const/16 v5, 0xcb
 
     const-wide/16 v6, 0x64
+
+    invoke-static/range {v0 .. v8}, Lx/xm4j;->x_reg_mb(IILjava/lang/String;IIIJ[[I)V
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lx/xm4j;->x_rand_map_for(ILx/xzs3;)I
+
+    move-result v1
+
+    invoke-static/range {v0 .. v8}, Lx/xm4j;->x_reg_mb(IILjava/lang/String;IIIJ[[I)V
+
+    const/4 v0, 0x1
+
+    new-array v8, v0, [[I
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    const/16 v2, 0x5dc
+
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    aput-object v0, v8, v1
+
+    const/16 v0, -0x4f
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lx/xm4j;->x_rand_map_for(ILx/xzs3;)I
+
+    move-result v1
+
+    const-string v2, "Xinbat\u00f4"
+
+    const/16 v3, 0x167
+
+    const/16 v4, 0x168
+
+    const/16 v5, 0x169
+
+    const-wide/32 v6, 0xc350
 
     invoke-static/range {v0 .. v8}, Lx/xm4j;->x_reg_mb(IILjava/lang/String;IIIJ[[I)V
 
@@ -48286,6 +48424,10 @@
     if-eq v1, v2, :cond_roam_respawn
 
     const/16 v2, -0x4e
+
+    if-eq v1, v2, :cond_roam_respawn
+
+    const/16 v2, -0x4f
 
     if-eq v1, v2, :cond_roam_respawn
 
