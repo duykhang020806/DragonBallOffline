@@ -1,14 +1,14 @@
-# DragonBallOffline
-> **Lưu ý:** Đây là bản **Ngọc Rồng Offline phi lợi nhuận**, được phát triển chỉ nhằm **mục đích giải trí**.
-- **Box zalo: https://zalo.me/g/o1jp71wyliobp6n94jx6
+# DragonBoy Offline - Ngọc Rồng Offline
+> **Lưu ý:** Đây là bản **phi lợi nhuận** mã nguồn mở, được phát triển chỉ nhằm **mục đích giải trí**.
+- **Box Zalo: https://zalo.me/g/o1jp71wyliobp6n94jx6
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
 ## Giới thiệu sơ lược:
 
 Giống bản Teamobi nhất nhưng có thể chơi Offline (tắt mạng vẫn chơi được), lược bỏ đeo lưng, pet, đổi khu vực.
-Người chơi ảo có thể:
-+ Tham bang hội với bạn(Triệu hồi, dắt theo như đệ tử, xayda có thể trói giúp bạn, Namek hồi sinh cả khu)
-+ Đi đại hội võ thuật ngoại hạng (thắng 1 vòng +50 ngọc, vô địch +500 ngọc)
+**Người chơi ảo BOT PLAYER** có thể:
++ Tham bang hội khi bạn mời vào(Triệu hồi, dắt theo như đệ tử, Xayda có thể trói Boss giúp bạn, Namek hồi sinh cả team nếu bạn yêu cầu)
++ Đi đại hội võ thuật ngoại hạng (thắng 1 vòng +50 ngọc, vô địch +500 ngọc) mỗi giờ 1 lần.
 + Bán item, vật phẩm tại vách núi KKR và Siêu thị, có thể buôn bán ở Cửa hàng ký gửi (ký lên sẽ có người mua nếu giá hợp lý).
 + Gạ solo PK (bot có thể chủ động mời bạn, hoặc bạn thử gạ nó xem, chat gạ có từ "solo" và "pk")
 + Biết săn Boss đi theo team, KS boss khi Boss sắp ngỏm, nói chuyện khen chê đầy đủ.
@@ -37,7 +37,12 @@ Load lại bản Save: Đổi tài khoản -> Chọn acc ô trống -> Dán mã 
 
 
 Cơ chế Game đầy đủ:
-UP SKH: 3 map đầu, săn boss kiếm mảnh Capsule vỡ, quay thượng đế vòng quay đặc biệt -> Ra bà hạt mít (Đảo kame) tái tạo.
++ UP SKH: 3 map đầu, săn boss kiếm mảnh Capsule vỡ, quay thượng đế vòng quay đặc biệt -> Ra bà hạt mít (Đảo Kame) tái tạo.
+Kiếm ngọc: Đi dhvt, bán đồ ký gửi ngọc trên Cửa hàng ký gửi, săn boss Bojack, TDST Namek, Ăn trộm, làm NV Bò mộng, đánh quái.
++ KIẾM VÀNG: dùng ngọc mua thỏi vàng tại Cửa hàng ký gửi, up quái rơi, bán đồ ký gửi vàng.
++ ĐỆ TỬ: Săn Super Broly, săn Hirudegarn có trứng Mabu, up đệ Mabu 40 tỷ sm -> Săn Hirudegarn có rơi bình hút năng lượng. Theo Osin tại DHVT để up đủ 3000kilis sẽ có đệ tử 2 Uub, Beerus, Jiren.
++ Item tăng chỉ số: Mua ở Cửa hàng ký gửi.
+
 
 
 
