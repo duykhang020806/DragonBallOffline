@@ -465,7 +465,7 @@
     return p0
 .end method
 
-.method private static x3u4(I)I
+.method public static x3u4(I)I
     .registers 3
 
     invoke-static {}, Lx/xb73;->xz82()V
@@ -515,11 +515,11 @@
     goto :goto_11
 
     :cond_9
-    const p1, 0xbebc200
+    const p1, 0x77359400
 
     if-le p0, p1, :cond_11
 
-    const p0, 0xbebc200
+    const p0, 0x77359400
 
     :cond_11
     :goto_11
@@ -1221,7 +1221,7 @@
 
     if-ltz v4, :cond_1a
 
-    const-wide/32 v0, 0xbebc200
+    const-wide/32 v0, 0x77359400
 
     cmp-long v4, p0, v0
 
@@ -1856,7 +1856,7 @@
     :goto_64
     if-nez v9, :cond_6a
 
-    const v14, 0xbebc200
+    const v14, 0x77359400
 
     goto :goto_6c
 
@@ -2657,6 +2657,8 @@
     new-array v2, v2, [I
 
     iput-object v2, v1, Lx/x9jw;->xvkd:[I
+
+    invoke-static/range {p1 .. p1}, Lmod/KyGuiMod;->applyPagination(Z)V
 
     if-nez p1, :cond_bf
 
@@ -3748,6 +3750,31 @@
     return p0
 
     :pswitch_72
+    invoke-virtual {v1}, Ljava/io/DataInputStream;->available()I
+
+    move-result v2
+
+    const/4 v3, 0x2
+
+    if-lt v2, v3, :cond_p72_open
+
+    invoke-virtual {v1}, Ljava/io/DataInputStream;->readByte()B
+
+    move-result v2
+
+    invoke-virtual {v1}, Ljava/io/DataInputStream;->readByte()B
+
+    move-result v3
+
+    invoke-static {v2, v3}, Lmod/KyGuiMod;->setPage(II)V
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v2}, Lx/xb73;->x3u4(Lx/x7cd;Z)V
+
+    return v0
+
+    :cond_p72_open
     invoke-static {}, Lx/xb73;->x004()V
 
     return v0
@@ -4426,12 +4453,12 @@
 
     if-lt p3, p2, :cond_5b
 
-    const p2, 0xbebc200
+    const p2, 0x77359400
 
     if-le p3, p2, :cond_6a
 
     :cond_5b
-    const-string p0, "Gi\u00e1 k\u00fd g\u1eedi v\u00e0ng t\u1eeb 10.000 \u0111\u1ebfn 200.000.000"
+    const-string p0, "Gi\u00e1 k\u00fd g\u1eedi v\u00e0ng t\u1eeb 10.000 \u0111\u1ebfn 2.000.000.000"
 
     invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
@@ -4882,7 +4909,7 @@
 
     iget v6, v7, Lx/xns7;->xyhq:I
 
-    const v8, 0xbebc200
+    const v8, 0x77359400
 
     if-gt v6, v8, :cond_df
 
@@ -5428,6 +5455,14 @@
 
     :cond_81
     :goto_81
+    shl-int/lit8 v3, v3, 0x1
+
+    shl-int/lit8 v6, v6, 0x1
+
+    shl-int/lit8 v5, v5, 0x1
+
+    shl-int/lit8 v9, v9, 0x1
+
     const/4 v7, 0x0
 
     if-eqz p3, :cond_86
@@ -5518,7 +5553,7 @@
 
     if-lez v6, :cond_e3
 
-    const-wide/32 v4, 0xbebc200
+    const-wide/32 v4, 0x77359400
 
     cmp-long v6, v2, v4
 
@@ -5581,6 +5616,10 @@
 
     :cond_f8
     :goto_f8
+    invoke-static {v8, v1}, Lmod/KyGuiMod;->enhance([Lx/xns7;Lx/xcn3;)[Lx/xns7;
+
+    move-result-object v8
+
     return-object v8
 
     :cond_f9
