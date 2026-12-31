@@ -1,4 +1,4 @@
-.class final Lx/xzs3;
+.class public final Lx/xzs3;
 .super Ljava/lang/Object;
 
 
