@@ -51037,7 +51037,7 @@
 
     const/16 v2, -0x401
 
-    if-gt v0, v2, :cond_not_mb5_hp
+    if-gt v0, v2, :cond_chk_roam_hp
 
     const/16 v2, -0x405
 
@@ -51051,6 +51051,10 @@
     if-eq v0, v2, :cond_19
 
     const/16 v2, -0x4e
+
+    if-eq v0, v2, :cond_19
+
+    const/16 v2, -0x4f
 
     if-eq v0, v2, :cond_19
 

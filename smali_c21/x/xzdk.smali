@@ -8680,11 +8680,8 @@
     return-void
 
     :cond_19
-    if-eqz p0, :cond_1d
-
     iput-boolean v0, v1, Lx/xyhq;->xfi1:Z
 
-    :cond_1d
     iput-boolean v0, v1, Lx/xyhq;->x5p9:Z
 
     iput v0, v1, Lx/xyhq;->xpwz:I

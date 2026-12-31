@@ -38573,6 +38573,15 @@
 
     iput-boolean v8, v3, Lx/xyhq;->x99k:Z
 
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v4
+
+    if-ne v3, v4, :cond_dctt_not_me
+
+    invoke-static {v7, v5, v6, v8}, Lx/xzdk;->x3u4(IJZ)V
+
+    :cond_dctt_not_me
     iget v4, v0, Lx/x6we;->x3u4:I
 
     sput v4, Lx/xle6;->x102:I
