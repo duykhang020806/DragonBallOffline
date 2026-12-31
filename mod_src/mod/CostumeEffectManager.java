@@ -119,7 +119,7 @@ public final class CostumeEffectManager {
         "Trời ơi đồ ở dơ"
     };
     private static final String[] PHANTAM_CHATS = new String[] {
-        "Đẹp quá",
+        "Ồn quá",
         "Mất tập trung quá",
         "Phân tâm quá"
     };

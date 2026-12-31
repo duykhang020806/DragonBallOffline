@@ -12,11 +12,16 @@ public final class SeasonalEvent {
    private static final int PETAL_YELLOW_ID = 7;
    private static final int EFF_HOA_MAI = 53;
    private static final int EFF_HOA_DAO = 54;
+   private static final int EFF_KAIOKEN = 1027;
    private static final long TREE_DELAY_MS = 350L;
+   private static final long KAIOKEN_HOLD_MS = 2000L;
 
    private static int lastMapId = -1;
    private static long mapEnterAt = 0L;
    private static boolean treesSpawned = false;
+   private static long kaiokenUntil = 0L;
+   private static boolean kaiokenAuraOn = false;
+   private static xyhq kaiokenChar = null;
 
    private SeasonalEvent() {
    }
@@ -64,6 +69,27 @@ public final class SeasonalEvent {
       xss0.x3u4_V(new xrzw(EFF_HOA_DAO, layout[1], layout[2], 2, -1, 1));
    }
 
+   /** Gọi khi nhân vật thi triển Kaioken (skill 9): bật aura lửa 1027 và giữ 2s sau khi ngừng đánh. */
+   public static void onKaiokenAttack(xyhq me) {
+      try {
+         if (me == null) {
+            return;
+         }
+         long now = x92o.x3u4_J();
+         kaiokenUntil = now + KAIOKEN_HOLD_MS;
+         if (!kaiokenAuraOn || kaiokenChar != me) {
+            if (kaiokenChar != null && kaiokenChar != me) {
+               kaiokenChar.xvkd_V(0, EFF_KAIOKEN);
+            }
+            xrzw eff = new xrzw(EFF_KAIOKEN, me, 2, -1, 1, (byte) 1);
+            me.x3u4_V(eff);
+            kaiokenChar = me;
+            kaiokenAuraOn = true;
+         }
+      } catch (Throwable ignored) {
+      }
+   }
+
    /** Chạy mỗi nhịp game trong xle6.x4qd(J)V. */
    public static void tick(int mapId, long now) {
       if (mapId != lastMapId) {
@@ -79,6 +105,20 @@ public final class SeasonalEvent {
             spawnTetTrees(layout);
          }
          treesSpawned = true;
+      }
+      if (kaiokenAuraOn) {
+         try {
+            if (kaiokenChar == null || now >= kaiokenUntil || kaiokenChar.xyhq_J <= 0L) {
+               if (kaiokenChar != null) {
+                  kaiokenChar.xvkd_V(0, EFF_KAIOKEN);
+               }
+               kaiokenAuraOn = false;
+               kaiokenChar = null;
+            }
+         } catch (Throwable ignored) {
+            kaiokenAuraOn = false;
+            kaiokenChar = null;
+         }
       }
    }
 }

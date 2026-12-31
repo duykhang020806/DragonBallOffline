@@ -629,6 +629,10 @@ public final class AdminMenu {
                     openToriBotDonateMenu();
                 } else if (id == 473) {
                     openExternalUrl("https://github.com/duykhang020806/DragonBallOffline");
+                } else if (id == 474) {
+                    openExternalUrl("https://ngoc-rong-offline.userjot.com/");
+                } else if (id == 475) {
+                    openExternalUrl("https://cnote.site/d162");
                 } else if (id >= 1000 && id <= 1300) {
                     teleportToClanNoticeMap(id - 1000);
                 }
@@ -2205,6 +2209,7 @@ public final class AdminMenu {
         xfi1 items = new xfi1("tori_learn");
         items.addElement(new xav5("Donate", ADMIN_LISTENER, 472, null));
         items.addElement(new xav5("Link\ndự án", ADMIN_LISTENER, 473, null));
+        items.addElement(new xav5("Báo lỗi\nGóp Ý", ADMIN_LISTENER, 474, null));
         fMenuShow.setBoolean(menu, false);
         menu.x3u4(items);
         showNpcPopup(74, "Bản Ngọc Rồng Offline này được phát triển thêm từ bản Offline của tác giả KKRot. Việc bỏ đeo lưng, pet, đổi khu vực mình sẽ tôn trọng và không thêm vào lại\nBạn có thể đóng góp tính năng mới và cơ chế thú vị cho dự án.");
@@ -2214,7 +2219,7 @@ public final class AdminMenu {
         xvdb menu = (xvdb) fMenu.get(null);
         if (menu == null) return;
         xfi1 items = new xfi1("tori_donate");
-        items.addElement(new xav5("Xin\ncảm ơn", ADMIN_LISTENER, 99, null));
+        items.addElement(new xav5("Mã QR", ADMIN_LISTENER, 475, null));
         items.addElement(new xav5("Đóng", ADMIN_LISTENER, 99, null));
         fMenuShow.setBoolean(menu, false);
         menu.x3u4(items);

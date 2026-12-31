@@ -24,7 +24,63 @@ public final class BossSafe {
    /** Đang gọi boss bằng tay từ menu. */
    public static boolean manual;
 
+   private static final String[] PHAN_TAM_CHATS = {
+      "Ồn quá",
+      "Mất tập trung quá",
+      "Phân tâm quá"
+   };
+   private static long nextXinbatoAt;
+
    private BossSafe() {
+   }
+
+   /** Hiệu ứng Phân tâm của boss Xinbatô (-0x4f): xóa mục tiêu & chat phân tâm quanh boss. */
+   public static void tickXinbato(xyhq boss, xyhq player, long now) {
+      try {
+         if (boss == null || boss.xyhq_J <= 0L || now < nextXinbatoAt) {
+            return;
+         }
+         nextXinbatoAt = now + 4000L + (now % 2001L);
+         int bx = boss.xvkd_I;
+         int by = boss.xyhq_I;
+         if (player != null && player != boss) {
+            applyPhanTam(player, bx, by, now);
+         }
+         xyhq pet = xg8h.x3u4_xyhq();
+         if (pet != null && pet != boss) {
+            applyPhanTam(pet, bx, by, now + 1L);
+         }
+         xfi1 chars = x1at.x004_xfi1;
+         if (chars != null) {
+            int n = chars.size();
+            int hit = 0;
+            for (int i = 0; i < n && hit < 2; i++) {
+               Object o = chars.elementAt(i);
+               if (o instanceof xyhq) {
+                  xyhq c = (xyhq) o;
+                  if (c != null && c != boss && c != player && applyPhanTam(c, bx, by, now + i + 2L)) {
+                     hit++;
+                  }
+               }
+            }
+         }
+      } catch (Throwable ignored) {
+      }
+   }
+
+   private static boolean applyPhanTam(xyhq v, int bx, int by, long salt) {
+      if (v == null || v.xyhq_J <= 0L) {
+         return false;
+      }
+      long dx = v.xvkd_I - bx;
+      long dy = v.xyhq_I - by;
+      if (dx * dx + dy * dy > 40000L) {
+         return false;
+      }
+      v.x3u4_xyhq = null;
+      v.x3u4_x9io = null;
+      v.x3u4_V(PHAN_TAM_CHATS[(int) ((salt & 0x7fffffffL) % PHAN_TAM_CHATS.length)]);
+      return true;
    }
 
    /** Trả về các map mà đợt boss của nhóm này được phép ra với nhân vật hiện tại. */

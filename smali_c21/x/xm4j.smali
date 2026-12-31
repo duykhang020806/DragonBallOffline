@@ -36422,6 +36422,10 @@
 
     if-eqz v1, :cond_26
 
+    iget-boolean v1, p0, Lx/xzs3;->x9io:Z
+
+    if-nez v1, :cond_26
+
     iget-boolean p1, p0, Lx/xzs3;->xe1a:Z
 
     if-nez p1, :cond_1a
@@ -44014,7 +44018,20 @@
 .method private static x652(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)V
     .registers 13
 
+    iget v0, p1, Lx/xzs3;->x004:I
+
+    const/16 v1, -0x4f
+
+    if-ne v0, v1, :cond_not_xinbato
+
+    invoke-static {p0, p2, p3, p4}, Lmod/BossSafe;->tickXinbato(Lx/xyhq;Lx/xyhq;J)V
+
+    goto :cond_after_aura
+
+    :cond_not_xinbato
     invoke-static {p0, p1, p2, p3, p4}, Lx/xm4j;->xaqf(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)V
+
+    :cond_after_aura
 
     iget-wide v0, p1, Lx/xzs3;->xvkd:J
 
@@ -47515,6 +47532,10 @@
 
     if-eqz v6, :cond_35
 
+    iget-boolean v6, v0, Lx/xzs3;->x9io:Z
+
+    if-nez v6, :cond_35
+
     iget-boolean v1, v0, Lx/xzs3;->xe1a:Z
 
     if-eqz v1, :cond_31
@@ -48402,6 +48423,10 @@
     iget-boolean v6, v0, Lx/xzs3;->x9io:Z
 
     if-eqz v6, :cond_33c
+
+    const-wide/16 v1, 0x0
+
+    iput-wide v1, v0, Lx/xzs3;->xf2c:J
 
     const-wide/32 v1, 0x668a0
 
@@ -49714,10 +49739,6 @@
     iget-boolean v4, v2, Lx/xzs3;->x9io:Z
 
     if-eqz v4, :cond_mb_no_early_cd
-
-    iget-boolean v4, v2, Lx/xzs3;->xfxq:Z
-
-    if-nez v4, :cond_mb_no_early_cd
 
     invoke-static {}, Lx/x92o;->x3u4()J
 
@@ -78425,6 +78446,10 @@
     iget-boolean v5, v1, Lx/xzs3;->xfxq:Z
 
     if-eqz v5, :cond_mb_not_roam
+
+    iget-boolean v5, v1, Lx/xzs3;->x9io:Z
+
+    if-nez v5, :cond_mb_not_roam
 
     const/4 v5, 0x1
 

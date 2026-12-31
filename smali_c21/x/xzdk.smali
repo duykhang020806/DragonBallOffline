@@ -9834,6 +9834,8 @@
 
     invoke-static {}, Lx/xzdk;->x1uf()V
 
+    invoke-static {p0}, Lmod/SeasonalEvent;->onKaiokenAttack(Lx/xyhq;)V
+
     :cond_57
     :goto_57
     return v0
