@@ -33234,14 +33234,6 @@
 
     iget-wide v0, p0, Lx/x6we;->xyhq:J
 
-    iget-wide v6, p0, Lx/x6we;->x3u4:J
-
-    cmp-long v8, v0, v6
-
-    if-gtz v8, :cond_4d
-
-    iget-wide v0, p0, Lx/x6we;->xyhq:J
-
     cmp-long v6, v0, v4
 
     if-gtz v6, :cond_4d
@@ -33256,30 +33248,31 @@
 
     if-gez v6, :cond_3a
 
-    iget-wide v0, p0, Lx/x6we;->xyhq:J
+    iput-wide v2, p0, Lx/x6we;->xyhq:J
 
-    cmp-long v4, v0, v2
-
-    if-nez v4, :cond_4d
+    return-void
 
     :cond_3a
-    iget-wide v0, p0, Lx/x6we;->x3u4:J
+    iget-wide v0, p0, Lx/x6we;->xyhq:J
 
-    invoke-static {p0}, Lx/xle6;->x3u4(Lx/x6we;)J
+    iget-wide v6, p0, Lx/x6we;->x3u4:J
 
-    move-result-wide v2
+    cmp-long v8, v0, v6
 
-    cmp-long v4, v0, v2
+    if-lez v8, :cond_42
 
-    if-ltz v4, :cond_4c
+    iput-wide v6, p0, Lx/x6we;->xyhq:J
 
+    :cond_42
     iget-wide v0, p0, Lx/x6we;->xyhq:J
 
     const-wide/16 v2, 0x7d0
 
-    cmp-long p0, v0, v2
+    cmp-long v8, v0, v2
 
-    if-ltz p0, :cond_4d
+    if-gez v8, :cond_4c
+
+    iput-wide v2, p0, Lx/x6we;->xyhq:J
 
     :cond_4c
     return-void
@@ -78668,6 +78661,10 @@
 
     iput-wide v12, v6, Lx/x6we;->x3u4:J
 
+    const-wide/16 v11, 0x7d0
+
+    iput-wide v11, v6, Lx/x6we;->xyhq:J
+
     const/16 v11, 0x64
 
     iput v11, v6, Lx/x6we;->x1oh:I
@@ -86947,7 +86944,23 @@
 
     iput-boolean p4, v2, Lx/x6we;->x3u4:Z
 
-    iput-wide p1, v2, Lx/x6we;->xyhq:J
+    invoke-static {v2}, Lx/xle6;->x3u4(Lx/x6we;)J
+
+    move-result-wide v5
+
+    cmp-long v3, p1, v5
+
+    if-ltz v3, :cond_pet_zero
+
+    move-wide v3, p1
+
+    goto :goto_pet_set
+
+    :cond_pet_zero
+    const-wide/16 v3, 0x0
+
+    :goto_pet_set
+    iput-wide v3, v2, Lx/x6we;->xyhq:J
 
     invoke-static {p3}, Lx/xle6;->x004(I)B
 
