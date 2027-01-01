@@ -21065,8 +21065,49 @@
 .method private static x3u4(IILjava/lang/String;III)V
     .registers 20
 
-    const v12, 0x7a120
+    const/16 v0, -0x16e
 
+    if-ne p0, v0, :cond_mb2h_16f
+
+    const-wide/32 v10, 0x17d7840
+
+    const v12, 0x1388
+
+    goto :goto_mb2h_stats_done
+
+    :cond_mb2h_16f
+    const/16 v0, -0x16f
+
+    if-eq p0, v0, :cond_mb2h_50m
+
+    const/16 v0, -0x173
+
+    if-ne p0, v0, :cond_mb2h_170
+
+    :cond_mb2h_50m
+    const-wide/32 v10, 0x2faf080
+
+    const v12, 0x1d4c
+
+    goto :goto_mb2h_stats_done
+
+    :cond_mb2h_170
+    const/16 v0, -0x170
+
+    if-ne p0, v0, :cond_mb2h_100m
+
+    const-wide/32 v10, 0x47868c0
+
+    const v12, 0x2710
+
+    goto :goto_mb2h_stats_done
+
+    :cond_mb2h_100m
+    const-wide/32 v10, 0x5f5e100
+
+    const v12, 0x2710
+
+    :goto_mb2h_stats_done
     const/16 v13, 0x15e
 
     const/4 v0, -0x1
@@ -21076,8 +21117,6 @@
     const/4 v3, 0x0
 
     const/4 v5, 0x1
-
-    const-wide/32 v10, 0x77359400
 
     move v2, p0
 
@@ -64393,6 +64432,8 @@
     invoke-static {v0}, Lx/x4jp;->x3u4(I)I
 
     move-result v0
+
+    const/16 v2, 0xa
 
     if-ge v0, v2, :cond_22
 

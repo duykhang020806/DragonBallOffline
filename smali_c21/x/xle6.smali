@@ -2923,20 +2923,6 @@
 .method private static x004(IJ)V
     .registers 8
 
-    invoke-static {p0}, Lx/xa0e;->x3u4(I)Z
-
-    move-result v0
-
-    if-nez v0, :cond_6c
-
-    invoke-static {p0}, Lx/xo9l;->x3u4(I)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_d
-
-    goto :goto_6c
-
     :cond_d
     invoke-static {}, Lx/xle6;->xt2k()V
 
@@ -100038,20 +100024,6 @@
 
 .method private static xyhq(IJ)V
     .registers 7
-
-    invoke-static {p0}, Lx/xa0e;->x3u4(I)Z
-
-    move-result v0
-
-    if-nez v0, :cond_54
-
-    invoke-static {p0}, Lx/xo9l;->x3u4(I)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_d
-
-    goto :goto_54
 
     :cond_d
     invoke-static {}, Lx/xle6;->xt2k()V
