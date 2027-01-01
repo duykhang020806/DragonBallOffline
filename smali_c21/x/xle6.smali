@@ -409,7 +409,9 @@
 
     sput-object v6, Lx/xle6;->x3u4:Lx/xle6;
 
-    new-array v6, v13, [Lx/x6we;
+    const/16 v6, 0x28
+
+    new-array v6, v6, [Lx/x6we;
 
     sput-object v6, Lx/xle6;->x3u4:[Lx/x6we;
 
@@ -479,7 +481,9 @@
 
     sput-wide v12, Lx/xle6;->x004:J
 
-    new-array v12, v3, [Lx/xjx9;
+    const/16 v12, 0x30
+
+    new-array v12, v12, [Lx/xjx9;
 
     sput-object v12, Lx/xle6;->x3u4:[Lx/xjx9;
 
@@ -515,11 +519,15 @@
 
     sput-object v12, Lx/xle6;->x3u4:[Z
 
-    new-array v12, v3, [Lx/xnbu;
+    const/16 v12, 0x30
+
+    new-array v12, v12, [Lx/xnbu;
 
     sput-object v12, Lx/xle6;->x3u4:[Lx/xnbu;
 
-    new-array v12, v3, [Lx/xxj6;
+    const/16 v12, 0x30
+
+    new-array v12, v12, [Lx/xxj6;
 
     sput-object v12, Lx/xle6;->x3u4:[Lx/xxj6;
 
@@ -3263,6 +3271,16 @@
 .method private static x004(Lx/x4ks;ILx/x542;J)V
     .registers 11
 
+    invoke-static {}, Lmod/BotCrowd;->off()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_crowd
+
+    return-void
+
+    :cond_crowd
+
     invoke-static {p2, p0}, Lx/xle6;->xvkd(Lx/x542;Lx/xzrt;)Lx/xj59;
 
     move-result-object p0
@@ -5198,6 +5216,16 @@
 
 .method private static x004(Lx/xbik;ILx/x542;J)V
     .registers 17
+
+    invoke-static {}, Lmod/BotCrowd;->off()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_crowd
+
+    return-void
+
+    :cond_crowd
 
     move-object v0, p2
 
@@ -75283,7 +75311,9 @@
 
     if-lt v1, v3, :cond_26
 
-    const/16 v1, 0x10
+    invoke-static {}, Lmod/BotCrowd;->cap()I
+
+    move-result v1
 
     if-lt v2, v1, :cond_c
 
@@ -75292,9 +75322,9 @@
     :cond_c
     sget v1, Lx/xle6;->x3u4:I
 
-    sget-object v2, Lx/xle6;->x3u4:[Lx/x6we;
+    invoke-static {}, Lmod/BotCrowd;->cap()I
 
-    array-length v2, v2
+    move-result v2
 
     if-lt v1, v2, :cond_14
 
@@ -75491,9 +75521,9 @@
 
     sget v0, Lx/xle6;->x3u4:I
 
-    sget-object v1, Lx/xle6;->x3u4:[Lx/x6we;
+    invoke-static {}, Lmod/BotCrowd;->cap()I
 
-    array-length v1, v1
+    move-result v1
 
     if-lt v0, v1, :cond_a
 
@@ -94325,6 +94355,16 @@
 .method private static xvkd(Lx/xziu;ILx/x542;J)V
     .registers 12
 
+    invoke-static {}, Lmod/BotCrowd;->off()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_crowd
+
+    return-void
+
+    :cond_crowd
+
     invoke-static {p2, p0}, Lx/xle6;->xvkd(Lx/x542;Lx/xzrt;)Lx/xj59;
 
     move-result-object v0
@@ -94341,6 +94381,10 @@
 
     :cond_f
     invoke-static {p3, p4}, Lx/xle6;->xyhq(J)I
+
+    move-result v2
+
+    invoke-static {v2}, Lmod/BotCrowd;->farm(I)I
 
     move-result v2
 
@@ -100487,6 +100531,16 @@
 .method private static xyhq(Lx/x4ks;ILx/x542;J)V
     .registers 14
 
+    invoke-static {}, Lmod/BotCrowd;->off()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_crowd
+
+    return-void
+
+    :cond_crowd
+
     invoke-static {p2, p0}, Lx/xle6;->xvkd(Lx/x542;Lx/xzrt;)Lx/xj59;
 
     move-result-object v0
@@ -104190,6 +104244,16 @@
 .method private static xyhq(Lx/xbik;ILx/x542;J)V
     .registers 12
 
+    invoke-static {}, Lmod/BotCrowd;->off()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_crowd
+
+    return-void
+
+    :cond_crowd
+
     invoke-static {p2, p0}, Lx/xle6;->xvkd(Lx/x542;Lx/xzrt;)Lx/xj59;
 
     move-result-object v0
@@ -104208,6 +104272,10 @@
 
     :cond_12
     invoke-static {p3, p4}, Lx/xle6;->x004(J)I
+
+    move-result v2
+
+    invoke-static {v2}, Lmod/BotCrowd;->npc(I)I
 
     move-result v2
 

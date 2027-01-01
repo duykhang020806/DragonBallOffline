@@ -54,6 +54,8 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int BOT = 54;
    private static final String[] BOT_LEVEL = {"Tắt", "Vừa", "Khó"};
    private static final int ASK = 100;
+   private static final int CROWDS = 60;
+   private static final int CROWD = 61;
    /** 1000 + k: bật tắt công tắc k. */
    private static final int FLIP = 1000;
 
@@ -267,6 +269,7 @@ public final class AutoMenu implements x5j3, CommandListener {
             add(v, "Tốc độ\nchạy", ASK + AutoSet.RUN, null);
             add(v, "Tốc độ\ngame\n" + RatePage.speed(Host.it.speed()), SPEEDS, null);
             add(v, "Bot\nnhư người\n" + BOT_LEVEL[BotWorld.level()], BOTS, null);
+            add(v, "Mức đông\ncủa bot\n" + BotCrowd.NAMES[BotCrowd.level()], CROWDS, null);
             show(v);
             break;
          }
@@ -296,6 +299,15 @@ public final class AutoMenu implements x5j3, CommandListener {
             AutoSet.touch();
             AutoMod.say("Bot như người: " + BOT_LEVEL[BotWorld.level()]);
             break;
+         case CROWDS: {
+            xfi1 v = new xfi1("");
+            for (int i = 0; i < BotCrowd.NAMES.length; i++) {
+               add(v, BotCrowd.NAMES[i], CROWD, box(i));
+            }
+            show(v);
+            break;
+         }
+         case CROWD: BotCrowd.set(((Integer)arg).intValue()); break;
          case COLORS: colors(); break;
          case COLOR: save(AutoSet.BACKGROUND, (long)((Integer)arg).intValue()); break;
          case ITEMS: items(0, AutoItem.FOOD); break;

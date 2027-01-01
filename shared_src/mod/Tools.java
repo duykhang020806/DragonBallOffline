@@ -51,6 +51,7 @@ final class Tools {
    private static final int B_GOD = 61;
    private static final int B_HEAL = 62;
    private static final int B_EXP = 63;
+   private static final int B_CROWD = 64;
 
    private static final int S_FREE = 70;
    private static final int S_OSIN = 71;
@@ -73,7 +74,7 @@ final class Tools {
       {Q_GO, Q_STEP, Q_SKIP, Q_PICK, Q_DAILY},
       {P_STAT, P_SKILL, P_LIMIT, P_TELL, P_GET},
       {M_LIMIT, M_HEAL, M_GOD, M_HIT, M_ULTI, M_FLASK},
-      {B_ADD, B_GOD, B_HEAL, B_EXP},
+      {B_CROWD, B_ADD, B_GOD, B_HEAL, B_EXP},
       {S_FREE, S_OSIN, S_LTN, S_KBB, S_NUM, S_WHO, S_DRAGON}
    };
 
@@ -118,6 +119,7 @@ final class Tools {
          case B_GOD: return r("Bất tử BOT bang", 555, "bang hoi khong chet");
          case B_HEAL: return r("Hồi HP, KI cả bang", 13, "bang hoi thanh vien bot");
          case B_EXP: return r("Cộng TNSM cho BOT", 671, "bang hoi suc manh");
+         case B_CROWD: return r("Mức đông của bot", 401, "tat bot so luong dong nguoi choi gia");
          case S_FREE: return r("Cửa hàng miễn phí", 457, "shop free");
          case S_OSIN: return r("Cửa hàng Ôsin", 880, "shop bua an");
          case S_LTN: return r("Lý Tiểu Nương", 457, "tro choi minigame");
@@ -251,6 +253,7 @@ final class Tools {
          case B_GOD: return on(xc6c.xyhq_Z);
          case B_HEAL: return p.x3u4_Z() ? "Cho mọi thành viên" : "Chưa có bang hội";
          case B_EXP: return p.x3u4_Z() ? "Chọn BOT rồi nhập số" : "Chưa có bang hội";
+         case B_CROWD: return BotCrowd.NAMES[BotCrowd.level()] + ", chạm để đổi. Sang map khác sẽ thấy";
          case S_FREE: return "Lấy đồ không tốn tiền";
          case S_OSIN: return "Bữa ăn tăng chỉ số";
          case S_LTN: return "Kéo búa bao, số may mắn, chọn ai";
@@ -270,7 +273,7 @@ final class Tools {
 
    static int color(int k) {
       boolean on = k == P_TELL && AdminTool.tell || k == M_HEAL && AdminTool.healMe || k == M_GOD && xc6c.x3u4_Z
-         || k == M_HIT && xc6c.xvkd_Z || k == B_GOD && xc6c.xyhq_Z || k == DUNGEON && xc6c.xyhq_I != 0;
+         || k == M_HIT && xc6c.xvkd_Z || k == B_GOD && xc6c.xyhq_Z || k == DUNGEON && xc6c.xyhq_I != 0 || k == B_CROWD && BotCrowd.level() != 1;
       return on ? Page.ON : (k == LOCK ? Page.WARN : Page.NORMAL);
    }
 
@@ -349,6 +352,7 @@ final class Tools {
          case B_GOD: cheat(17); return;
          case B_HEAL: cheat(16); return;
          case B_EXP: BuffScr.openChild(new BotPage()); return;
+         case B_CROWD: BotCrowd.set((BotCrowd.level() + 1) % BotCrowd.NAMES.length); return;
          case S_FREE:
             BuffScr.shut();
             cheat(10);
