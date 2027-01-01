@@ -3680,6 +3680,10 @@
     move-wide/from16 v11, p3
 
     :goto_1f
+    invoke-static {v11, v12}, Lmod/KhiGasMod;->scaleMobHp(J)J
+
+    move-result-wide v11
+
     const/16 v3, 0x46
 
     if-ne v7, v3, :cond_31
@@ -3816,6 +3820,10 @@
     invoke-virtual {v0, v6}, Lx/xfi1;->x3u4(Ljava/lang/Object;)V
 
     invoke-static {v6}, Lx/x4jp;->x3u4(Lx/x9io;)V
+
+    move/from16 v0, p0
+
+    invoke-static {v6, v0}, Lmod/KhiGasMod;->onMobSpawned(Lx/x9io;I)V
 
     return-object v6
 
@@ -5634,6 +5642,30 @@
 
     move-result-wide v1
 
+    iget v3, v7, Lx/x9io;->x7ug:I
+
+    const/16 v4, 0x7a
+
+    if-eq v3, v4, :cond_nhs_tnsm
+
+    const/16 v4, 0x7b
+
+    if-eq v3, v4, :cond_nhs_tnsm
+
+    const/16 v4, 0x7c
+
+    if-ne v3, v4, :cond_not_nhs_tnsm
+
+    :cond_nhs_tnsm
+    const-wide/16 v3, 0x3
+
+    mul-long v1, v1, v3
+
+    const-wide/16 v3, 0x2
+
+    div-long v1, v1, v3
+
+    :cond_not_nhs_tnsm
     invoke-static {v0}, Lx/x6gh;->xyhq(Lx/x7cd;)I
 
     move-result v3
@@ -7882,6 +7914,8 @@
     invoke-static {v9}, Lx/xzdk;->x3u4(Lx/x9io;)V
 
     invoke-virtual {v9}, Lx/x9io;->x9xs()V
+
+    invoke-static {v9}, Lmod/KhiGasMod;->onMobKilled(Lx/x9io;)V
 
     invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
 

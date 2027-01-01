@@ -8457,6 +8457,15 @@
     goto/16 :goto_606
 
     :cond_102
+    invoke-static {v0}, Lx/xzdk;->xvkd(Lx/xyhq;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_not_cc
+
+    goto/16 :goto_606
+
+    :cond_not_cc
     iget-boolean v3, v1, Lx/xzs3;->xrin:Z
 
     if-eqz v3, :cond_10b
@@ -8867,8 +8876,17 @@
 
     const/16 v9, -0x71e
 
-    if-ne v3, v9, :cond_27e
+    if-eq v3, v9, :cond_270_broly
 
+    const/16 v9, -0x1664
+
+    if-eq v3, v9, :cond_270_broly
+
+    iget-boolean v3, v1, Lx/xzs3;->xfi1:Z
+
+    if-eqz v3, :cond_27e
+
+    :cond_270_broly
     invoke-static {v0, v1, v2, v4, v5}, Lx/xm4j;->xyhq(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)Z
 
     move-result v3
@@ -16773,6 +16791,12 @@
     const/16 v14, 0xb3
 
     if-eq v13, v14, :cond_55
+
+    invoke-static {v13}, Lx/xm4j;->x_is_mabu_map(I)Z
+
+    move-result v14
+
+    if-nez v14, :cond_55
 
     const/16 v14, 0xa3
 
@@ -28140,12 +28164,12 @@
 
     if-eqz p1, :cond_5b
 
-    const/16 v8, 0xa
+    const/16 v8, 0x14
 
     goto :goto_5c
 
     :cond_5b
-    const/4 v8, 0x1
+    const/4 v8, 0x5
 
     :goto_5c
     if-lt v2, v8, :cond_5f
@@ -31225,6 +31249,69 @@
 
     move-result v0
 
+    const/16 v2, -0x4d
+
+    if-eq p0, v2, :cond_chk_skh
+
+    const/16 v2, -0x4e
+
+    if-eq p0, v2, :cond_chk_skh
+
+    const/16 v2, -0x4f
+
+    if-eq p0, v2, :cond_chk_skh
+
+    const/16 v2, -0x16d
+
+    if-ne p0, v2, :cond_not_skh
+
+    :cond_chk_skh
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/4 v2, 0x2
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/4 v2, 0x3
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0x8
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0x9
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0xa
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0xf
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0x10
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0x11
+
+    if-ne v0, v2, :cond_not_skh
+
+    :cond_skh_retry
+    add-int/lit8 v1, v1, 0x1
+
+    const/16 v2, 0x10
+
+    if-ge v1, v2, :cond_ok
+
+    goto :goto_try
+
+    :cond_not_skh
     sget-object v2, Lx/xm4j;->x3u4:[Lx/xzs3;
 
     sget v3, Lx/xm4j;->x7p7:I
@@ -31923,6 +32010,17 @@
     return v0
 
     :cond_bh_cumber
+    invoke-static {p0}, Lx/xm4j;->x_is_mabu_map(I)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_bh_mabu_skip
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_bh_mabu_skip
     const/16 v1, 0x9b
 
     if-ne p0, v1, :cond_bh_sb
@@ -44425,6 +44523,18 @@
     move-result v0
 
     iput v0, p0, Lx/xzs3;->x7ug:I
+
+    iput-boolean v4, p0, Lx/xzs3;->x004:Z
+
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lx/xzs3;->x1oh:J
+
+    iput-boolean v4, p0, Lx/xzs3;->x4qd:Z
+
+    iput-boolean v4, p0, Lx/xzs3;->xz82:Z
+
+    iput-wide v0, p0, Lx/xzs3;->xv4z:J
 
     :goto_87
     iget-wide v0, p0, Lx/xzs3;->x3u4:J
@@ -61976,6 +62086,19 @@
     return v2
 
     :cond_cumber_skip
+    invoke-static {p0}, Lx/xm4j;->x_is_mabu_map(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_mabu_key_skip
+
+    const/16 v2, 0x4800
+
+    add-int/2addr v2, p0
+
+    return v2
+
+    :cond_mabu_key_skip
     invoke-static {p0}, Lx/xm4j;->x_sb_slot_at_map(I)I
 
     move-result v2
@@ -68183,6 +68306,32 @@
     move-wide/from16 v4, v19
 
     :cond_mb5_cap_done
+    if-eqz v1, :cond_drabura_cap_done
+
+    iget v10, v1, Lx/xzs3;->x004:I
+
+    const/16 v15, -0xe9
+
+    if-eq v10, v15, :cond_drabura_clamp
+
+    const/16 v15, -0xed
+
+    if-eq v10, v15, :cond_drabura_clamp
+
+    const/16 v15, -0x157
+
+    if-ne v10, v15, :cond_drabura_cap_done
+
+    :cond_drabura_clamp
+    const-wide/32 v17, 0x196e6a
+
+    cmp-long v10, v4, v17
+
+    if-lez v10, :cond_drabura_cap_done
+
+    move-wide/from16 v4, v17
+
+    :cond_drabura_cap_done
     if-eqz v1, :cond_12e
 
     iget-boolean v10, v1, Lx/xzs3;->xfxq:Z
@@ -72201,68 +72350,6 @@
 
     invoke-static/range {v9 .. v17}, Lx/xm4j;->x3u4(IIILjava/lang/String;IIIJ)V
 
-    sget v0, Lx/xm4j;->x7p7:I
-
-    sget-object v1, Lx/xm4j;->x3u4:[Lx/xzs3;
-
-    array-length v1, v1
-
-    if-ge v0, v1, :cond_a3
-
-    new-instance v2, Lx/xzs3;
-
-    const/16 v15, 0x1388
-
-    const/16 v16, 0x0
-
-    const/4 v3, -0x1
-
-    const/4 v4, -0x1
-
-    const/16 v5, -0x141
-
-    const/4 v6, 0x0
-
-    const/4 v7, -0x1
-
-    const/4 v8, 0x0
-
-    const-string v9, "Si\u00eau Bojack"
-
-    const/16 v10, 0x146
-
-    const/16 v11, 0x147
-
-    const/16 v12, 0x148
-
-    const-wide/32 v13, 0x989680
-
-    invoke-direct/range {v2 .. v16}, Lx/xzs3;-><init>(IIIIIILjava/lang/String;IIIJII)V
-
-    sget v0, Lx/xm4j;->x7p7:I
-
-    iput v0, v2, Lx/xzs3;->x3u4:I
-
-    const/4 v0, 0x1
-
-    iput-boolean v0, v2, Lx/xzs3;->xku6:Z
-
-    iget-wide v0, v2, Lx/xzs3;->x3u4:J
-
-    iput-wide v0, v2, Lx/xzs3;->xv43:J
-
-    invoke-static {v2}, Lx/xm4j;->xvkd(Lx/xzs3;)V
-
-    sget-object v0, Lx/xm4j;->x3u4:[Lx/xzs3;
-
-    sget v1, Lx/xm4j;->x7p7:I
-
-    add-int/lit8 v3, v1, 0x1
-
-    sput v3, Lx/xm4j;->x7p7:I
-
-    aput-object v2, v0, v1
-
     :cond_a3
     return-void
 .end method
@@ -72883,10 +72970,6 @@
 
     if-eqz v3, :cond_38
 
-    iget-boolean v4, v3, Lx/xzs3;->xe1a:Z
-
-    if-eqz v4, :cond_38
-
     iget v4, v3, Lx/xzs3;->x004:I
 
     const/16 v5, -0x4d
@@ -72899,14 +72982,23 @@
 
     if-ne v4, v5, :cond_38
 
+    iget-boolean v4, v3, Lx/xzs3;->xe1a:Z
+
+    if-eqz v4, :cond_chk_xt2k
+
     iget-wide v4, v3, Lx/xzs3;->x8mt:J
 
     cmp-long v6, v4, v0
 
     if-gtz v6, :cond_2b
 
-    goto :goto_38
+    iget-boolean v4, v3, Lx/xzs3;->x9io:Z
 
+    if-eqz v4, :cond_chk_xt2k
+
+    goto :cond_2b
+
+    :cond_chk_xt2k
     :cond_2b
     iget v4, v3, Lx/xzs3;->x3u4:I
 
@@ -74892,8 +74984,17 @@
 
     const/16 v1, -0x71e
 
-    if-ne v0, v1, :cond_36
+    if-eq v0, v1, :cond_broly_retaliate
 
+    const/16 v1, -0x1664
+
+    if-eq v0, v1, :cond_broly_retaliate
+
+    iget-boolean v0, p0, Lx/xzs3;->xfi1:Z
+
+    if-eqz v0, :cond_36
+
+    :cond_broly_retaliate
     iget-boolean v0, p0, Lx/xzs3;->x004:Z
 
     if-eqz v0, :cond_d
@@ -78655,4 +78756,35 @@
     invoke-static {v0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
     return-void
+.end method
+
+.method public static x_is_mabu_map(I)Z
+    .registers 2
+
+    const/16 v0, 0x72
+
+    if-lt p0, v0, :cond_check_2h
+
+    const/16 v0, 0x78
+
+    if-le p0, v0, :cond_yes
+
+    :cond_check_2h
+    const/16 v0, 0x7f
+
+    if-lt p0, v0, :cond_no
+
+    const/16 v0, 0x80
+
+    if-gt p0, v0, :cond_no
+
+    :cond_yes
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_no
+    const/4 v0, 0x0
+
+    return v0
 .end method

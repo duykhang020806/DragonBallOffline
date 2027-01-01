@@ -405,7 +405,95 @@
     :goto_41
     if-lt v3, v0, :cond_46
 
-    sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "loadSlot failed slot="
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " lens="
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const/4 v4, 0x0
+
+    aget-object v4, v2, v4
+
+    if-eqz v4, :cond_l0
+
+    array-length v4, v4
+
+    goto :goto_l0_ok
+
+    :cond_l0
+    const/4 v4, -0x1
+
+    :goto_l0_ok
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ","
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    aget-object v4, v2, v4
+
+    if-eqz v4, :cond_l1
+
+    array-length v4, v4
+
+    goto :goto_l1_ok
+
+    :cond_l1
+    const/4 v4, -0x1
+
+    :goto_l1_ok
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ","
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const/4 v4, 0x2
+
+    aget-object v4, v2, v4
+
+    if-eqz v4, :cond_l2
+
+    array-length v4, v4
+
+    goto :goto_l2_ok
+
+    :cond_l2
+    const/4 v4, -0x1
+
+    :goto_l2_ok
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "NRO_SAVE"
+
+    invoke-static {v4, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     return-object v1
 
@@ -590,7 +678,9 @@
 
     aget-object v3, v2, v3
 
-    aget-object v4, v2, v5
+    const/4 v4, 0x1
+
+    aget-object v4, v2, v4
 
     invoke-static {v4}, Lx/xmf7;->xyhq([B)Z
 
@@ -603,7 +693,9 @@
     goto :goto_74
 
     :cond_46
-    aget-object v4, v2, v6
+    const/4 v4, 0x2
+
+    aget-object v4, v2, v4
 
     invoke-static {v4}, Lx/xmf7;->xyhq([B)Z
 
@@ -626,7 +718,9 @@
 
     aget-object v3, v2, v5
 
-    aget-object v4, v2, v6
+    const/4 v4, 0x2
+
+    aget-object v4, v2, v4
 
     invoke-static {v4}, Lx/xmf7;->xyhq([B)Z
 
@@ -2007,7 +2101,7 @@
 
     if-ge v7, v10, :cond_4d3
 
-    goto :goto_4e4
+    iput v7, v6, Lx/x7cd;->x1oh:I
 
     :cond_4d3
     new-array v5, v5, [B
@@ -2026,11 +2120,18 @@
 
     if-nez v5, :cond_4e5
 
+    const/4 v5, 0x0
+
+    iput-object v5, v6, Lx/x7cd;->x3u4:[B
+
+    goto :goto_after_xbj4_bytes
+
     :cond_4e4
     :goto_4e4
     return-object v1
 
     :cond_4e5
+    :goto_after_xbj4_bytes
     const/16 v5, 0xd
 
     if-lt p0, v5, :cond_509
@@ -2066,7 +2167,13 @@
 
     if-nez v5, :cond_509
 
-    return-object v1
+    const/4 v5, 0x0
+
+    iput-object v5, v6, Lx/x7cd;->xvkd:[B
+
+    const/4 v5, 0x0
+
+    iput v5, v6, Lx/x7cd;->xv4z:I
 
     :cond_509
     const/16 v5, 0xe
@@ -2147,17 +2254,25 @@
 
     move-result v0
 
-    if-nez v0, :cond_57a
+    if-eqz v0, :cond_55a
 
-    if-lt p0, v4, :cond_55a
+    const-string v2, "NRO_SAVE"
 
-    invoke-static {v6}, Lx/xbj4;->x3u4(Lx/x7cd;)Z
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    move-result v0
+    const-string v4, "trailing bytes="
 
-    if-nez v0, :cond_55a
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    goto :goto_57a
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     :cond_55a
     iget v0, v6, Lx/x7cd;->x9io:I
@@ -2180,8 +2295,19 @@
 
     iput v0, v6, Lx/x7cd;->x5y7:I
 
+    :try_start_xqs2
     invoke-static {v6}, Lx/xqs2;->x3u4(Lx/x7cd;)V
+    :try_end_xqs2
+    .catch Ljava/lang/Exception; {:try_start_xqs2 .. :try_end_xqs2} :catch_xqs2
 
+    goto :goto_after_xqs2
+
+    :catch_xqs2
+    move-exception v0
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+
+    :goto_after_xqs2
     invoke-static {v6, v12, v13}, Lx/xpp4;->x004(Lx/x7cd;J)V
 
     invoke-static {v6}, Lx/xba6;->x3u4(Lx/x7cd;)V
@@ -2242,7 +2368,7 @@
     :catch_5a0
     move-exception v0
 
-    sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
+    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
 
     return-object v1
 .end method
