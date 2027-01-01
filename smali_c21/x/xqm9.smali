@@ -10,7 +10,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    const/16 v0, 0xe
+    const/16 v0, 0xf
 
     new-array v0, v0, [[[Ljava/lang/String;
 
@@ -95,6 +95,12 @@
     sget-object v1, Lx/xtz5;->x3u4:[[Ljava/lang/String;
 
     const/16 v2, 0xd
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lx/xnewp;->x3u4:[[Ljava/lang/String;
+
+    const/16 v2, 0xe
 
     aput-object v1, v0, v2
 

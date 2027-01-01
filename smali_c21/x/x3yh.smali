@@ -128,9 +128,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1684"
+    const-string v16, "2160"
 
-    const-string v17, "1685"
+    const-string v17, "2161"
 
     const-string v3, "1763"
 
@@ -138,15 +138,15 @@
 
     const-string v5, "3"
 
-    const-string v6, "S\u01a1n tinh "
+    const-string v6, "CT Baby"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15163"
+    const-string v9, "14600"
 
-    const-string v10, "1683"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -156,7 +156,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "1683"
+    const-string v15, "2159"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -166,9 +166,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1687"
+    const-string v16, "2163"
 
-    const-string v17, "1688"
+    const-string v17, "2164"
 
     const-string v3, "1764"
 
@@ -176,15 +176,15 @@
 
     const-string v5, "3"
 
-    const-string v6, "Th\u1ee7y Tinh "
+    const-string v6, "CT Baby"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15196"
+    const-string v9, "14631"
 
-    const-string v10, "1686"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -194,7 +194,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "1686"
+    const-string v15, "2162"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -242,25 +242,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2180"
 
-    const-string v17, "-1"
+    const-string v17, "2181"
 
     const-string v3, "1775"
 
-    const-string v4, "29"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, "H\u1ed9p th\u1ea7n linh"
+    const-string v6, "CT Broly SSJ4"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "14520"
+    const-string v9, "14712"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -270,7 +270,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2179"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -356,27 +356,27 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2187"
 
-    const-string v17, "-1"
+    const-string v17, "2188"
 
     const-string v3, "1778"
 
-    const-string v4, "27"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, "Cu\u1ed1n ch\u1ea3 gi\u00f2"
+    const-string v6, "CT L\u00fd Ti\u1ec3u N\u01b0\u01a1ng R\u1ef1c R\u1ee1"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15294"
+    const-string v9, "14769"
 
     const-string v10, "-1"
 
-    const-string v11, "1"
+    const-string v11, "0"
 
     const-string v12, "0"
 
@@ -384,7 +384,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2186"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -964,25 +964,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2208"
 
-    const-string v17, "-1"
+    const-string v17, "2209"
 
     const-string v3, "1795"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, "B\u00ecnh h\u00fat n\u0103ng l\u01b0\u1ee3ng"
+    const-string v6, "CT Chi Chi Hoa H\u1ed3ng Xanh"
 
-    const-string v7, "D\u00f9ng \u0111\u1ec3 h\u00fat kilis"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15359"
+    const-string v9, "14863"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -992,7 +992,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2207"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1040,9 +1040,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1747"
+    const-string v16, "2211"
 
-    const-string v17, "1748"
+    const-string v17, "2212"
 
     const-string v3, "1797"
 
@@ -1050,15 +1050,15 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang Picolo"
+    const-string v6, "CT Bunma Rider"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15232"
+    const-string v9, "14896"
 
-    const-string v10, "1746"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -1068,7 +1068,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "1746"
+    const-string v15, "2210"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1154,27 +1154,27 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "372"
 
-    const-string v17, "-1"
+    const-string v17, "373"
 
     const-string v3, "1800"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, "Kem que \u0111\u00f4i"
+    const-string v6, "C\u1ea3i trang Chan X\u01b0 S+"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "C\u1ea3i trang ..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15415"
+    const-string v9, "3682"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
-    const-string v11, "1"
+    const-string v11, "0"
 
     const-string v12, "0"
 
@@ -1182,7 +1182,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "371"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1268,9 +1268,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1750"
+    const-string v16, "2222"
 
-    const-string v17, "1751"
+    const-string v17, "2223"
 
     const-string v3, "1803"
 
@@ -1278,15 +1278,15 @@
 
     const-string v5, "3"
 
-    const-string v6, "Cadic \u0111i bi\u1ec3n"
+    const-string v6, "CT Goku SSJ 4 Red"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15450"
+    const-string v9, "14952"
 
-    const-string v10, "1749"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -1296,7 +1296,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "1749"
+    const-string v15, "2221"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1344,27 +1344,27 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2225"
 
-    const-string v17, "-1"
+    const-string v17, "2226"
 
     const-string v3, "1805"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, "Phi\u1ebfu th\u1ee9c \u0103n"
+    const-string v6, "CT Goku SSJ 4 nh\u00ed"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "15485"
+    const-string v9, "14985"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
-    const-string v11, "1"
+    const-string v11, "0"
 
     const-string v12, "0"
 
@@ -1372,7 +1372,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2224"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1876,25 +1876,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2255"
 
-    const-string v17, "-1"
+    const-string v17, "2256"
 
     const-string v3, "1826"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang S\u01a1n Tinh"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15163"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -1904,7 +1904,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2254"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1914,25 +1914,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2258"
 
-    const-string v17, "-1"
+    const-string v17, "2259"
 
     const-string v3, "1827"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Th\u1ee7y Tinh"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15196"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -1942,7 +1942,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2257"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -1990,25 +1990,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2263"
 
-    const-string v17, "-1"
+    const-string v17, "2264"
 
     const-string v3, "1829"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang P\u00f4c\u00f4l\u00f4"
 
-    const-string v7, ""
+    const-string v7, "Khi ch\u1ecbu s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15232"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -2018,7 +2018,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2262"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -2072,19 +2072,19 @@
 
     const-string v3, "1831"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "Ra\u0111a \u0111a n\u0103ng"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "12834"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -2104,25 +2104,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2273"
 
-    const-string v17, "-1"
+    const-string v17, "2274"
 
     const-string v3, "1832"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Gohan Beast"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15283"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -2132,7 +2132,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2272"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -2224,21 +2224,21 @@
 
     const-string v3, "1835"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "V\u00e9 nhi\u1ec7m v\u1ee5 th\u00e1ng Vip"
+    const-string v6, "V\u00e9 nhi\u1ec7m v\u1ee5 th\u00e1ng vip"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
     const-string v9, "15293"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
-    const-string v11, "1"
+    const-string v11, "0"
 
     const-string v12, "0"
 
@@ -2262,19 +2262,19 @@
 
     const-string v3, "1836"
 
-    const-string v4, "75"
+    const-string v4, "29"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "Cu\u1ed1n ch\u1ea3 gi\u00f2"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15294"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -2300,19 +2300,19 @@
 
     const-string v3, "1837"
 
-    const-string v4, "75"
+    const-string v4, "29"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "Chai Cuke 2 l\u00edt"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15295"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -2414,21 +2414,21 @@
 
     const-string v3, "1840"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "H\u1ed9p qu\u00e0 Goku Day VIP"
+    const-string v6, "H\u1ed9p qu\u00e0 Goku Day VIP 2025"
 
-    const-string v7, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
     const-string v9, "14519"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
-    const-string v11, "1"
+    const-string v11, "0"
 
     const-string v12, "0"
 
@@ -2864,35 +2864,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1896"
+    const-string v16, "-1"
 
-    const-string v17, "1897"
+    const-string v17, "-1"
 
     const-string v3, "1852"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "B\u00ecnh h\u00fat n\u0103ng l\u01b0\u1ee3ng"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m h..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16433"
+    const-string v9, "15359"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1895"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -2902,9 +2902,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1893"
+    const-string v16, "2294"
 
-    const-string v17, "1894"
+    const-string v17, "2295"
 
     const-string v3, "1853"
 
@@ -2912,25 +2912,25 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "C\u1ea3i trang Ca\u0111\u00edc \u0111i bi\u1ec3n"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16398"
+    const-string v9, "15450"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1892"
+    const-string v15, "2293"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -2940,9 +2940,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1890"
+    const-string v16, "2297"
 
-    const-string v17, "1891"
+    const-string v17, "2298"
 
     const-string v3, "1854"
 
@@ -2950,25 +2950,25 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "C\u1ea3i trang Bun ma \u0111i bi\u1ec3n"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16367"
+    const-string v9, "15483"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1889"
+    const-string v15, "2296"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3016,35 +3016,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1884"
+    const-string v16, "-1"
 
-    const-string v17, "1885"
+    const-string v17, "-1"
 
     const-string v3, "1856"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "H\u1ed9p qu\u00e0 thi\u1ebfu nhi 2025"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16280"
+    const-string v9, "12762"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1883"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3054,35 +3054,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1881"
+    const-string v16, "-1"
 
-    const-string v17, "1882"
+    const-string v17, "-1"
 
     const-string v3, "1857"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "Tayaki"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16252"
+    const-string v9, "15416"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1880"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3092,35 +3092,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1878"
+    const-string v16, "-1"
 
-    const-string v17, "1879"
+    const-string v17, "-1"
 
     const-string v3, "1858"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "K\u1eb9o t\u00e1o"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16131"
+    const-string v9, "15414"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1877"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3130,35 +3130,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1875"
+    const-string v16, "-1"
 
-    const-string v17, "1876"
+    const-string v17, "-1"
 
     const-string v3, "1859"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c"
+    const-string v6, "Kem que \u0111\u00f4i"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16102"
+    const-string v9, "15415"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1874"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3168,35 +3168,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1948"
+    const-string v16, "-1"
 
-    const-string v17, "1949"
+    const-string v17, "-1"
 
     const-string v3, "1860"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 1"
+    const-string v6, "Mochi"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16520"
+    const-string v9, "15418"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1947"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3206,35 +3206,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1951"
+    const-string v16, "-1"
 
-    const-string v17, "1952"
+    const-string v17, "-1"
 
     const-string v3, "1861"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 2"
+    const-string v6, "R\u00e2u b\u1ea1ch tu\u1ed9c n\u01b0\u1edbng"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16614"
+    const-string v9, "15413"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1950"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3244,35 +3244,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1954"
+    const-string v16, "-1"
 
-    const-string v17, "1955"
+    const-string v17, "-1"
 
     const-string v3, "1862"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 3"
+    const-string v6, "M\u00ec ramen"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16643"
+    const-string v9, "15417"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1953"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3282,35 +3282,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1957"
+    const-string v16, "-1"
 
-    const-string v17, "1958"
+    const-string v17, "-1"
 
     const-string v3, "1863"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 4"
+    const-string v6, "H\u1ed9p trang b\u1ecb Th\u1ea7n"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16763"
+    const-string v9, "14522"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1956"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3320,35 +3320,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1960"
+    const-string v16, "-1"
 
-    const-string v17, "1961"
+    const-string v17, "-1"
 
     const-string v3, "1864"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 5"
+    const-string v6, "R\u01b0\u01a1ng c\u1ea3i trang H\u1ea3i T\u1eb7c"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16819"
+    const-string v9, "12846"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1959"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3358,9 +3358,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1963"
+    const-string v16, "2305"
 
-    const-string v17, "1964"
+    const-string v17, "2306"
 
     const-string v3, "1865"
 
@@ -3368,25 +3368,25 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 6"
+    const-string v6, "C\u1ea3i trang Gogeta SSJ Blue"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16862"
+    const-string v9, "15537"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1962"
+    const-string v15, "2304"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3396,9 +3396,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1966"
+    const-string v16, "2310"
 
-    const-string v17, "1967"
+    const-string v17, "2311"
 
     const-string v3, "1866"
 
@@ -3406,25 +3406,25 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 7"
+    const-string v6, "C\u1ea3i trang Vegito SSJ Blue"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16891"
+    const-string v9, "15574"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1965"
+    const-string v15, "2309"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3434,9 +3434,9 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1975"
+    const-string v16, "2315"
 
-    const-string v17, "1976"
+    const-string v17, "2316"
 
     const-string v3, "1867"
 
@@ -3444,25 +3444,25 @@
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 8"
+    const-string v6, "C\u1ea3i trang Super P\u00f4c\u00f4l\u00f4"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16064"
+    const-string v9, "15611"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1974"
+    const-string v15, "2314"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3472,35 +3472,35 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "1978"
+    const-string v16, "-1"
 
-    const-string v17, "1979"
+    const-string v17, "-1"
 
     const-string v3, "1868"
 
-    const-string v4, "5"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, "C\u1ea3i trang G\u1ed1c 9"
+    const-string v6, "M\u1ea3nh v\u1ee1 b\u00f4ng tai c\u1ea5p 3"
 
-    const-string v7, "C\u1ea3i trang G\u1ed1c"
+    const-string v7, "D\u00f9ng \u0111\u1ec3 n\u00e2..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "16482"
+    const-string v9, "15613"
 
     const-string v10, "-1"
 
     const-string v11, "0"
 
-    const-string v12, "1500000"
+    const-string v12, "0"
 
     const-string v13, "0"
 
     const-string v14, "0"
 
-    const-string v15, "1977"
+    const-string v15, "-1"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3782,19 +3782,19 @@
 
     const-string v3, "1876"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "V\u00e9 v\u00e0ng"
 
-    const-string v7, ""
+    const-string v7, "D\u00f9ng \u0111\u1ec3 v\u00e0..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "18010"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -3890,25 +3890,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2336"
 
-    const-string v17, "-1"
+    const-string v17, "2337"
 
     const-string v3, "1879"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Kochiro"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15723"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -3918,7 +3918,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2335"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -3928,25 +3928,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2339"
 
-    const-string v17, "-1"
+    const-string v17, "2340"
 
     const-string v3, "1880"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Musashi"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15756"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -3956,7 +3956,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2338"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -4156,25 +4156,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2345"
 
-    const-string v17, "-1"
+    const-string v17, "2346"
 
     const-string v3, "1886"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang P\u00f3c Th\u1ecf \u0110en"
 
-    const-string v7, ""
+    const-string v7, "\u0110i C\u00f9ng v\u1edb..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15800"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4184,7 +4184,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2344"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -4270,25 +4270,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2351"
 
-    const-string v17, "-1"
+    const-string v17, "2352"
 
     const-string v3, "1889"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Kirin ch\u00fa cu\u1ed9i"
 
-    const-string v7, ""
+    const-string v7, "\u0110i C\u00f9ng v\u1edb..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15813"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4298,7 +4298,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2350"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -4314,19 +4314,19 @@
 
     const-string v3, "1890"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "\u0110\u1ed5i \u0111\u1ec7 t\u1eed 2"
 
-    const-string v7, ""
+    const-string v7, "\u0110\u1ed5i \u0111\u1ec7 t\u1eed ..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15767"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4390,19 +4390,19 @@
 
     const-string v3, "1892"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "B\u00f3ng Poke"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "18011"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4428,19 +4428,19 @@
 
     const-string v3, "1893"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "B\u00f3ng Ultra"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "18012"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4466,19 +4466,19 @@
 
     const-string v3, "1894"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "B\u00f3ng Master"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "18013"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4504,19 +4504,19 @@
 
     const-string v3, "1895"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "R\u00e1c"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15861"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4732,19 +4732,19 @@
 
     const-string v3, "1901"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "R\u01b0\u01a1ng R\u1ed3ng Th\u1ea7n VIP"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15867"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4770,19 +4770,19 @@
 
     const-string v3, "1902"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p qu\u00e0 th\u00e1ng 9"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11006"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4808,19 +4808,19 @@
 
     const-string v3, "1903"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p qu\u00e0 th\u00e1ng 9 VIP"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11202"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4916,25 +4916,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "509"
 
-    const-string v17, "-1"
+    const-string v17, "510"
 
     const-string v3, "1906"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Bill"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "4847"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4944,7 +4944,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "508"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -4954,25 +4954,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2557"
 
-    const-string v17, "-1"
+    const-string v17, "2558"
 
     const-string v3, "1907"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Champa"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "4879"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -4982,7 +4982,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2556"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -5036,19 +5036,19 @@
 
     const-string v3, "1909"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "M\u1ea3nh C\u00e1psule V\u1ee1"
 
-    const-string v7, ""
+    const-string v7, "S\u01b0u t\u1ea7m 99..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "15979"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5074,19 +5074,19 @@
 
     const-string v3, "1910"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p qu\u00e0 Trung Thu VIP"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m \u0111..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11717"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5182,25 +5182,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2374"
 
-    const-string v17, "-1"
+    const-string v17, "2375"
 
     const-string v3, "1913"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Black Fide"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "16064"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5210,7 +5210,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2373"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 
@@ -5264,19 +5264,19 @@
 
     const-string v3, "1915"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p b\u00e1nh Trung Thu"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m \u0111..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11719"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5302,19 +5302,19 @@
 
     const-string v3, "1916"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p b\u00e1nh Trung Thu Chay"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m \u0111..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11718"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5340,19 +5340,19 @@
 
     const-string v3, "1917"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p b\u00e1nh Trung Thu l\u1edbn"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m \u0111..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11716"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5378,19 +5378,19 @@
 
     const-string v3, "1918"
 
-    const-string v4, "75"
+    const-string v4, "27"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "H\u1ed9p b\u00e1nh Trung Thu nh\u1ecf"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m \u0111..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "11717"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5410,25 +5410,25 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
+    const-string v16, "2380"
 
-    const-string v17, "-1"
+    const-string v17, "2381"
 
     const-string v3, "1919"
 
-    const-string v4, "75"
+    const-string v4, "5"
 
     const-string v5, "3"
 
-    const-string v6, ""
+    const-string v6, "C\u1ea3i trang Chi Chi \u00c1o C\u01b0\u1edbi M\u1edbi"
 
-    const-string v7, ""
+    const-string v7, "V\u1eadt ph\u1ea9m s..."
 
-    const-string v8, "0"
+    const-string v8, "1"
 
-    const-string v9, "0"
+    const-string v9, "16102"
 
-    const-string v10, "0"
+    const-string v10, "-1"
 
     const-string v11, "0"
 
@@ -5438,7 +5438,7 @@
 
     const-string v14, "0"
 
-    const-string v15, "-1"
+    const-string v15, "2379"
 
     filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
 

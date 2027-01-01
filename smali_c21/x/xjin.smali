@@ -48,7 +48,7 @@
 
     sput-object v0, Lx/xjin;->x3u4:[Ljava/lang/String;
 
-    const/16 v0, 0xd
+    const/16 v0, 0xe
 
     new-array v0, v0, [[[Ljava/lang/String;
 
@@ -127,6 +127,12 @@
     sget-object v1, Lx/xxm0;->x3u4:[[Ljava/lang/String;
 
     const/16 v2, 0xc
+
+    aput-object v1, v0, v2
+
+    sget-object v1, Lx/xnew;->x3u4:[[Ljava/lang/String;
+
+    const/16 v2, 0xd
 
     aput-object v1, v0, v2
 
