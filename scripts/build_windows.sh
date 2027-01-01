@@ -72,6 +72,7 @@ makensis -WX -V2 -INPUTCHARSET UTF8 launcher.nsi
 
 echo "[4/4] Building the installer..."
 makensis -WX -V2 -INPUTCHARSET UTF8 "-DSO=${VERSION:-0}" setup.nsi
+cd "$ROOT"
 mkdir -p "$(dirname "$OUT")"
-mv NgocRongOffline-Windows.exe "$OUT"
+mv "$WORK/pack/NgocRongOffline-Windows.exe" "$OUT"
 echo "$OUT  $(stat -c %s "$OUT") bytes"
