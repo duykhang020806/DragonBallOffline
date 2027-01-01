@@ -9,6 +9,7 @@ final class TruyNaPage extends Page {
    private static final int GIVE_UP = 2;
    private static final int REROLL = 3;
    private static final int REFILL = 4;
+   private static final int ROAM = 5;
 
    private long askedAt;
 
@@ -20,13 +21,23 @@ final class TruyNaPage extends Page {
    public void tick() {
       TruyNa.Record r = TruyNa.record();
       long now = System.currentTimeMillis();
-      if (r != null && r.job == null && r.offers.size() < TruyNa.OFFERS && now - this.askedAt > 1500L) {
+      // Lúc mở bảng thì xét lại 3 việc; sau đó chỉ xin khi đã hết
+      if (r != null && r.job == null && (this.askedAt == 0L || r.offers.size() == 0 && now - this.askedAt > 1500L)) {
          this.askedAt = now;
          this.ask(REFILL, 0, null);
       }
    }
 
+   /** Dòng cuối luôn là công tắc tinh anh. */
+   private boolean toggle(int i) {
+      return TruyNa.record() != null && i == this.jobRows();
+   }
+
    public int size() {
+      return TruyNa.record() == null ? 1 : this.jobRows() + 1;
+   }
+
+   private int jobRows() {
       TruyNa.Record r = TruyNa.record();
       if (r == null) {
          return 1;
@@ -40,11 +51,17 @@ final class TruyNaPage extends Page {
 
    public int icon(int i) {
       TruyNa.Record r = TruyNa.record();
+      if (this.toggle(i)) {
+         return 381;
+      }
       return r == null || r.job != null || i < r.offers.size() ? 441 : 457;
    }
 
    public String name(int i) {
       TruyNa.Record r = TruyNa.record();
+      if (this.toggle(i)) {
+         return "Tinh anh tự xuất hiện: " + (TruyNa.roaming() ? "Bật" : "Tắt");
+      }
       if (r == null) {
          return "Chưa dùng được";
       }
@@ -61,6 +78,9 @@ final class TruyNaPage extends Page {
    public String note(int i) {
       TruyNa.Record r = TruyNa.record();
       x7cd p = AdminBuff.player;
+      if (this.toggle(i)) {
+         return "Quái mạnh hơn trên map đang đứng, hạ được có thưởng. Từ 40k sức mạnh";
+      }
       if (r == null) {
          return TruyNa.guest() ? "Máy khách LAN không nhận được việc" : "Chờ vào game";
       }
@@ -75,8 +95,15 @@ final class TruyNaPage extends Page {
          : "Ba việc khác, giá " + Num.brief(TruyNa.rerollCost(p)) + " vàng";
    }
 
+   public int color(int i) {
+      return this.toggle(i) && TruyNa.roaming() ? ON : NORMAL;
+   }
+
    public String side(int i) {
       TruyNa.Record r = TruyNa.record();
+      if (this.toggle(i)) {
+         return TruyNa.roaming() ? "Tắt" : "Bật";
+      }
       if (r == null || r.job == null && r.offers.size() == 0) {
          return null;
       }
@@ -88,6 +115,10 @@ final class TruyNaPage extends Page {
 
    public void press(int i, boolean side) {
       TruyNa.Record r = TruyNa.record();
+      if (this.toggle(i)) {
+         this.ask(ROAM, 0, null);
+         return;
+      }
       if (r == null || r.job == null && r.offers.size() == 0) {
          return;
       }
@@ -117,6 +148,9 @@ final class TruyNaPage extends Page {
             break;
          case GIVE_UP:
             TruyNa.giveUp();
+            break;
+         case ROAM:
+            TruyNa.toggleRoaming();
             break;
          case REROLL:
             TruyNa.reroll(p);

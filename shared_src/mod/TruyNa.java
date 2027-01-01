@@ -160,6 +160,8 @@ public final class TruyNa {
    private static final Hashtable records = new Hashtable();
    static final Random random = new Random();
    private static boolean loaded;
+   /** Tinh anh tự xuất hiện; chung cho máy này, mặc định tắt. */
+   private static boolean roaming;
 
    /** Nhân vật đang chơi; null khi chưa vào game. */
    private static volatile Record now;
@@ -209,6 +211,7 @@ public final class TruyNa {
             }
             records.put(key, r);
          }
+         roaming = d.available() > 0 && d.readBoolean();
       } catch (Exception e) {
          e.printStackTrace();
       }
@@ -237,6 +240,7 @@ public final class TruyNa {
                ((Job)r.offers.elementAt(i)).write(d);
             }
          }
+         d.writeBoolean(roaming);
          byte[] b = o.toByteArray();
          RecordStore s = RecordStore.openRecordStore(STORE, true);
          if (s.getNumRecords() > 0) {
@@ -283,9 +287,10 @@ public final class TruyNa {
       if (r != null && fresh && (r.done > 0 || r.job != null)) {
          records.remove(key);
          r = null;
+         now = null;
          dirty = true;
       }
-      if (key.equals(owner) && r == now && r != null) {
+      if (key.equals(owner) && now != null && (r == null || r == now)) {
          return;
       }
       owner = key;
@@ -293,6 +298,7 @@ public final class TruyNa {
       status = null;
       reset();
       TinhAnh.drop();
+      TinhAnh.rest(System.currentTimeMillis());
       // Chưa ghi gì cho tới khi người chơi mở bảng
       now = r != null ? r : new Record();
       Job j = now.job;
@@ -350,13 +356,13 @@ public final class TruyNa {
       long time = System.currentTimeMillis();
       // Đang nạp map thì danh sách quái và vị trí chưa đúng
       if (!x6uu.xvkd_Z()) {
-         elite(r, time);
+         elite(p, r, time);
          if (r.job != null) {
             check(p, r, time);
          }
       }
       flown = false;
-      status = r.job == null ? null : line(r.job, time);
+      status = r.job == null ? TinhAnh.line(time) : line(r.job, time);
       if (dirty && time - savedAt > 1000L) {
          save();
       }
@@ -379,9 +385,26 @@ public final class TruyNa {
 
    // ---------------------------------------------------------------- theo dõi việc đang làm
 
-   private static void elite(Record r, long time) {
+   static boolean roaming() {
+      return roaming;
+   }
+
+   static void toggleRoaming() {
+      roaming = !roaming;
+      TinhAnh.drop();
+      TinhAnh.rest(System.currentTimeMillis());
+      save();
+   }
+
+   private static void elite(x7cd p, Record r, long time) {
       Job j = r.job;
-      boolean wanted = j != null && j.kind == ELITE && j.map == x2qg.xz82_I;
+      if (j == null || j.kind != ELITE) {
+         if (roaming) {
+            TinhAnh.roam(p, time);
+         }
+         return;
+      }
+      boolean wanted = j.map == x2qg.xz82_I;
       if (TinhAnh.check(time) == 1 && wanted) {
          j.have = 1;
       }
@@ -578,16 +601,22 @@ public final class TruyNa {
       keep();
       AdminBuff.refresh(p);
 
+      show(report("HOÀN THÀNH TRUY NÃ - chuỗi " + r.streak,
+         "+" + Num.brief(gold) + " vàng, +" + gem + " ngọc, +" + Num.brief(exp) + " sức mạnh", got), 8000);
+   }
+
+   /** Các dòng báo thưởng: tiêu đề, tiền, rồi hai món một dòng. */
+   static String[] report(String head, String money, Vector got) {
       Vector lines = new Vector();
-      lines.addElement("HOÀN THÀNH TRUY NÃ - chuỗi " + r.streak);
-      lines.addElement("+" + Num.brief(gold) + " vàng, +" + gem + " ngọc, +" + Num.brief(exp) + " sức mạnh");
+      lines.addElement(head);
+      lines.addElement(money);
       for (int i = 0; i < got.size(); i += 2) {
          String s = (String)got.elementAt(i);
          lines.addElement(i + 1 < got.size() ? s + ", " + got.elementAt(i + 1) : s);
       }
       String[] s = new String[lines.size()];
       lines.copyInto(s);
-      show(s, 8000);
+      return s;
    }
 
    static int streakPay(int streak) {
@@ -769,6 +798,8 @@ public final class TruyNa {
       j.seen = false;
       j.until = System.currentTimeMillis() + (j.kind == SURVIVE ? TRAVEL_SECS : j.secs) * 1000L;
       reset();
+      // Con tự xuất hiện (nếu có) nhường chỗ cho việc mới
+      TinhAnh.drop();
       r.job = j;
       r.offers.removeAllElements();
       keep();
@@ -868,7 +899,7 @@ public final class TruyNa {
 
    // ---------------------------------------------------------------- vẽ
 
-   private static void show(String[] lines, long ms) {
+   static void show(String[] lines, long ms) {
       bannerUntil = System.currentTimeMillis() + ms;
       banner = lines;
    }
