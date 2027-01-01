@@ -17,6 +17,7 @@ Giống bản Teamobi nhất nhưng chơi offline, tắt mạng vẫn chơi đư
 
 Tìm dòng máy của bạn, bấm vào link là tải.
 
+<!-- bang-tai:dau -->
 | Máy của bạn | Bản chính thức **1.0.70** | Bản thử **1.0.71-beta** |
 |---|---|---|
 | **Android** | [APK](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/Ngoc.Rong.Offline.apk) (169&nbsp;MB) | [APK](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.71-beta/Ngoc.Rong.Offline_mod.apk) (181&nbsp;MB) |
@@ -24,6 +25,7 @@ Tìm dòng máy của bạn, bấm vào link là tải.
 | **iPhone, iPad** (IPA) | [HD](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/NgocRongOffline_HD.ipa) (168&nbsp;MB)<br>[Pixel](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/NgocRongOffline_pixel.ipa) (14&nbsp;MB) | [HD](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.71-beta/NgocRongOffline_HD.ipa) (170&nbsp;MB)<br>[Pixel](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.71-beta/NgocRongOffline.ipa) (15&nbsp;MB) |
 | **MacBook, iMac** | [DMG](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/NgocRongOffline-macOS.dmg) (173&nbsp;MB) | [DMG](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.71-beta/NgocRongOffline-macOS.dmg) (175&nbsp;MB) |
 | **Giả lập Java** (JAR) | [HD](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/NgocRongOffline_HD.jar) (149&nbsp;MB)<br>[Pixel](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.70/NgocRongOffline_pixel.jar) (32&nbsp;MB) | [Pixel](https://github.com/duykhang020806/DragonBallOffline/releases/download/v1.0.71-beta/NgocRongOffline.jar) (34&nbsp;MB) |
+<!-- bang-tai:cuoi -->
 
 - **Chính thức hay bản thử?** Bản thử có cải trang mới trước, nhưng có thể còn lỗi. Chưa biết chọn gì thì lấy bản chính thức.
 - **HD hay Pixel?** HD nét hơn, file nặng. Pixel là hình kiểu Java ngày xưa, file nhẹ. APK có sẵn cả hai, [chỉnh trong thiết lập](#android).
