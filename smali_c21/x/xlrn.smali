@@ -1607,6 +1607,15 @@
     return v2
 
     :cond_not_toribot
+    const/16 v1, 0x52
+
+    if-ne p0, v1, :cond_not_colchest
+
+    invoke-static {}, Lmod/AdminMenu;->openCollectionChestMenuSafe()V
+
+    return v2
+
+    :cond_not_colchest
     invoke-static {}, Lx/xzdk;->x3u4()V
 
     invoke-static {}, Lx/xzdk;->xvkd()V

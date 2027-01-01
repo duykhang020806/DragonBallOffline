@@ -4936,7 +4936,7 @@
 
     if-ne v3, v4, :cond_57
 
-    const-string p0, "Bang \u0111\u00e3 \u0111\u1ee7 10 bot."
+    const-string p0, "Bang \u0111\u00e3 \u0111\u1ee7 5 bot."
 
     invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
 
@@ -4947,35 +4947,7 @@
 
     if-ne v3, v4, :cond_78
 
-    if-nez v2, :cond_5f
-
-    const-string p0, "Bot"
-
-    goto :goto_61
-
-    :cond_5f
-    iget-object p0, v2, Lx/xyhq;->x004:Ljava/lang/String;
-
-    :goto_61
-    new-instance v0, Ljava/lang/StringBuffer;
-
-    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/lang/StringBuffer;-><init>(Ljava/lang/String;)V
-
-    const-string p0, " t\u1eeb ch\u1ed1i v\u00ec c\u1ea5p s\u1ee9c m\u1ea1nh \u0111ang cao h\u01a1n b\u1ea1n."
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
+    invoke-static {v2}, Lmod/BotChatter;->onClanReject(Lx/xyhq;)V
 
     return v1
 

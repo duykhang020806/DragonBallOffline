@@ -33407,37 +33407,9 @@
 
     invoke-virtual {p0}, Lx/x1at;->x102()V
 
-    new-instance v1, Lx/xrzw;
-
     iget-boolean v0, p0, Lx/x1at;->x102:Z
 
-    if-eqz v0, :cond_2a
-
-    const/16 v0, 0x19
-
-    const/16 v2, 0x19
-
-    goto :goto_2e
-
-    :cond_2a
-    const/16 v0, 0x11
-
-    const/16 v2, 0x11
-
-    :goto_2e
-    add-int/lit8 v4, p2, -0x4d
-
-    const/4 v6, -0x1
-
-    const/4 v7, 0x1
-
-    const/4 v5, 0x2
-
-    move v3, p1
-
-    invoke-direct/range {v1 .. v7}, Lx/xrzw;-><init>(IIIIII)V
-
-    invoke-static {v1}, Lx/xss0;->x3u4(Lx/xrzw;)V
+    invoke-static {p1, p2, v0}, Lmod/DragonExt;->spawnDragonEffect(IIZ)V
 
     return-void
 .end method

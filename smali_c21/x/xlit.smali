@@ -695,13 +695,15 @@
     if-le p0, v0, :cond_5e
 
     :cond_54
-    const/16 v0, 0x6ff
+    const/16 v0, 0x6eb
 
-    if-lt p0, v0, :cond_5c
+    if-eq p0, v0, :cond_5e
 
-    const/16 v0, 0x701
+    const/16 v0, 0x7f8
 
-    if-le p0, v0, :cond_5e
+    if-ne p0, v0, :cond_5c
+
+    goto :cond_5e
 
     :cond_5c
     const/4 p0, 0x0

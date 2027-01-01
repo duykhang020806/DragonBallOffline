@@ -23,7 +23,7 @@ public final class AutoLab {
 
    /** Đầu hàm hỏi xác nhận nâng cấp của game. True = menu mod đã lo. */
    public static boolean ask(int[] slots) {
-      if (once || xv9c.x3u4_I != GEM && xv9c.x3u4_I != CRYSTAL && xv9c.x3u4_I != BALLS) {
+      if (once || xv9c.x3u4_I != GEM && xv9c.x3u4_I != BALLS) {
          return false;
       }
       x7cd p = AdminBuff.now();

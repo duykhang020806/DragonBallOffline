@@ -66,7 +66,7 @@
 
     sput-object v1, Lx/x7h1;->x3u4:[[Ljava/lang/String;
 
-    const/16 v1, 0x76
+    const/16 v1, 0xa8
 
     new-array v1, v1, [[Ljava/lang/String;
 
@@ -188,7 +188,7 @@
 
     const-string v0, "aura_41_0"
 
-    filled-new-array {v0, v5}, [Ljava/lang/String;
+    filled-new-array {v0, v15}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -198,7 +198,7 @@
 
     const-string v0, "aura_41_1"
 
-    filled-new-array {v0, v5}, [Ljava/lang/String;
+    filled-new-array {v0, v15}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -208,7 +208,7 @@
 
     const-string v0, "aura_42_0"
 
-    filled-new-array {v0, v5}, [Ljava/lang/String;
+    filled-new-array {v0, v15}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -218,7 +218,7 @@
 
     const-string v0, "aura_42_1"
 
-    filled-new-array {v0, v5}, [Ljava/lang/String;
+    filled-new-array {v0, v15}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -1236,6 +1236,510 @@
 
     aput-object v0, v1, v2
 
+    const-string v0, "aura_43_0"
+
+    const-string v3, "4"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x76
+
+    aput-object v0, v1, v2
+
+    const-string v0, "aura_43_1"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x77
+
+    aput-object v0, v1, v2
+
+    const-string v3, "8"
+
+    const-string v0, "aura_59_0"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x78
+
+    aput-object v0, v1, v2
+
+    const-string v0, "aura_59_1"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x79
+
+    aput-object v0, v1, v2
+
+    const-string v0, "aura_60_0"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x7a
+
+    aput-object v0, v1, v2
+
+    const-string v0, "aura_60_1"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v2, 0x7b
+
+    aput-object v0, v1, v2
+
+    const-string v0, "mount_49_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x7c
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_49_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x7d
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_50_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x7e
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_50_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x7f
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_51_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x80
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_51_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x81
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_52_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x82
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_52_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x83
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_53_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x84
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_53_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x85
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_54_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x86
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_54_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x87
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_55_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x88
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_55_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x89
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_56_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8a
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_56_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8b
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_57_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8c
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_57_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8d
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_58_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8e
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_58_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x8f
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_62_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x90
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_62_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x91
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_63_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x92
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_63_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x93
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_64_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x94
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_64_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x95
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_65_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x96
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_65_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x97
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_69_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x98
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_69_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x99
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_70_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9a
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_70_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9b
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_71_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9c
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_71_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9d
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_72_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9e
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_72_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0x9f
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_73_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa0
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_73_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa1
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_74_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa2
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_74_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa3
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_75_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa4
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_75_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa5
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_76_0"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa6
+
+    aput-object v0, v1, v3
+
+    const-string v0, "mount_76_1"
+
+    filled-new-array {v0, v15}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa7
+
+    aput-object v0, v1, v3
+
     sput-object v1, Lx/x7h1;->xvkd:[[Ljava/lang/String;
 
     return-void
@@ -1302,9 +1806,18 @@
     :cond_5
     const/16 v0, 0x28
 
+    if-lt p0, v0, :cond_check_59
+
+    const/16 v0, 0x2b
+
+    if-le p0, v0, :cond_e
+
+    :cond_check_59
+    const/16 v0, 0x3b
+
     if-lt p0, v0, :cond_3c
 
-    const/16 v0, 0x2a
+    const/16 v0, 0x3c
 
     if-le p0, v0, :cond_e
 

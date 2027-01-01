@@ -48,7 +48,7 @@
 .method static constructor <clinit>()V
     .registers 39
 
-    const/16 v0, 0x20
+    const/16 v0, 0x1f
 
     new-array v0, v0, [[I
 
@@ -356,7 +356,7 @@
 
     aput-object v1, v0, v14
 
-    const/16 v1, 0x6ff
+    const/16 v1, 0x6eb
 
     const/16 v14, 0x50
 
@@ -368,7 +368,7 @@
 
     aput-object v1, v0, v14
 
-    const/16 v1, 0x700
+    const/16 v1, 0x7f8
 
     const/16 v14, 0x5a
 
@@ -379,16 +379,6 @@
     const/16 v14, 0x1e
 
     aput-object v1, v0, v14
-
-    const/16 v1, 0x701
-
-    filled-new-array {v1, v3, v2}, [I
-
-    move-result-object v1
-
-    const/16 v2, 0x1f
-
-    aput-object v1, v0, v2
 
     sput-object v0, Lx/xzri;->x3u4:[[I
 
@@ -1267,7 +1257,7 @@
         0x4fe
         0x4ff
         0x500
-        0x703
+        0x73c
         0x33c
         0x33d
         0x33e
@@ -1286,9 +1276,8 @@
         0x35b
         0x3bc
         0x4b4
-        0x6ff
-        0x700
-        0x701
+        0x6eb
+        0x7f8
         0x1cb
         0x1cb
         0x1cb
@@ -4359,35 +4348,12 @@
 .end method
 
 .method private static x3u4(Lx/xe73;)J
-    .registers 6
+    .registers 3
 
-    iget v0, p0, Lx/xe73;->x3u4:I
+    invoke-static {p0}, Lx/x6gh;->x3u4(Lx/xe73;)J
 
-    invoke-static {v0}, Lx/xlit;->x3u4(I)I
+    move-result-wide v0
 
-    move-result v0
-
-    int-to-long v0, v0
-
-    const-wide/16 v2, 0x2
-
-    div-long/2addr v0, v2
-
-    const-wide/16 v2, 0x0
-
-    cmp-long v4, v0, v2
-
-    if-gtz v4, :cond_17
-
-    iget p0, p0, Lx/xe73;->xvkd:I
-
-    int-to-long v0, p0
-
-    const-wide/16 v2, 0x64
-
-    mul-long v0, v0, v2
-
-    :cond_17
     return-wide v0
 .end method
 
@@ -5741,6 +5707,15 @@
     goto :goto_4a
 
     :cond_b
+    iget v0, p1, Lx/xe73;->x3u4:I
+
+    const/16 v1, 0x1c9
+
+    if-ne v0, v1, :cond_not_tv_buyback
+
+    return-void
+
+    :cond_not_tv_buyback
     const/4 v0, 0x0
 
     :goto_c
@@ -7908,6 +7883,52 @@
     return v5
 
     :cond_f7
+    const/16 v3, 0x762
+
+    if-ne v0, v3, :cond_buy_norm
+
+    invoke-static {v2}, Lmod/DragonExt;->buyPet2Item(Lx/x7cd;)V
+
+    return v5
+
+    :cond_buy_norm
+    sget v3, Lx/xzri;->xvkd:I
+
+    const/16 v4, 0x9
+
+    if-ne v3, v4, :cond_buy_cos
+
+    const/16 v3, 0x405
+
+    if-ne v0, v3, :cond_buy_cos
+
+    invoke-static {v2}, Lmod/DragonExt;->buyWaterPotion(Lx/x7cd;)V
+
+    return v5
+
+    :cond_buy_cos
+    sget v3, Lx/xzri;->xvkd:I
+
+    const/16 v4, 0x1f
+
+    if-eq v3, v4, :cond_buy_cos_chk
+
+    const/16 v4, 0x9
+
+    if-ne v3, v4, :cond_buy_orig
+
+    :cond_buy_cos_chk
+    invoke-static {v0}, Lmod/DragonExt;->isExtraCosplay(I)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_buy_orig
+
+    invoke-static {v2, v0}, Lmod/DragonExt;->buyExtraCosplay(Lx/x7cd;I)V
+
+    return v5
+
+    :cond_buy_orig
     invoke-static {v0, p0}, Lx/xzri;->x3u4(II)[Ljava/lang/String;
 
     move-result-object v3
@@ -9231,7 +9252,7 @@
 
     if-eq p0, v0, :cond_54
 
-    const/16 v0, 0x703
+    const/16 v0, 0x73c
 
     if-ne p0, v0, :cond_3e
 
@@ -10980,6 +11001,22 @@
 
     move-result v4
 
+    const/16 v5, 0x34
+
+    if-eq v10, v5, :cond_cos_cnt_add
+
+    const/16 v5, 0x12
+
+    if-ne v10, v5, :cond_cos_cnt_done
+
+    :cond_cos_cnt_add
+    invoke-static {}, Lmod/DragonExt;->getExtraCosplayCount()I
+
+    move-result v5
+
+    add-int/2addr v4, v5
+
+    :cond_cos_cnt_done
     invoke-static {v0, v10, v12}, Lx/xzri;->x004(IILx/x7cd;)Z
 
     move-result v5
@@ -10999,7 +11036,7 @@
 
     if-ne v10, v13, :cond_130
 
-    add-int/lit8 v4, v4, 0x1
+    add-int/lit8 v4, v4, 0x2
 
     :cond_130
     iget-object v5, v6, Lx/xyhq;->x3u4:[[Lx/xo5j;
@@ -11012,6 +11049,24 @@
 
     const/4 v5, 0x0
 
+    const/16 v14, 0x34
+
+    if-eq v10, v14, :cond_cos_fill_add
+
+    const/16 v14, 0x12
+
+    if-ne v10, v14, :cond_cos_fill_done
+
+    :cond_cos_fill_add
+    iget-object v14, v6, Lx/xyhq;->x3u4:[[Lx/xo5j;
+
+    aget-object v14, v14, v11
+
+    invoke-static {v14, v5}, Lmod/DragonExt;->fillExtraCosplay([Lx/xo5j;I)I
+
+    move-result v5
+
+    :cond_cos_fill_done
     :goto_138
     sget-object v14, Lx/xp4j;->x3u4:[[Ljava/lang/String;
 
@@ -11126,6 +11181,25 @@
 
     if-ltz v15, :cond_24e
 
+    const/16 v9, 0x191
+
+    if-ne v15, v9, :cond_shop_pet2_ok
+
+    if-eqz v12, :cond_shop_pet2_ok
+
+    iget-boolean v9, v12, Lx/x7cd;->x5p9:Z
+
+    if-eqz v9, :cond_shop_pet2_ok
+
+    iget-byte v9, v12, Lx/x7cd;->xjjj:B
+
+    const/4 v13, 0x1
+
+    if-le v9, v13, :cond_shop_pet2_ok
+
+    const/16 v15, 0x762
+
+    :cond_shop_pet2_ok
     int-to-short v9, v15
 
     invoke-static {v9}, Lx/xs7o;->x3u4(S)Lx/xkok;
@@ -11183,6 +11257,15 @@
     const/4 v3, 0x0
 
     :cond_1ce
+    const/16 v2, 0x762
+
+    if-ne v15, v2, :cond_1ce_gem
+
+    const/16 v9, 0x1f4
+
+    const/4 v3, 0x1
+
+    :cond_1ce_gem
     if-nez v3, :cond_1d2
 
     move v2, v9
@@ -11337,6 +11420,33 @@
 
     move v5, v3
 
+    const/16 v3, 0x9
+
+    if-ne v0, v3, :cond_wp_done
+
+    const/16 v3, 0x11
+
+    if-ne v10, v3, :cond_wp_done
+
+    const/16 v3, 0x504
+
+    if-ne v15, v3, :cond_wp_done
+
+    array-length v3, v2
+
+    if-ge v5, v3, :cond_wp_done
+
+    invoke-static {}, Lmod/DragonExt;->createWaterPotionShopItem()Lx/xo5j;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_wp_done
+
+    aput-object v3, v2, v5
+
+    add-int/lit8 v5, v5, 0x1
+
+    :cond_wp_done
     :cond_24e
     :goto_24e
     add-int/lit8 v4, v4, 0x1
@@ -14453,7 +14563,7 @@
 
     if-eqz p0, :cond_f
 
-    const/16 v1, 0x703
+    const/16 v1, 0x73c
 
     if-eq p1, v1, :cond_8
 
@@ -14480,7 +14590,7 @@
 
     if-eqz p0, :cond_17
 
-    const/16 v1, 0x703
+    const/16 v1, 0x73c
 
     if-eq p1, v1, :cond_8
 
@@ -14890,15 +15000,11 @@
 
     if-eq p0, v0, :cond_22
 
-    const/16 v0, 0x6ff
+    const/16 v0, 0x6eb
 
     if-eq p0, v0, :cond_22
 
-    const/16 v0, 0x700
-
-    if-eq p0, v0, :cond_22
-
-    const/16 v0, 0x701
+    const/16 v0, 0x7f8
 
     if-eq p0, v0, :cond_22
 

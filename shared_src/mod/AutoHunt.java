@@ -90,16 +90,12 @@ final class AutoHunt {
       }
    }
 
-   /** Ra chiêu s vào mục tiêu đang ngắm rồi trả lại chiêu cũ. */
+   /** Ra chiêu s vào mục tiêu đang ngắm (không trả lại chiêu ngay để x5p9 không bỏ gói đánh). */
    private static void fire(xyhq me, xki7 s, int tx) {
-      xki7 old = me.x3u4_xki7;
       select(me, s);
       me.xv4z_I = tx < me.xvkd_I ? -1 : 1;
       me.x3u4_xuxs = null;
       xyhq.x102_V();
-      if (old != s) {
-         select(me, old);
-      }
    }
 
    /** skillX: thêm hoặc bỏ chiêu ở ô phím X khỏi danh sách auto. */
@@ -210,7 +206,7 @@ final class AutoHunt {
          hunt(p, me, now);
          return;
       }
-      if (now - hitAt < 100L || me.x3u4_xsqp != null) {
+      if (now - hitAt < 100L || me.x3u4_xsqp != null || me.x3u4_axwro() != null) {
          return;
       }
       if (AutoSet.on[AutoSet.FOCUS_BOSS] && locked == null) {
@@ -253,7 +249,7 @@ final class AutoHunt {
       if (me.xyhq_J * 100L <= me.x004_J * low || me.xvkd_J * 100L <= me.x4qd_J * low) {
          AutoMod.bean(p, now);
       }
-      if (now - hitAt < 100L || me.x3u4_xsqp != null) {
+      if (now - hitAt < 100L || me.x3u4_xsqp != null || me.x3u4_axwro() != null) {
          return;
       }
       if (heals(me)) {

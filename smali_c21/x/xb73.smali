@@ -218,13 +218,13 @@
 
     :array_d0
     .array-data 4
-        0xbebc200
-        0x5f5e100
-        0x1312d00
-        0x1e8480
-        0xc3500
-        0x493e0
-        0x186a0
+        0x17d78400
+        0x3938700
+        0x989680
+        0xf4240
+        0x30d40
+        0xc350
+        0xbb8
     .end array-data
 
     :array_e2

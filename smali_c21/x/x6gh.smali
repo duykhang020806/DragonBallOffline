@@ -4895,7 +4895,7 @@
 
     const/16 v1, 0x1c9
 
-    if-ne v0, v1, :cond_11
+    if-ne v0, v1, :cond_maydo
 
     iget p0, p0, Lx/xe73;->xvkd:I
 
@@ -4907,6 +4907,19 @@
     mul-long v0, v0, v2
 
     return-wide v0
+
+    :cond_maydo
+    const/16 v1, 0x17b
+
+    if-ne v0, v1, :cond_11
+
+    iget p0, p0, Lx/xe73;->xvkd:I
+
+    int-to-long v0, p0
+
+    const-wide/32 v2, 0x1312d0
+
+    goto :goto_e
 
     :cond_11
     iget v0, p0, Lx/xe73;->x3u4:I
@@ -7507,6 +7520,8 @@
     iput v1, v0, Lx/x7cd;->xhyo:I
 
     :cond_3a8
+    invoke-static {v0}, Lmod/Spl10Ext;->syncCritAndDef(Lx/x7cd;)V
+
     return-void
 
     :cond_3a9
@@ -9974,6 +9989,29 @@
 
     if-eq p0, v0, :cond_16
 
+    const/16 v0, 0x405
+
+    if-eq p0, v0, :cond_16
+
+    const/16 v0, 0x762
+
+    if-eq p0, v0, :cond_16
+
+    const/16 v0, 0x819
+
+    if-eq p0, v0, :cond_16
+
+    const/16 v0, 0x810
+
+    if-lt p0, v0, :cond_stk_no
+
+    const/16 v0, 0x817
+
+    if-gt p0, v0, :cond_stk_no
+
+    goto :cond_16
+
+    :cond_stk_no
     const/4 p0, 0x0
 
     return p0
@@ -11643,6 +11681,15 @@
     :try_end_20
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_20} :catch_78
 
+    invoke-static {v2, p0, v1}, Lmod/CollectionChest;->tryHandleMove(Lx/x7cd;II)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_not_col_move
+
+    return v0
+
+    :cond_not_col_move
     const-string v3, "R\u01b0\u01a1ng \u0111\u1ed3 \u0111\u00e3 \u0111\u1ea7y"
 
     packed-switch p0, :pswitch_data_7a
@@ -18616,6 +18663,15 @@
     return v1
 
     :cond_13c
+    invoke-static {v5, v0}, Lmod/DragonExt;->tryUseDragonBall(Lx/x7cd;Lx/xe73;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_dragon_next
+
+    return v1
+
+    :cond_dragon_next
     iget v8, v0, Lx/xe73;->x3u4:I
 
     const/16 v10, 0xe
@@ -18924,7 +18980,7 @@
     :cond_268
     iget v8, v0, Lx/xe73;->x3u4:I
 
-    const/16 v10, 0x703
+    const/16 v10, 0x73c
 
     if-ne v8, v10, :cond_2e3
 
@@ -19051,12 +19107,26 @@
 
     const/16 v10, 0x191
 
+    if-eq v8, v10, :cond_pet_use_ok
+
+    const/16 v10, 0x762
+
     if-ne v8, v10, :cond_322
 
+    :cond_pet_use_ok
     iget-boolean v7, v5, Lx/x7cd;->x5p9:Z
 
-    if-nez v7, :cond_2f3
+    if-eqz v7, :cond_pet_use_no
 
+    const/16 v7, 0x762
+
+    if-ne v8, v7, :cond_2f3
+
+    iget-byte v7, v5, Lx/x7cd;->xjjj:B
+
+    if-gt v7, v1, :cond_2f3
+
+    :cond_pet_use_no
     const-string v0, "Kh\u00f4ng th\u1ec3 th\u1ef1c hi\u1ec7n"
 
     invoke-static {v0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
@@ -21123,7 +21193,7 @@
 .end method
 
 .method public static xyhq([B)Z
-    .registers 8
+    .registers 10
 
     const/4 v0, 0x1
 
@@ -21187,6 +21257,19 @@
 
     move-result-wide v5
 
+    iget v7, v4, Lx/xe73;->x3u4:I
+
+    const/16 v8, 0x1c9
+
+    if-ne v7, v8, :cond_sell_norm_price
+
+    iget v7, v4, Lx/xe73;->xvkd:I
+
+    if-le v7, v0, :cond_sell_norm_price
+
+    const-wide/32 v5, 0x1dcd6500
+
+    :cond_sell_norm_price
     if-nez p0, :cond_71
 
     new-instance p0, Ljava/lang/StringBuffer;
@@ -21197,6 +21280,15 @@
 
     iget v3, v4, Lx/xe73;->xvkd:I
 
+    iget v7, v4, Lx/xe73;->x3u4:I
+
+    const/16 v8, 0x1c9
+
+    if-ne v7, v8, :cond_sell_norm_qty
+
+    const/4 v3, 0x1
+
+    :cond_sell_norm_qty
     invoke-virtual {p0, v3}, Ljava/lang/StringBuffer;->append(I)Ljava/lang/StringBuffer;
 
     move-result-object p0
@@ -21252,9 +21344,28 @@
 
     iput-wide v1, v3, Lx/x7cd;->x3u4:J
 
+    iget v1, v4, Lx/xe73;->x3u4:I
+
+    const/16 v2, 0x1c9
+
+    if-ne v1, v2, :cond_sell_all
+
+    iget v1, v4, Lx/xe73;->xvkd:I
+
+    if-le v1, v0, :cond_sell_all
+
+    add-int/lit8 v1, v1, -0x1
+
+    iput v1, v4, Lx/xe73;->xvkd:I
+
+    goto :cond_sell_done
+
+    :cond_sell_all
     invoke-static {v3, v4}, Lx/xzri;->x3u4(Lx/x7cd;Lx/xe73;)V
 
     invoke-virtual {v4}, Lx/xe73;->x3u4()V
+
+    :cond_sell_done
 
     invoke-static {}, Lx/xzri;->xvkd()Z
 
@@ -21277,6 +21388,8 @@
 
     :catch_8e
     move-exception p0
+
+    const/4 v0, 0x1
 
     return v0
 .end method

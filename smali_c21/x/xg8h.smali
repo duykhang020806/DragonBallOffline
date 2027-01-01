@@ -495,6 +495,13 @@
 
     if-eqz v11, :cond_76
 
+    const/16 v0, 0x5a
+
+    if-le v11, v0, :cond_clamp_ok
+
+    move v11, v0
+
+    :cond_clamp_ok
     int-to-long v0, v11
 
     mul-long v0, v0, v5
@@ -761,7 +768,7 @@
     :cond_130
     if-ne v1, v3, :cond_138
 
-    const/16 v8, 0x9c
+    const/16 v8, 0x9b
 
     if-ne v14, v8, :cond_138
 
@@ -1689,6 +1696,14 @@
     const/4 v0, 0x1
 
     invoke-static {p0, v0}, Lx/xg8h;->x004(Lx/x7cd;I)I
+
+    move-result p0
+
+    invoke-static {v0, p0}, Lmod/CollectionChest;->applyStat(II)I
+
+    move-result p0
+
+    invoke-static {v0, p0}, Lmod/DragonExt;->applyPorataStat(II)I
 
     move-result p0
 
@@ -4852,7 +4867,7 @@
 
     iget v3, v2, Lx/xe73;->x3u4:I
 
-    const/16 v4, 0x703
+    const/16 v4, 0x73c
 
     if-ne v3, v4, :cond_22
 
@@ -6563,7 +6578,7 @@
     return-void
 .end method
 
-.method private static x3u4(Lx/x7cd;BB)V
+.method public static x3u4(Lx/x7cd;BB)V
     .registers 12
 
     invoke-static {p0}, Lx/x6gh;->xvkd(Lx/x7cd;)V
@@ -16223,6 +16238,12 @@
     const/4 v0, 0x1
 
     :cond_3e
+    const/4 p0, 0x2
+
+    invoke-static {p0, v0}, Lmod/CollectionChest;->applyStat(II)I
+
+    move-result v0
+
     return v0
 .end method
 
@@ -16549,6 +16570,12 @@
     const/4 v0, 0x1
 
     :cond_32
+    const/4 p0, 0x0
+
+    invoke-static {p0, v0}, Lmod/CollectionChest;->applyStat(II)I
+
+    move-result v0
+
     return v0
 .end method
 
@@ -18441,7 +18468,7 @@
     return-void
 .end method
 
-.method private static xvkd(Lx/x7cd;Lx/xyhq;)V
+.method public static xvkd(Lx/x7cd;Lx/xyhq;)V
     .registers 8
 
     iget-object v0, p1, Lx/xyhq;->x3u4:[Lx/xki7;
@@ -20854,7 +20881,7 @@
     return v0
 .end method
 
-.method private static xyhq(I)I
+.method public static xyhq(I)I
     .registers 3
 
     const/16 v0, 0x64
@@ -21866,6 +21893,10 @@
     iget v0, v0, Lx/xe73;->x3u4:I
 
     const/16 v2, 0x191
+
+    if-eq v0, v2, :cond_29
+
+    const/16 v2, 0x762
 
     if-eq v0, v2, :cond_29
 
@@ -23104,8 +23135,25 @@
     invoke-static {v0, v1}, Lx/xg8h;->x3u4(Lx/x7cd;Z)V
 
     :cond_20
-    invoke-static {v0, v1, v3}, Lx/xg8h;->x3u4(Lx/x7cd;BB)V
+    iget-byte v5, v0, Lx/x7cd;->xjjj:B
 
+    const/4 v4, 0x1
+
+    if-le v5, v4, :cond_pet_t
+
+    goto :goto_pet_c
+
+    :cond_pet_t
+    move v5, v1
+
+    :goto_pet_c
+    invoke-static {v0, v5, v3}, Lx/xg8h;->x3u4(Lx/x7cd;BB)V
+
+    if-le v5, v4, :cond_pet_keep_ok
+
+    iput-byte v3, v0, Lx/x7cd;->xmrf:B
+
+    :cond_pet_keep_ok
     iput-byte v2, v0, Lx/x7cd;->x004:B
 
     const-string v0, "\u0110\u00e3 \u0111\u1ed5i \u0111\u1ec7 t\u1eed"
@@ -24119,6 +24167,10 @@
     iget p2, p2, Lx/xe73;->x3u4:I
 
     const/16 v0, 0x191
+
+    if-eq p2, v0, :cond_5c
+
+    const/16 v0, 0x762
 
     if-eq p2, v0, :cond_5c
 

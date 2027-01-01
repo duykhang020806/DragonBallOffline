@@ -38,7 +38,7 @@
 
     sput-object v0, Lx/xu4v;->x3u4:[I
 
-    const/4 v0, 0x6
+    const/4 v0, 0x5
 
     new-array v0, v0, [I
 
@@ -81,9 +81,8 @@
         0x35b
         0x3bc
         0x4b4
-        0x6ff
-        0x700
-        0x701
+        0x6eb
+        0x7f8
     .end array-data
 .end method
 

@@ -3747,6 +3747,10 @@
     const/4 v0, 0x0
 
     :goto_73
+    invoke-static {p2, v0}, Lmod/DragonExt;->checkKhangTdhs(Lx/xyhq;Z)Z
+
+    move-result v0
+
     iput-boolean v0, p2, Lx/xyhq;->x9io:Z
 
     iget v0, p1, Lx/xaoz;->x4qd:I

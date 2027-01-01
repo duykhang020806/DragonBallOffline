@@ -82,6 +82,16 @@ public final class SmartBotAI implements x5j3 {
         "cảm ơn nhé"
     };
 
+    private static final String[] BOSS_LOOT_CHAT = {
+        "đã quá",
+        "xin nhé",
+        "thơm thí",
+        "ngon vãi",
+        "húp nhẹ",
+        "lụm lẹ",
+        "a xin nhé"
+    };
+
     private static final String[] BOSS_SKIP_LOOT_CHATS = {
         "đồ cùi thế",
         "rác quá",
@@ -235,6 +245,8 @@ public final class SmartBotAI implements x5j3 {
     private static final boolean[] bhHadOwnLoot = new boolean[MAX_BH];
     private static final int[] bhTargetX = new int[MAX_BH];
     private static final int[] bhTargetY = new int[MAX_BH];
+    private static final long[] bhNextLootAt = new long[MAX_BH];
+    private static final boolean[] bhLootChatted = new boolean[MAX_BH];
 
     private static final int[] ultBotIds = new int[MAX_ULT_CD];
     private static final long[] ultLastAt = new long[MAX_ULT_CD];
@@ -497,6 +509,8 @@ public final class SmartBotAI implements x5j3 {
             bhHadOwnLoot[i] = false;
             bhTargetX[i] = 0;
             bhTargetY[i] = 0;
+            bhNextLootAt[i] = 0L;
+            bhLootChatted[i] = false;
         }
         for (int i = 0; i < MAX_ULT_CD; i++) {
             ultBotIds[i] = 0;
@@ -517,6 +531,8 @@ public final class SmartBotAI implements x5j3 {
             bhHadOwnLoot[free] = false;
             bhTargetX[free] = 0;
             bhTargetY[free] = 0;
+            bhNextLootAt[free] = 0L;
+            bhLootChatted[free] = false;
         }
         return free;
     }
@@ -721,6 +737,9 @@ public final class SmartBotAI implements x5j3 {
             int slot = findOrAllocBhSlot(botId);
             if (slot >= 0) {
                 bhHadOwnLoot[slot] = true;
+                if (bhNextLootAt[slot] == 0L) {
+                    bhNextLootAt[slot] = lastNow + 800L + RNG.nextInt(500);
+                }
             }
             int bx = fCharX.getInt(bot);
             int by = fCharY.getInt(bot);
@@ -728,9 +747,18 @@ public final class SmartBotAI implements x5j3 {
             if (pos != null) {
                 int absDx = stepBotTowardX(bot, pos[0], pos[1]);
                 if (absDx <= 32 && mBotPickupDrop != null) {
-                    int nx = fCharX.getInt(bot);
-                    int ny = fCharY.getInt(bot);
-                    mBotPickupDrop.invoke(null, Integer.valueOf(botId), Integer.valueOf(nx), Integer.valueOf(ny), Long.valueOf(lastNow));
+                    if (slot < 0 || lastNow >= bhNextLootAt[slot]) {
+                        int nx = fCharX.getInt(bot);
+                        int ny = fCharY.getInt(bot);
+                        mBotPickupDrop.invoke(null, Integer.valueOf(botId), Integer.valueOf(nx), Integer.valueOf(ny), Long.valueOf(lastNow));
+                        if (slot >= 0) {
+                            bhNextLootAt[slot] = lastNow + 850L + RNG.nextInt(450);
+                            if (!bhLootChatted[slot]) {
+                                chat(bot, pick(BOSS_LOOT_CHAT));
+                                bhLootChatted[slot] = true;
+                            }
+                        }
+                    }
                 }
             }
         } catch (Throwable ignored) {}
@@ -748,7 +776,10 @@ public final class SmartBotAI implements x5j3 {
             int st = bhState[slot];
             if (st == 0) {
                 if (bhHadOwnLoot[slot]) {
-                    chat(bot, pick(BOSS_LOOT_DONE_CHATS));
+                    if (!bhLootChatted[slot]) {
+                        chat(bot, pick(BOSS_LOOT_DONE_CHATS));
+                        bhLootChatted[slot] = true;
+                    }
                     bhState[slot] = 3;
                     bhTimer[slot] = now + 900L + RNG.nextInt(500);
                     return true;
@@ -794,6 +825,8 @@ public final class SmartBotAI implements x5j3 {
                     bhState[slot] = 0;
                     bhTimer[slot] = 0L;
                     bhHadOwnLoot[slot] = false;
+                    bhNextLootAt[slot] = 0L;
+                    bhLootChatted[slot] = false;
                     return false;
                 }
                 return true;

@@ -2040,7 +2040,7 @@
 
     move-result v1
 
-    const/4 v2, 0x3
+    const/4 v2, 0x1
 
     if-ge v1, v2, :cond_1e
 
@@ -2070,7 +2070,7 @@
 
     if-eqz v1, :cond_55
 
-    const/16 v1, 0x703
+    const/16 v1, 0x73c
 
     invoke-static {v1}, Lx/x4jp;->xvkd(I)Z
 
@@ -2078,7 +2078,9 @@
 
     if-nez v1, :cond_55
 
-    invoke-static {v10}, Lx/x4jp;->x3u4(I)I
+    const/16 v1, 0x64
+
+    invoke-static {v1}, Lx/x4jp;->x3u4(I)I
 
     move-result v1
 
@@ -2098,7 +2100,7 @@
 
     move-object v3, v1
 
-    const/16 v1, 0x703
+    const/16 v1, 0x73c
 
     const/4 v2, 0x1
 
@@ -2493,7 +2495,7 @@
 
     if-ltz p0, :cond_7
 
-    const/4 v0, 0x3
+    const/16 v0, 0xf
 
     if-ge p0, v0, :cond_7
 
@@ -2649,12 +2651,6 @@
     return v0
 
     :cond_11
-    invoke-static {p0}, Lx/xnka;->xvkd(Lx/x7cd;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_30
-
     iget-object v1, p0, Lx/x7cd;->x004:[Lx/xe73;
 
     invoke-static {v1}, Lx/xnka;->x3u4([Lx/xe73;)Z
@@ -2792,7 +2788,7 @@
 
     iget v2, v2, Lx/xe73;->x3u4:I
 
-    const/16 v3, 0x703
+    const/16 v3, 0x73c
 
     if-ne v2, v3, :cond_1d
 

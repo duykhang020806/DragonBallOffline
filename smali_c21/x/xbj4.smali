@@ -957,7 +957,7 @@
 
     if-nez v6, :cond_d6
 
-    const v6, 0xbebc200
+    const v6, 0x1dcd6500
 
     goto :goto_d8
 
@@ -2500,7 +2500,7 @@
 
     if-nez v3, :cond_22
 
-    const v10, 0xbebc200
+    const v10, 0x1dcd6500
 
     goto :goto_24
 

@@ -2081,6 +2081,15 @@
     return-object p0
 
     :cond_38
+    const/16 v0, 0x6f
+
+    if-ne p0, v0, :cond_hint_rm_skip
+
+    const-string p0, "Ch\u1ecdn trang b\u1ecb \u0111\u00e3 kh\u1ea3m \u00f4 pha l\u00ea 10\nCh\u1ecdn m\u0169i khoan si\u00eau c\u1ea5p\nR\u1ed3i ch\u1ecdn n\u00e2ng c\u1ea5p"
+
+    return-object p0
+
+    :cond_hint_rm_skip
     const/16 v0, 0x67
 
     if-ne p0, v0, :cond_3f
@@ -3907,7 +3916,7 @@
 
     if-nez v2, :cond_4af
 
-    const-string v0, "Ch\u1ecdn 1 trang b\u1ecb c\u00f3 8 ho\u1eb7c 9 \u00f4 sao \u0111\u1ec3 c\u01b0\u1eddng h\u00f3a"
+    const-string v0, "Ch\u1ecdn 1 trang b\u1ecb c\u00f3 8, 9 ho\u1eb7c 10 \u00f4 sao \u0111\u1ec3 c\u01b0\u1eddng h\u00f3a"
 
     return-object v0
 
@@ -3918,11 +3927,26 @@
 
     if-gez v1, :cond_4b8
 
-    const-string v0, "Trang b\u1ecb kh\u00f4ng c\u00f3 \u00f4 sao 8-9 h\u1ee3p l\u1ec7 \u0111\u1ec3 c\u01b0\u1eddng h\u00f3a"
+    const-string v0, "Trang b\u1ecb kh\u00f4ng c\u00f3 \u00f4 sao 8-10 h\u1ee3p l\u1ec7 \u0111\u1ec3 c\u01b0\u1eddng h\u00f3a"
 
     return-object v0
 
     :cond_4b8
+    const/16 v2, 0xa
+
+    if-ne v1, v2, :cond_ch_val_gold
+
+    iget v0, v0, Lx/x7cd;->x4qd:I
+
+    const/16 v2, 0x64
+
+    if-ge v0, v2, :cond_4c1
+
+    const-string v0, "Kh\u00f4ng \u0111\u1ee7 100 ng\u1ecdc \u0111\u1ec3 c\u01b0\u1eddng h\u00f3a"
+
+    return-object v0
+
+    :cond_ch_val_gold
     iget-wide v0, v0, Lx/x7cd;->x3u4:J
 
     cmp-long v2, v0, v18
@@ -3979,7 +4003,7 @@
 
     move-result v2
 
-    const/16 v3, 0x9
+    const/16 v3, 0xa
 
     if-lt v2, v3, :cond_4ee
 
@@ -4011,9 +4035,18 @@
 
     const/16 v0, 0x8
 
-    if-ne v2, v0, :cond_507
+    if-ne v2, v0, :cond_507_9
 
     const-string v0, "C\u1ea7n c\u01b0\u1eddng h\u00f3a v\u00e0 \u00e9p l\u1ed7 th\u1ee9 8 \u0111\u1ec3 ti\u1ebfp t\u1ee5c pha l\u00ea h\u00f3a"
+
+    goto :goto_509
+
+    :cond_507_9
+    const/16 v0, 0x9
+
+    if-ne v2, v0, :cond_507
+
+    const-string v0, "C\u1ea7n c\u01b0\u1eddng h\u00f3a v\u00e0 \u00e9p l\u1ed7 th\u1ee9 9 \u0111\u1ec3 ti\u1ebfp t\u1ee5c pha l\u00ea h\u00f3a"
 
     goto :goto_509
 
@@ -4059,6 +4092,19 @@
 
     if-ne v2, v10, :cond_599
 
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->isSlot10Inlay(Lx/x7cd;[I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_s10_val_skip
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->validateSlot10Inlay(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_s10_val_skip
     array-length v2, v1
 
     if-eq v2, v4, :cond_52c
@@ -4116,11 +4162,11 @@
     return-object v0
 
     :cond_553
-    const/16 v4, 0x9
+    const/16 v4, 0xa
 
     if-le v3, v4, :cond_55a
 
-    const-string v0, "L\u1ed7 sao t\u1ed1i \u0111a l\u00e0 9"
+    const-string v0, "L\u1ed7 sao t\u1ed1i \u0111a l\u00e0 10"
 
     return-object v0
 
@@ -4511,6 +4557,19 @@
 
     if-ne v2, v6, :cond_6b9
 
+    invoke-static {v0, v1}, Lmod/DragonExt;->isSuperBallInput(Lx/x7cd;[I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_sb_val_skip
+
+    invoke-static {v0, v1}, Lmod/DragonExt;->checkSuperBall(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_sb_val_skip
     array-length v2, v1
 
     if-eq v2, v7, :cond_690
@@ -4571,6 +4630,19 @@
     return-object v0
 
     :cond_6b9
+    sget v2, Lx/xv9c;->x3u4:I
+
+    const/16 v6, 0x6f
+
+    if-ne v2, v6, :cond_val_rm_skip
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->validateRemoveSlot10(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_val_rm_skip
     sget v2, Lx/xv9c;->x3u4:I
 
     const/16 v6, 0x3e2
@@ -6073,12 +6145,6 @@
 
     invoke-static {v0}, Lx/xv9c;->xvkd([I)V
 
-    invoke-static {}, Lx/xv9c;->xvkd()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lx/xab6;->x3u4(Ljava/lang/String;)V
-
     sget-object v0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     return-void
@@ -6111,6 +6177,18 @@
     const-string v0, "offline combine mode"
 
     invoke-direct {p0, v0}, Lx/xfi1;-><init>(Ljava/lang/String;)V
+
+    new-instance v0, Lx/xav5;
+
+    sget-object v2, Lx/xv9c;->x3u4:Lx/xv9c;
+
+    const/16 v3, 0x20
+
+    const-string v4, "G\u1ee1 ng\u1ecdc \u0111\u00e3\nkh\u1ea3m"
+
+    invoke-direct {v0, v4, v2, v3, v1}, Lx/xav5;-><init>(Ljava/lang/String;Lx/x5j3;ILjava/lang/Object;)V
+
+    invoke-virtual {p0, v0}, Lx/xfi1;->x3u4(Ljava/lang/Object;)V
 
     new-instance v0, Lx/xav5;
 
@@ -6164,6 +6242,25 @@
 
     invoke-virtual {v0, p0}, Lx/xvdb;->x3u4(Lx/xfi1;)V
 
+    const/16 v0, 0x15
+
+    invoke-static {v0}, Lx/xlrn;->x3u4(I)Lx/xkb0;
+
+    move-result-object v1
+
+    const-string p0, "Ta c\u00f3 th\u1ec3 gi\u00fap g\u00ec cho ng\u01b0\u01a1i ?"
+
+    if-eqz v1, :cond_24e_end
+
+    const v0, 0x186a0
+
+    invoke-static {p0, v0, v1}, Lx/x004;->x3u4(Ljava/lang/String;ILx/xkb0;)Lx/x004;
+
+    move-result-object p0
+
+    sput-object p0, Lx/xv9c;->x3u4:Lx/x004;
+
+    :cond_24e_end
     return-void
 
     :cond_57
@@ -9065,8 +9162,17 @@
 .end method
 
 .method private static x5p9(I)I
-    .registers 1
+    .registers 2
 
+    const/16 v0, 0x9
+
+    if-ne p0, v0, :cond_sp9_def
+
+    const/16 p0, 0x32
+
+    return p0
+
+    :cond_sp9_def
     add-int/lit8 p0, p0, 0x1
 
     return p0
@@ -9104,6 +9210,19 @@
     return v1
 
     :cond_14
+    const/16 v3, 0xa
+
+    if-ne v0, v3, :cond_ch_gold
+
+    iget v3, p0, Lx/x7cd;->x4qd:I
+
+    add-int/lit8 v3, v3, -0x64
+
+    iput v3, p0, Lx/x7cd;->x4qd:I
+
+    goto :goto_ch_roll
+
+    :cond_ch_gold
     iget-wide v3, p0, Lx/x7cd;->x3u4:J
 
     const-wide/32 v5, 0xbebc200
@@ -9112,6 +9231,7 @@
 
     iput-wide v3, p0, Lx/x7cd;->x3u4:J
 
+    :goto_ch_roll
     const-wide/high16 v3, 0x4049000000000000L    # 50.0
 
     invoke-static {v3, v4}, Lx/xv9c;->x3u4(D)Z
@@ -10033,6 +10153,19 @@
 
     sget-object v1, Lx/xv9c;->xyhq:[I
 
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->isSlot10Inlay(Lx/x7cd;[I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_s10_exec_skip
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->executeSlot10Inlay(Lx/x7cd;[I)Z
+
+    move-result v0
+
+    goto/16 :goto_17d
+
+    :cond_s10_exec_skip
     invoke-static {v0, v1}, Lx/xv9c;->x102(Lx/x7cd;[I)Z
 
     move-result v0
@@ -10159,6 +10292,19 @@
 
     sget-object v1, Lx/xv9c;->xyhq:[I
 
+    invoke-static {v0, v1}, Lmod/DragonExt;->isSuperBallInput(Lx/x7cd;[I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_sb_exec_skip
+
+    invoke-static {v0, v1}, Lmod/DragonExt;->doSuperBallCombine(Lx/x7cd;[I)Z
+
+    move-result v0
+
+    goto :goto_17d
+
+    :cond_sb_exec_skip
     aget v1, v1, v4
 
     invoke-static {v0, v1}, Lx/xv9c;->x4qd(Lx/x7cd;I)Z
@@ -10168,6 +10314,21 @@
     goto :goto_17d
 
     :cond_13b
+    sget v1, Lx/xv9c;->x3u4:I
+
+    const/16 v2, 0x6f
+
+    if-ne v1, v2, :cond_exec_rm_skip
+
+    sget-object v1, Lx/xv9c;->xyhq:[I
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->executeRemoveSlot10(Lx/x7cd;[I)Z
+
+    move-result v0
+
+    goto :goto_17d
+
+    :cond_exec_rm_skip
     sget v1, Lx/xv9c;->x3u4:I
 
     const/16 v2, 0x203
@@ -10309,7 +10470,7 @@
 .method private static xa7i(I)I
     .registers 2
 
-    const/16 v0, 0x9
+    const/16 v0, 0xa
 
     new-array v0, v0, [I
 
@@ -10330,6 +10491,7 @@
         0xee6b280
         0x1dcd6500
         0x3b9aca00
+        0x1dcd6500
     .end array-data
 .end method
 
@@ -10766,6 +10928,8 @@
     const/16 p0, 0x32
 
     :cond_a
+    div-int/lit8 p0, p0, 0x2
+
     return p0
 .end method
 
@@ -11207,6 +11371,17 @@
     return v4
 
     :cond_24
+    const/16 v2, 0xa
+
+    if-ne v1, v2, :cond_chk10_ret
+
+    if-ltz v3, :cond_chk10_ret
+
+    if-ne p0, v4, :cond_chk10_ret
+
+    return v2
+
+    :cond_chk10_ret
     return v0
 .end method
 
@@ -11695,6 +11870,15 @@
     return-object p0
 
     :cond_62
+    const/16 v0, 0x6f
+
+    if-ne p0, v0, :cond_hdr_rm_skip
+
+    const-string p0, "Ta s\u1ebd ph\u00f9 ph\u00e9p\ng\u1ee1 kh\u1ea3m \u00f4 sao pha l\u00ea 10\ncho con"
+
+    return-object p0
+
+    :cond_hdr_rm_skip
     const/16 v0, 0x1ff
 
     if-ne p0, v0, :cond_69
@@ -12442,7 +12626,24 @@
 
     invoke-virtual {p1, p0}, Ljava/lang/StringBuffer;->append(I)Ljava/lang/StringBuffer;
 
-    move-result-object p0
+    move-result-object p1
+
+    const/16 v0, 0xa
+
+    if-ne p0, v0, :cond_prev_ch_gold
+
+    const-string p0, "\nT\u1ec9 l\u1ec7 th\u00e0nh c\u00f4ng: 50%\nC\u1ea7n 100 ng\u1ecdc"
+
+    move-object v0, p1
+
+    move-object p1, p0
+
+    move-object p0, v0
+
+    goto/16 :goto_31
+
+    :cond_prev_ch_gold
+    move-object p0, p1
 
     const-string p1, "\nT\u1ec9 l\u1ec7 th\u00e0nh c\u00f4ng: 50%\nC\u1ea7n 200 tri\u1ec7u v\u00e0ng"
 
@@ -12524,6 +12725,19 @@
 
     if-ne v0, v1, :cond_30a
 
+    invoke-static {p0, p1}, Lmod/Spl10Ext;->isSlot10Inlay(Lx/x7cd;[I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_s10_prev_skip
+
+    invoke-static {p0, p1}, Lmod/Spl10Ext;->previewSlot10Inlay(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_s10_prev_skip
     aget v0, p1, v2
 
     invoke-static {p0, v0}, Lx/xv9c;->x3u4(Lx/x7cd;I)Lx/xe73;
@@ -12640,10 +12854,36 @@
     :cond_313
     sget v0, Lx/xv9c;->x3u4:I
 
+    const/16 v1, 0x6f
+
+    if-ne v0, v1, :cond_prev_rm_skip
+
+    invoke-static {p0, p1}, Lmod/Spl10Ext;->previewRemoveSlot10(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_prev_rm_skip
+    sget v0, Lx/xv9c;->x3u4:I
+
     const/16 v1, 0x201
 
     if-ne v0, v1, :cond_341
 
+    invoke-static {p0, p1}, Lmod/DragonExt;->isSuperBallInput(Lx/x7cd;[I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_sb_prev_skip
+
+    invoke-static {p0, p1}, Lmod/DragonExt;->getSuperBallPreview(Lx/x7cd;[I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_sb_prev_skip
     aget p1, p1, v2
 
     invoke-static {p0, p1}, Lx/xv9c;->x3u4(Lx/x7cd;I)Lx/xe73;
@@ -14639,6 +14879,15 @@
     :cond_16
     const/16 v1, 0x9
 
+    if-ne p1, v1, :cond_16_10
+
+    if-lt p0, v1, :cond_1d
+
+    goto :goto_14
+
+    :cond_16_10
+    const/16 v1, 0xa
+
     if-ne p1, v1, :cond_1d
 
     if-lt p0, v1, :cond_1d
@@ -15120,6 +15369,8 @@
 .method public x3u4(ILjava/lang/Object;)V
     .registers 6
 
+    invoke-static {}, Lx/xv9c;->xyhq()V
+
     const/16 p2, 0xa
 
     if-ne p1, p2, :cond_a
@@ -15373,6 +15624,17 @@
     return-void
 
     :cond_e3
+    const/16 p2, 0x20
+
+    if-ne p1, p2, :cond_e3_rm
+
+    const/16 p1, 0x6f
+
+    invoke-static {p1}, Lx/xv9c;->x3u4(I)V
+
+    return-void
+
+    :cond_e3_rm
     if-ne p1, v1, :cond_ea
 
     sput-object v2, Lx/xjcx;->x3u4:Lx/xvcv;

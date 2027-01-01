@@ -24,7 +24,7 @@
 
     sput-object v0, Lx/xo1s;->x3u4:[Ljava/lang/String;
 
-    const/16 v0, 0xfc
+    const/16 v0, 0xfd
 
     new-array v0, v0, [[Ljava/lang/String;
 
@@ -3047,6 +3047,18 @@
     move-result-object v1
 
     const/16 v2, 0xfb
+
+    aput-object v1, v0, v2
+
+    const-string v1, "252"
+
+    const-string v2, "----------"
+
+    filled-new-array {v1, v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    const/16 v2, 0xfc
 
     aput-object v1, v0, v2
 

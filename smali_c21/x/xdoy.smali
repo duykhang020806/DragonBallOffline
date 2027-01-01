@@ -1648,7 +1648,7 @@
 
     if-nez v8, :cond_99
 
-    const v8, 0xbebc200
+    const v8, 0x1dcd6500
 
     goto :goto_9b
 

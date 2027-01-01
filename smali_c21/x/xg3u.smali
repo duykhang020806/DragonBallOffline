@@ -20,7 +20,7 @@
 
     sput-object v0, Lx/xg3u;->x3u4:Lx/xo3n;
 
-    const/16 v0, 0x15
+    const/16 v0, 0x14
 
     new-array v0, v0, [Lx/xvex;
 
@@ -872,7 +872,7 @@
 
     const/16 v32, 0x28
 
-    const/16 v23, 0x6ff
+    const/16 v23, 0x6eb
 
     const/16 v24, 0x37a7
 
@@ -932,21 +932,21 @@
 
     const/16 v32, 0x29
 
-    const/16 v23, 0x700
+    const/16 v23, 0x7f8
 
-    const/16 v24, 0x37a8
+    const/16 v24, 0x4088
 
     const/16 v25, 0x6
 
-    const/16 v26, 0x6c2
+    const/16 v26, 0x981
 
-    const/16 v27, 0x6c3
+    const/16 v27, 0x982
 
-    const/16 v28, 0x6c4
+    const/16 v28, 0x983
 
-    const-string v29, "Th\u1ebb Oozarun 1"
+    const-string v29, "Th\u1ebb kh\u1ec9 con"
 
-    const-string v30, "Oozaru l\u00e0 m\u1ed9t sinh v\u1eadt kh\u1ed5ng l\u1ed3, h\u00ecnh d\u00e1ng c\u1ee7a ng\u01b0\u1eddi Xayda khi nh\u00ecn th\u1ea5y tr\u0103ng tr\u00f2n v\u00e0 bi\u1ebfn \u0111\u1ed5i"
+    const-string v30, "V\u1eadt ph\u1ea9m s\u1ef1 ki\u1ec7n"
 
     move-object/from16 v31, v2
 
@@ -957,66 +957,6 @@
     const/16 v12, 0x13
 
     aput-object v2, v0, v12
-
-    new-array v2, v10, [Lx/x4hn;
-
-    invoke-static {v9, v10, v11}, Lx/xg3u;->x3u4(III)Lx/x4hn;
-
-    move-result-object v9
-
-    aput-object v9, v2, v11
-
-    invoke-static {v8, v4, v13}, Lx/xg3u;->x3u4(III)Lx/x4hn;
-
-    move-result-object v8
-
-    aput-object v8, v2, v13
-
-    const/16 v8, 0xf
-
-    invoke-static {v6, v8, v14}, Lx/xg3u;->x3u4(III)Lx/x4hn;
-
-    move-result-object v6
-
-    aput-object v6, v2, v14
-
-    invoke-static {v7, v4, v14}, Lx/xg3u;->x3u4(III)Lx/x4hn;
-
-    move-result-object v4
-
-    aput-object v4, v2, v1
-
-    invoke-static {v5, v3, v14}, Lx/xg3u;->x3u4(III)Lx/x4hn;
-
-    move-result-object v1
-
-    aput-object v1, v2, v22
-
-    const/16 v32, 0x2a
-
-    const/16 v23, 0x701
-
-    const/16 v24, 0x37a9
-
-    const/16 v26, 0x6c5
-
-    const/16 v27, 0x6c6
-
-    const/16 v28, 0x6c7
-
-    const-string v29, "Th\u1ebb Oozarun 2"
-
-    const-string v30, "Oozaru l\u00e0 m\u1ed9t sinh v\u1eadt kh\u1ed5ng l\u1ed3, h\u00ecnh d\u00e1ng c\u1ee7a ng\u01b0\u1eddi Xayda khi nh\u00ecn th\u1ea5y tr\u0103ng tr\u00f2n v\u00e0 bi\u1ebfn \u0111\u1ed5i"
-
-    move-object/from16 v31, v2
-
-    invoke-static/range {v23 .. v32}, Lx/xg3u;->x3u4(IIIIIILjava/lang/String;Ljava/lang/String;[Lx/x4hn;I)Lx/xvex;
-
-    move-result-object v1
-
-    const/16 v2, 0x14
-
-    aput-object v1, v0, v2
 
     sput-object v0, Lx/xg3u;->x3u4:[Lx/xvex;
 
@@ -1061,24 +1001,96 @@
     return v0
 
     :cond_4
+    const/16 v1, 0x7f8
+
+    invoke-static {p0, v1}, Lx/xg3u;->x3u4(Lx/x7cd;I)Lx/x5wd;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_khicon_end
+
+    iget-boolean v2, v1, Lx/x5wd;->x3u4:Z
+
+    if-eqz v2, :cond_khicon_end
+
+    iget v2, v1, Lx/x5wd;->x004:I
+
+    const/4 v3, 0x2
+
+    if-lt v2, v3, :cond_khicon_lv1
+
+    const/16 p0, 0x2b
+
+    return p0
+
+    :cond_khicon_lv1
+    const/4 v3, 0x1
+
+    if-ne v2, v3, :cond_khicon_base
+
+    const/16 p0, 0x2a
+
+    return p0
+
+    :cond_khicon_base
+    const/16 p0, 0x29
+
+    return p0
+
+    :cond_khicon_end
+    const/16 v1, 0x6eb
+
+    invoke-static {p0, v1}, Lx/xg3u;->x3u4(Lx/x7cd;I)Lx/x5wd;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_oozaru_end
+
+    iget-boolean v2, v1, Lx/x5wd;->x3u4:Z
+
+    if-eqz v2, :cond_oozaru_end
+
+    iget v2, v1, Lx/x5wd;->x004:I
+
+    const/4 v3, 0x2
+
+    if-lt v2, v3, :cond_oozaru_lv1
+
+    const/16 p0, 0x3c
+
+    return p0
+
+    :cond_oozaru_lv1
+    const/4 v3, 0x1
+
+    if-ne v2, v3, :cond_oozaru_base
+
+    const/16 p0, 0x3b
+
+    return p0
+
+    :cond_oozaru_base
+    const/16 p0, 0x28
+
+    return p0
+
+    :cond_oozaru_end
     const/16 v1, 0x4b4
 
     const/16 v2, 0x3bc
 
-    const/16 v3, 0x701
+    const/16 v4, 0x7f8
 
-    const/16 v4, 0x700
+    const/16 v5, 0x6eb
 
-    const/16 v5, 0x6ff
-
-    filled-new-array {v3, v4, v5, v1, v2}, [I
+    filled-new-array {v4, v5, v1, v2}, [I
 
     move-result-object v1
 
     const/4 v2, 0x0
 
     :goto_13
-    const/4 v3, 0x5
+    const/4 v3, 0x4
 
     if-lt v2, v3, :cond_17
 
@@ -1096,12 +1108,6 @@
     iget-boolean v4, v3, Lx/x5wd;->x3u4:Z
 
     if-eqz v4, :cond_37
-
-    iget v4, v3, Lx/x5wd;->xyhq:I
-
-    const/4 v5, 0x2
-
-    if-lt v4, v5, :cond_37
 
     iget v3, v3, Lx/x5wd;->x3u4:I
 

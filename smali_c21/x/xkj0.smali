@@ -103,6 +103,8 @@
 .method public static x3u4()V
     .registers 1
 
+    invoke-static {}, Lmod/CollectionChest;->deactivate()V
+
     invoke-static {}, Lx/x15f;->x3u4()Lx/x15f;
 
     move-result-object v0

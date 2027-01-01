@@ -2869,7 +2869,7 @@
     return-void
 .end method
 
-.method private static xyhq(Lx/x7cd;)V
+.method public static xyhq(Lx/x7cd;)V
     .registers 9
 
     const/16 v0, 0x10

@@ -314,7 +314,7 @@ public final class KyGuiMod {
                 if (isRing && l.x3u4_B == 0 && l.xyhq_I > MAX_GOLD_RING) {
                     l.xyhq_I = MAX_GOLD_RING;
                 }
-                if (l.x004_I == 2 || isUpgradeStone(id)) {
+                if (isUpgradeStone(id)) {
                     l.xyhq_I = clampPrice((long) l.xyhq_I * 2L, l.x3u4_B);
                 }
             }

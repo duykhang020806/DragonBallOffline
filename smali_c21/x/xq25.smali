@@ -336,7 +336,7 @@
     return-wide v0
 .end method
 
-.method private static x3u4()Lx/xkb0;
+.method public static x3u4()Lx/xkb0;
     .registers 8
 
     sget-object v0, Lx/xq25;->x3u4:Lx/xkb0;
@@ -1481,7 +1481,7 @@
     return-void
 .end method
 
-.method private static xvkd(Z)V
+.method public static xvkd(Z)V
     .registers 5
 
     :try_start_0

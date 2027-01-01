@@ -39,6 +39,14 @@ public final class BotChatter {
       "đánh lại đi nãy chưa sẵn sàng"
    };
 
+   private static final String[] CLAN_REJECT_CHATS = {
+      "m gà vl tuổi gì mời t",
+      "né né ra đi ông nội",
+      "ai thèm vào loại gà",
+      "đủ trình chưa mà mời",
+      "tui chê nha bạn ơi"
+   };
+
    private BotChatter() {
    }
 
@@ -75,5 +83,13 @@ public final class BotChatter {
          return;
       }
       bot.x3u4_V(DUEL_LOST_CHATS[rng.nextInt(DUEL_LOST_CHATS.length)]);
+   }
+
+   /** Bot chat khi từ chối lời mời vào bang vì sức mạnh cao hơn người chơi. */
+   public static void onClanReject(xyhq bot) {
+      if (bot == null) {
+         return;
+      }
+      bot.x3u4_V(CLAN_REJECT_CHATS[rng.nextInt(CLAN_REJECT_CHATS.length)]);
    }
 }

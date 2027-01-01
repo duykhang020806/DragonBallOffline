@@ -7715,6 +7715,15 @@
     return p0
 
     :cond_1b
+    const/16 v1, 0x7e
+
+    if-ne p0, v1, :cond_not_hiru
+
+    const/4 p0, 0x5
+
+    return p0
+
+    :cond_not_hiru
     invoke-static {p0}, Lx/xle6;->xm61(I)Z
 
     move-result v1
@@ -36835,6 +36844,10 @@
     const/4 v9, 0x0
 
     :goto_63
+    invoke-static {v1, v9}, Lmod/DragonExt;->checkKhangTdhs(Lx/xyhq;Z)Z
+
+    move-result v9
+
     iput-boolean v9, v1, Lx/xyhq;->x9io:Z
 
     iget-wide v12, v2, Lx/x01p;->x004:J
@@ -84449,6 +84462,13 @@
 
     array-length v0, v0
 
+    const/4 v2, 0x5
+
+    if-le v0, v2, :cond_clan_len_ok
+
+    move v0, v2
+
+    :cond_clan_len_ok
     if-lt v1, v0, :cond_2e
 
     const/4 p0, -0x1
@@ -91306,6 +91326,28 @@
 
     if-eqz v0, :cond_23
 
+    iget-object v0, p2, Lx/xjx9;->xyhq:Lx/xyhq;
+
+    if-eqz v0, :cond_bh_loot
+
+    iget-boolean v1, v0, Lx/xyhq;->x1oh:Z
+
+    if-nez v1, :cond_bh_loot
+
+    iget-wide v0, v0, Lx/xyhq;->xyhq:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-gtz v0, :cond_bh_ret
+
+    :cond_bh_loot
+    iget p0, p0, Lx/x6we;->x3u4:I
+
+    invoke-static {p0, p1}, Lmod/SmartBotAI;->onBossHunterOwnLoot(ILjava/lang/Object;)V
+
+    :cond_bh_ret
     return-void
 
     :cond_23
@@ -106055,6 +106097,15 @@
 
     iget v0, p0, Lx/x9io;->x7ug:I
 
+    const/16 v1, 0x46
+
+    if-ne v0, v1, :cond_not_hiru_mob
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_not_hiru_mob
     const/16 v1, 0x75
 
     if-eq v0, v1, :cond_1a

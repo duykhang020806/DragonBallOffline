@@ -6044,6 +6044,8 @@
 
     invoke-static {p2}, Lx/x6uu;->x3u4(Lx/xyhq;)V
 
+    invoke-static {p1}, Lmod/DragonExt;->onPlayerDie(Lx/x7cd;)V
+
     iput p0, p1, Lx/x7cd;->xyhq:I
 
     iput v0, p1, Lx/x7cd;->x004:I
@@ -10695,7 +10697,7 @@
 
     :cond_1ae
     :goto_1ae
-    const v1, 0xf4240
+    const/16 v1, 0x3e8
 
     invoke-static {v1}, Lx/x4jp;->x3u4(I)I
 
@@ -10707,7 +10709,15 @@
 
     const/16 v2, 0x4d
 
-    invoke-static {v0, v2, v12, v5, v6}, Lx/x4jp;->xvkd(Lx/x9io;IIII)I
+    const/4 v3, 0x2
+
+    invoke-static {v3}, Lx/x4jp;->x3u4(I)I
+
+    move-result v3
+
+    add-int/lit8 v3, v3, 0x1
+
+    invoke-static {v0, v2, v3, v5, v6}, Lx/x4jp;->xvkd(Lx/x9io;IIII)I
 
     move-result v2
 
@@ -11165,7 +11175,7 @@
     return p0
 
     :cond_6
-    const/16 v0, 0xc8
+    const/16 v0, 0x1db
 
     if-ge p0, v0, :cond_c
 
@@ -11174,7 +11184,7 @@
     return p0
 
     :cond_c
-    const/16 v0, 0xd2
+    const/16 v0, 0x1e5
 
     if-ge p0, v0, :cond_12
 

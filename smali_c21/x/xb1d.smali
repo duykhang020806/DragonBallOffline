@@ -4,7 +4,7 @@
 
 # direct methods
 .method public static x3u4()V
-    .registers 7
+    .registers 9
 
     invoke-static {}, Lx/x15f;->x3u4()Lx/x15f;
 
@@ -126,6 +126,26 @@
 
     :cond_76
     iget-wide v5, v3, Lx/xyhq;->x004:J
+
+    long-to-int v7, v5
+
+    iput v7, v1, Lx/x7cd;->x43l:I
+
+    iget-byte v7, v1, Lx/x7cd;->x3u4:B
+
+    if-ltz v7, :cond_home_clamp0
+
+    const/4 v8, 0x2
+
+    if-le v7, v8, :cond_home_ok
+
+    :cond_home_clamp0
+    const/4 v7, 0x0
+
+    :cond_home_ok
+    add-int/lit8 v7, v7, 0x15
+
+    iput v7, v1, Lx/x7cd;->xvkd:I
 
     :goto_78
     iput-wide v5, v3, Lx/xyhq;->xyhq:J

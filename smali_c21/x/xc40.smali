@@ -296,19 +296,31 @@
     :cond_7
     if-eqz p0, :cond_18
 
-    iget-byte p0, p0, Lx/x7cd;->xvkd:B
+    iget-byte v2, p0, Lx/x7cd;->xvkd:B
 
-    const/4 v2, 0x2
+    const/4 v3, 0x1
 
-    if-ne p0, v2, :cond_18
+    if-ne v2, v3, :cond_chk_hard
 
     const-wide/16 v2, 0x2
 
     div-long/2addr p1, v2
 
-    cmp-long p0, p1, v0
+    goto :goto_chk_min
 
-    if-lez p0, :cond_16
+    :cond_chk_hard
+    const/4 v3, 0x2
+
+    if-ne v2, v3, :cond_18
+
+    const-wide/16 v2, 0x4
+
+    div-long/2addr p1, v2
+
+    :goto_chk_min
+    cmp-long v2, p1, v0
+
+    if-lez v2, :cond_16
 
     goto :goto_18
 
@@ -317,6 +329,10 @@
 
     :cond_18
     :goto_18
+    invoke-static {p0, p1, p2}, Lmod/DragonExt;->expMul(Lx/x7cd;J)J
+
+    move-result-wide p1
+
     return-wide p1
 .end method
 

@@ -10,7 +10,7 @@
 .method static constructor <clinit>()V
     .registers 18
 
-    const/16 v0, 0x8f
+    const/16 v0, 0x8d
 
     new-array v0, v0, [[Ljava/lang/String;
 
@@ -816,13 +816,13 @@
 
     const-string v17, "-1"
 
-    const-string v3, "1791"
+    const-string v3, "1771"
 
     const-string v4, "33"
 
     const-string v5, "3"
 
-    const-string v6, "M\u1ea3nh kh\u1ec9 Oorazu"
+    const-string v6, "M\u1ea3nh Kh\u1ec9 Oozaru"
 
     const-string v7, "Oorazu l\u00e0 m\u1ed9t sinh v\u1eadt kh\u1ed5ng l\u1ed3, \u0111\u00f3 ch\u00ednh l\u00e0 h\u00ecnh d\u00e1ng c\u1ee7a ng\u01b0\u1eddi xayda khi "
 
@@ -850,81 +850,6 @@
 
     aput-object v1, v0, v2
 
-    const-string v16, "-1"
-
-    const-string v17, "-1"
-
-    const-string v3, "1792"
-
-    const-string v4, "33"
-
-    const-string v5, "3"
-
-    const-string v6, "M\u1ea3nh kh\u1ec9 Oorazu 1"
-
-    const-string v7, "Oorazu l\u00e0 m\u1ed9t sinh v\u1eadt kh\u1ed5ng l\u1ed3, \u0111\u00f3 ch\u00ednh l\u00e0 h\u00ecnh d\u00e1ng c\u1ee7a ng\u01b0\u1eddi xayda khi "
-
-    const-string v8, "0"
-
-    const-string v9, "14248"
-
-    const-string v10, "0"
-
-    const-string v11, "1"
-
-    const-string v12, "0"
-
-    const-string v13, "0"
-
-    const-string v14, "0"
-
-    const-string v15, "-1"
-
-    filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    const/16 v2, 0x16
-
-    aput-object v1, v0, v2
-
-    const-string v16, "-1"
-
-    const-string v17, "-1"
-
-    const-string v3, "1793"
-
-    const-string v4, "33"
-
-    const-string v5, "3"
-
-    const-string v6, "M\u1ea3nh kh\u1ec9 Oorazu 2"
-
-    const-string v7, "Oorazu l\u00e0 m\u1ed9t sinh v\u1eadt kh\u1ed5ng l\u1ed3, \u0111\u00f3 ch\u00ednh l\u00e0 h\u00ecnh d\u00e1ng c\u1ee7a ng\u01b0\u1eddi xayda khi "
-
-    const-string v8, "0"
-
-    const-string v9, "14249"
-
-    const-string v10, "0"
-
-    const-string v11, "1"
-
-    const-string v12, "0"
-
-    const-string v13, "0"
-
-    const-string v14, "0"
-
-    const-string v15, "-1"
-
-    filled-new-array/range {v3 .. v17}, [Ljava/lang/String;
-
-    move-result-object v1
-
-    const/16 v2, 0x17
-
-    aput-object v1, v0, v2
 
     const-string v16, "-1"
 
@@ -960,7 +885,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x18
+    const/16 v2, 0x16
 
     aput-object v1, v0, v2
 
@@ -998,7 +923,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x19
+    const/16 v2, 0x17
 
     aput-object v1, v0, v2
 
@@ -1036,7 +961,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1a
+    const/16 v2, 0x18
 
     aput-object v1, v0, v2
 
@@ -1074,7 +999,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1b
+    const/16 v2, 0x19
 
     aput-object v1, v0, v2
 
@@ -1112,7 +1037,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1c
+    const/16 v2, 0x1a
 
     aput-object v1, v0, v2
 
@@ -1150,7 +1075,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1d
+    const/16 v2, 0x1b
 
     aput-object v1, v0, v2
 
@@ -1188,7 +1113,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1e
+    const/16 v2, 0x1c
 
     aput-object v1, v0, v2
 
@@ -1226,7 +1151,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x1f
+    const/16 v2, 0x1d
 
     aput-object v1, v0, v2
 
@@ -1264,7 +1189,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x20
+    const/16 v2, 0x1e
 
     aput-object v1, v0, v2
 
@@ -1302,7 +1227,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x21
+    const/16 v2, 0x1f
 
     aput-object v1, v0, v2
 
@@ -1340,7 +1265,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x22
+    const/16 v2, 0x20
 
     aput-object v1, v0, v2
 
@@ -1378,7 +1303,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x23
+    const/16 v2, 0x21
 
     aput-object v1, v0, v2
 
@@ -1416,7 +1341,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x24
+    const/16 v2, 0x22
 
     aput-object v1, v0, v2
 
@@ -1454,7 +1379,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x25
+    const/16 v2, 0x23
 
     aput-object v1, v0, v2
 
@@ -1492,7 +1417,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x26
+    const/16 v2, 0x24
 
     aput-object v1, v0, v2
 
@@ -1530,7 +1455,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x27
+    const/16 v2, 0x25
 
     aput-object v1, v0, v2
 
@@ -1568,7 +1493,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x28
+    const/16 v2, 0x26
 
     aput-object v1, v0, v2
 
@@ -1606,7 +1531,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x29
+    const/16 v2, 0x27
 
     aput-object v1, v0, v2
 
@@ -1644,7 +1569,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2a
+    const/16 v2, 0x28
 
     aput-object v1, v0, v2
 
@@ -1682,7 +1607,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2b
+    const/16 v2, 0x29
 
     aput-object v1, v0, v2
 
@@ -1720,7 +1645,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2c
+    const/16 v2, 0x2a
 
     aput-object v1, v0, v2
 
@@ -1758,7 +1683,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2d
+    const/16 v2, 0x2b
 
     aput-object v1, v0, v2
 
@@ -1796,7 +1721,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2e
+    const/16 v2, 0x2c
 
     aput-object v1, v0, v2
 
@@ -1834,7 +1759,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x2f
+    const/16 v2, 0x2d
 
     aput-object v1, v0, v2
 
@@ -1872,7 +1797,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x30
+    const/16 v2, 0x2e
 
     aput-object v1, v0, v2
 
@@ -1910,7 +1835,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x31
+    const/16 v2, 0x2f
 
     aput-object v1, v0, v2
 
@@ -1948,7 +1873,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x32
+    const/16 v2, 0x30
 
     aput-object v1, v0, v2
 
@@ -1986,7 +1911,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x33
+    const/16 v2, 0x31
 
     aput-object v1, v0, v2
 
@@ -2024,7 +1949,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x34
+    const/16 v2, 0x32
 
     aput-object v1, v0, v2
 
@@ -2062,7 +1987,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x35
+    const/16 v2, 0x33
 
     aput-object v1, v0, v2
 
@@ -2100,7 +2025,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x36
+    const/16 v2, 0x34
 
     aput-object v1, v0, v2
 
@@ -2138,7 +2063,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x37
+    const/16 v2, 0x35
 
     aput-object v1, v0, v2
 
@@ -2176,7 +2101,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x38
+    const/16 v2, 0x36
 
     aput-object v1, v0, v2
 
@@ -2214,7 +2139,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x39
+    const/16 v2, 0x37
 
     aput-object v1, v0, v2
 
@@ -2252,7 +2177,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3a
+    const/16 v2, 0x38
 
     aput-object v1, v0, v2
 
@@ -2290,7 +2215,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3b
+    const/16 v2, 0x39
 
     aput-object v1, v0, v2
 
@@ -2328,7 +2253,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3c
+    const/16 v2, 0x3a
 
     aput-object v1, v0, v2
 
@@ -2366,7 +2291,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3d
+    const/16 v2, 0x3b
 
     aput-object v1, v0, v2
 
@@ -2404,7 +2329,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3e
+    const/16 v2, 0x3c
 
     aput-object v1, v0, v2
 
@@ -2442,7 +2367,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x3f
+    const/16 v2, 0x3d
 
     aput-object v1, v0, v2
 
@@ -2480,7 +2405,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x40
+    const/16 v2, 0x3e
 
     aput-object v1, v0, v2
 
@@ -2518,7 +2443,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x41
+    const/16 v2, 0x3f
 
     aput-object v1, v0, v2
 
@@ -2556,7 +2481,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x42
+    const/16 v2, 0x40
 
     aput-object v1, v0, v2
 
@@ -2594,7 +2519,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x43
+    const/16 v2, 0x41
 
     aput-object v1, v0, v2
 
@@ -2632,7 +2557,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x44
+    const/16 v2, 0x42
 
     aput-object v1, v0, v2
 
@@ -2670,7 +2595,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x45
+    const/16 v2, 0x43
 
     aput-object v1, v0, v2
 
@@ -2708,7 +2633,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x46
+    const/16 v2, 0x44
 
     aput-object v1, v0, v2
 
@@ -2746,7 +2671,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x47
+    const/16 v2, 0x45
 
     aput-object v1, v0, v2
 
@@ -2784,7 +2709,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x48
+    const/16 v2, 0x46
 
     aput-object v1, v0, v2
 
@@ -2822,7 +2747,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x49
+    const/16 v2, 0x47
 
     aput-object v1, v0, v2
 
@@ -2860,7 +2785,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4a
+    const/16 v2, 0x48
 
     aput-object v1, v0, v2
 
@@ -2870,15 +2795,15 @@
 
     const-string v3, "1852"
 
-    const-string v4, "27"
+    const-string v4, "75"
 
     const-string v5, "3"
 
     const-string v6, "B\u00ecnh h\u00fat n\u0103ng l\u01b0\u1ee3ng"
 
-    const-string v7, "V\u1eadt ph\u1ea9m h..."
+    const-string v7, "D\u00f9ng \u0111\u1ec3 h\u00fat kilis"
 
-    const-string v8, "1"
+    const-string v8, "0"
 
     const-string v9, "15359"
 
@@ -2898,7 +2823,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4b
+    const/16 v2, 0x49
 
     aput-object v1, v0, v2
 
@@ -2936,7 +2861,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4c
+    const/16 v2, 0x4a
 
     aput-object v1, v0, v2
 
@@ -2974,7 +2899,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4d
+    const/16 v2, 0x4b
 
     aput-object v1, v0, v2
 
@@ -3012,7 +2937,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4e
+    const/16 v2, 0x4c
 
     aput-object v1, v0, v2
 
@@ -3050,7 +2975,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x4f
+    const/16 v2, 0x4d
 
     aput-object v1, v0, v2
 
@@ -3088,7 +3013,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x50
+    const/16 v2, 0x4e
 
     aput-object v1, v0, v2
 
@@ -3126,7 +3051,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x51
+    const/16 v2, 0x4f
 
     aput-object v1, v0, v2
 
@@ -3164,7 +3089,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x52
+    const/16 v2, 0x50
 
     aput-object v1, v0, v2
 
@@ -3202,7 +3127,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x53
+    const/16 v2, 0x51
 
     aput-object v1, v0, v2
 
@@ -3240,7 +3165,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x54
+    const/16 v2, 0x52
 
     aput-object v1, v0, v2
 
@@ -3278,7 +3203,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x55
+    const/16 v2, 0x53
 
     aput-object v1, v0, v2
 
@@ -3316,7 +3241,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x56
+    const/16 v2, 0x54
 
     aput-object v1, v0, v2
 
@@ -3354,7 +3279,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x57
+    const/16 v2, 0x55
 
     aput-object v1, v0, v2
 
@@ -3392,7 +3317,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x58
+    const/16 v2, 0x56
 
     aput-object v1, v0, v2
 
@@ -3430,7 +3355,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x59
+    const/16 v2, 0x57
 
     aput-object v1, v0, v2
 
@@ -3468,7 +3393,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5a
+    const/16 v2, 0x58
 
     aput-object v1, v0, v2
 
@@ -3506,7 +3431,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5b
+    const/16 v2, 0x59
 
     aput-object v1, v0, v2
 
@@ -3544,7 +3469,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5c
+    const/16 v2, 0x5a
 
     aput-object v1, v0, v2
 
@@ -3582,7 +3507,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5d
+    const/16 v2, 0x5b
 
     aput-object v1, v0, v2
 
@@ -3620,7 +3545,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5e
+    const/16 v2, 0x5c
 
     aput-object v1, v0, v2
 
@@ -3658,7 +3583,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x5f
+    const/16 v2, 0x5d
 
     aput-object v1, v0, v2
 
@@ -3696,7 +3621,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x60
+    const/16 v2, 0x5e
 
     aput-object v1, v0, v2
 
@@ -3734,7 +3659,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x61
+    const/16 v2, 0x5f
 
     aput-object v1, v0, v2
 
@@ -3772,7 +3697,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x62
+    const/16 v2, 0x60
 
     aput-object v1, v0, v2
 
@@ -3810,7 +3735,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x63
+    const/16 v2, 0x61
 
     aput-object v1, v0, v2
 
@@ -3848,7 +3773,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x64
+    const/16 v2, 0x62
 
     aput-object v1, v0, v2
 
@@ -3886,7 +3811,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x65
+    const/16 v2, 0x63
 
     aput-object v1, v0, v2
 
@@ -3924,7 +3849,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x66
+    const/16 v2, 0x64
 
     aput-object v1, v0, v2
 
@@ -3962,7 +3887,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x67
+    const/16 v2, 0x65
 
     aput-object v1, v0, v2
 
@@ -4000,7 +3925,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x68
+    const/16 v2, 0x66
 
     aput-object v1, v0, v2
 
@@ -4038,7 +3963,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x69
+    const/16 v2, 0x67
 
     aput-object v1, v0, v2
 
@@ -4076,7 +4001,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6a
+    const/16 v2, 0x68
 
     aput-object v1, v0, v2
 
@@ -4114,7 +4039,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6b
+    const/16 v2, 0x69
 
     aput-object v1, v0, v2
 
@@ -4152,7 +4077,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6c
+    const/16 v2, 0x6a
 
     aput-object v1, v0, v2
 
@@ -4190,7 +4115,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6d
+    const/16 v2, 0x6b
 
     aput-object v1, v0, v2
 
@@ -4228,7 +4153,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6e
+    const/16 v2, 0x6c
 
     aput-object v1, v0, v2
 
@@ -4266,7 +4191,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x6f
+    const/16 v2, 0x6d
 
     aput-object v1, v0, v2
 
@@ -4304,7 +4229,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x70
+    const/16 v2, 0x6e
 
     aput-object v1, v0, v2
 
@@ -4342,7 +4267,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x71
+    const/16 v2, 0x6f
 
     aput-object v1, v0, v2
 
@@ -4380,7 +4305,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x72
+    const/16 v2, 0x70
 
     aput-object v1, v0, v2
 
@@ -4418,7 +4343,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x73
+    const/16 v2, 0x71
 
     aput-object v1, v0, v2
 
@@ -4456,7 +4381,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x74
+    const/16 v2, 0x72
 
     aput-object v1, v0, v2
 
@@ -4494,7 +4419,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x75
+    const/16 v2, 0x73
 
     aput-object v1, v0, v2
 
@@ -4532,7 +4457,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x76
+    const/16 v2, 0x74
 
     aput-object v1, v0, v2
 
@@ -4570,7 +4495,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x77
+    const/16 v2, 0x75
 
     aput-object v1, v0, v2
 
@@ -4608,7 +4533,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x78
+    const/16 v2, 0x76
 
     aput-object v1, v0, v2
 
@@ -4646,7 +4571,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x79
+    const/16 v2, 0x77
 
     aput-object v1, v0, v2
 
@@ -4684,7 +4609,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7a
+    const/16 v2, 0x78
 
     aput-object v1, v0, v2
 
@@ -4722,7 +4647,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7b
+    const/16 v2, 0x79
 
     aput-object v1, v0, v2
 
@@ -4760,7 +4685,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7c
+    const/16 v2, 0x7a
 
     aput-object v1, v0, v2
 
@@ -4798,7 +4723,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7d
+    const/16 v2, 0x7b
 
     aput-object v1, v0, v2
 
@@ -4836,7 +4761,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7e
+    const/16 v2, 0x7c
 
     aput-object v1, v0, v2
 
@@ -4874,7 +4799,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x7f
+    const/16 v2, 0x7d
 
     aput-object v1, v0, v2
 
@@ -4912,7 +4837,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x80
+    const/16 v2, 0x7e
 
     aput-object v1, v0, v2
 
@@ -4950,7 +4875,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x81
+    const/16 v2, 0x7f
 
     aput-object v1, v0, v2
 
@@ -4988,7 +4913,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x82
+    const/16 v2, 0x80
 
     aput-object v1, v0, v2
 
@@ -5026,7 +4951,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x83
+    const/16 v2, 0x81
 
     aput-object v1, v0, v2
 
@@ -5064,7 +4989,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x84
+    const/16 v2, 0x82
 
     aput-object v1, v0, v2
 
@@ -5102,7 +5027,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x85
+    const/16 v2, 0x83
 
     aput-object v1, v0, v2
 
@@ -5140,7 +5065,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x86
+    const/16 v2, 0x84
 
     aput-object v1, v0, v2
 
@@ -5178,7 +5103,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x87
+    const/16 v2, 0x85
 
     aput-object v1, v0, v2
 
@@ -5216,7 +5141,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x88
+    const/16 v2, 0x86
 
     aput-object v1, v0, v2
 
@@ -5254,7 +5179,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x89
+    const/16 v2, 0x87
 
     aput-object v1, v0, v2
 
@@ -5292,7 +5217,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x8a
+    const/16 v2, 0x88
 
     aput-object v1, v0, v2
 
@@ -5330,7 +5255,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x8b
+    const/16 v2, 0x89
 
     aput-object v1, v0, v2
 
@@ -5368,7 +5293,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x8c
+    const/16 v2, 0x8a
 
     aput-object v1, v0, v2
 
@@ -5406,7 +5331,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x8d
+    const/16 v2, 0x8b
 
     aput-object v1, v0, v2
 
@@ -5444,7 +5369,7 @@
 
     move-result-object v1
 
-    const/16 v2, 0x8e
+    const/16 v2, 0x8c
 
     aput-object v1, v0, v2
 

@@ -86,7 +86,7 @@
     return-void
 .end method
 
-.method static x3u4(I)I
+.method public static x3u4(I)I
     .registers 2
 
     if-ltz p0, :cond_c
@@ -772,7 +772,7 @@
     return-object p0
 .end method
 
-.method static x3u4([Lx/xe73;)[Lx/xo5j;
+.method public static x3u4([Lx/xe73;)[Lx/xo5j;
     .registers 14
 
     array-length v0, p0

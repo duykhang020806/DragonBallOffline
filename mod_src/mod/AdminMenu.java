@@ -356,8 +356,17 @@ public final class AdminMenu {
     private static Field fPlayerDailyBoss;// Lx/x7cd;.xxx5:I
     private static boolean[] wasGroupActive;
     private static long[] groupSpawnAt;
+    private static long[] groupIdleAt;
+    private static long[] mbSpawnedAt;
     private static int bossRespawnTick = 0;
     private static final java.util.Random BOSS_RESPAWN_RNG = new java.util.Random();
+
+    public static long getGroupSpawnAt(int groupIdx) {
+        if (groupSpawnAt == null || wasGroupActive == null) return 0L;
+        if (groupIdx < 0 || groupIdx >= groupSpawnAt.length) return 0L;
+        if (wasGroupActive[groupIdx]) return 0L;
+        return groupSpawnAt[groupIdx];
+    }
 
     private static Field fBSlot;          // Lx/xzs3;.x3u4:I
     private static Field fBTplId;         // Lx/xzs3;.x004:I
@@ -449,6 +458,9 @@ public final class AdminMenu {
     private static int babyCurrentX = 840;
 
     // Per-family boolean flags & HP fields on x.xzs3 (verified against xm4j.java:31441-31469)
+    private static Field fBFlagX9io;
+    private static Field fBXmrf;
+    private static Method mRandMapFor;
     private static Field fBFlagXfxq, fBHpXf2c;
     private static Field fBFlagX1uf, fBHpXku6;
     private static Field fBFlagX1dy, fBHpXuhh;
@@ -633,6 +645,14 @@ public final class AdminMenu {
                     openExternalUrl("https://ngoc-rong-offline.userjot.com/");
                 } else if (id == 475) {
                     openExternalUrl("https://cnote.site/d162");
+                } else if (id == 480) {
+                    openCollectionChestScreen();
+                } else if (id == 481) {
+                    openCollectionChestUpgradeMenu();
+                } else if (id == 482) {
+                    confirmUpgradeCollectionChest(false);
+                } else if (id == 483) {
+                    confirmUpgradeCollectionChest(true);
                 } else if (id >= 1000 && id <= 1300) {
                     teleportToClanNoticeMap(id - 1000);
                 }
@@ -1010,6 +1030,9 @@ public final class AdminMenu {
                 ModLog.logError("AdminMenu.resolveBabyBoss", t);
             }
 
+            fBFlagX9io = findField(cXzs3, "x9io", boolean.class, false);
+            fBXmrf = findField(cXzs3, "xmrf", int.class, false);
+            mRandMapFor = findMethod(cXm4j, "x_rand_map_for", int.class, true, int.class, cXzs3);
             fBFlagXfxq = findField(cXzs3, "xfxq", boolean.class, false);
             fBHpXf2c = findField(cXzs3, "xf2c", long.class, false);
             fBFlagXe1a = findField(cXzs3, "xe1a", boolean.class, false);
@@ -1623,14 +1646,19 @@ public final class AdminMenu {
             if (wasGroupActive == null || wasGroupActive.length != groups.length) {
                 wasGroupActive = new boolean[groups.length];
                 groupSpawnAt = new long[groups.length];
+                groupIdleAt = new long[groups.length];
                 for (int i = 0; i < groups.length; i++) {
                     Object g = groups[i];
                     if (g == null) continue;
                     boolean active = fGroupActive.getBoolean(g);
                     wasGroupActive[i] = active;
                     if (!active) {
-                        // Initial wave: schedule all world boss groups randomly within 1-5 minutes
-                        groupSpawnAt[i] = now + 60000L + BOSS_RESPAWN_RNG.nextInt(240001);
+                        // Initial wave: schedule randomly within 30s - 8 minutes
+                        groupSpawnAt[i] = now + 30000L + BOSS_RESPAWN_RNG.nextInt(450001);
+                    } else if (fGroupDespawnTs != null) {
+                        long idleTs = now + 900000L;
+                        fGroupDespawnTs.setLong(g, idleTs);
+                        groupIdleAt[i] = idleTs;
                     }
                 }
                 return;
@@ -1642,8 +1670,14 @@ public final class AdminMenu {
                 if (g == null) continue;
                 boolean active = fGroupActive.getBoolean(g);
                 if (!active && wasGroupActive[i]) {
-                    // Boss group just died -> respawn in fixed 10 minutes & clear daily kill bit
-                    groupSpawnAt[i] = now + 600000L;
+                    if (groupIdleAt[i] > 0L && now >= groupIdleAt[i] - 5000L) {
+                        // Expired after 15m idle untouched -> quick random respawn (30s - 2m)
+                        groupSpawnAt[i] = now + 30000L + BOSS_RESPAWN_RNG.nextInt(90001);
+                    } else {
+                        // Killed -> respawn in 10m + 0-60s random & clear daily kill bit
+                        groupSpawnAt[i] = now + 600000L + BOSS_RESPAWN_RNG.nextInt(60001);
+                    }
+                    groupIdleAt[i] = 0L;
                     if (player != null && fPlayerDailyBoss != null) {
                         int mask = fPlayerDailyBoss.getInt(player);
                         fPlayerDailyBoss.setInt(player, mask & ~(1 << i));
@@ -1654,17 +1688,47 @@ public final class AdminMenu {
                     if (spawned) {
                         fGroupActive.setBoolean(g, true);
                         if (fGroupIsTest != null) fGroupIsTest.setBoolean(g, false);
-                        if (fGroupDespawnTs != null) fGroupDespawnTs.setLong(g, 0L);
+                        long idleTs = now + 900000L;
+                        if (fGroupDespawnTs != null) fGroupDespawnTs.setLong(g, idleTs);
+                        groupIdleAt[i] = idleTs;
                         groupSpawnAt[i] = 0L;
                         active = true;
-                        int gid = fGroupId != null ? fGroupId.getInt(g) : i;
-                        ModLog.log("Auto-spawned world boss group id=" + gid);
                     } else {
-                        // Retry in 15s if map was busy
                         groupSpawnAt[i] = now + 15000L;
                     }
                 }
                 wasGroupActive[i] = active;
+            }
+            // Mini-boss 15m idle auto-respawn on a random map (roaming x9io bosses)
+            if (fBossArr != null && fBossCount != null && fBFlagX9io != null && fBMapId != null) {
+                Object[] bArr = (Object[]) fBossArr.get(null);
+                int bCnt = fBossCount.getInt(null);
+                if (bArr != null && bCnt > 0) {
+                    if (mbSpawnedAt == null || mbSpawnedAt.length < bArr.length) {
+                        mbSpawnedAt = new long[bArr.length];
+                    }
+                    int curMap = fMapIdStatic != null ? fMapIdStatic.getInt(null) : -1;
+                    for (int i = 0; i < bCnt && i < bArr.length; i++) {
+                        Object b = bArr[i];
+                        if (b == null) continue;
+                        if (!fBFlagX9io.getBoolean(b)) continue;
+                        int mId = fBMapId.getInt(b);
+                        if (mId < 0 || mId == curMap) {
+                            mbSpawnedAt[i] = 0L;
+                            continue;
+                        }
+                        if (mbSpawnedAt[i] == 0L) {
+                            mbSpawnedAt[i] = now;
+                        } else if (now - mbSpawnedAt[i] >= 900000L) {
+                            if (fBTplId != null && mRandMapFor != null) {
+                                int newMap = ((Integer) mRandMapFor.invoke(null, Integer.valueOf(fBTplId.getInt(b)), b)).intValue();
+                                fBMapId.setInt(b, newMap);
+                                if (fBXmrf != null) fBXmrf.setInt(b, newMap);
+                            }
+                            mbSpawnedAt[i] = now;
+                        }
+                    }
+                }
             }
         } catch (Throwable t) {
             ModLog.logError("AdminMenu.syncBossRespawn", t);
@@ -2102,34 +2166,54 @@ public final class AdminMenu {
         }
         try {
             int mapId = fMapIdStatic.getInt(null);
-            if (mapId != 5) return; // Đảo Kamê
+            if (mapId != 5 && mapId != 102) return; // Đảo Kamê (5) hoặc Nhà Bunma (102)
             xfi1 npcs = (xfi1) fMapNpcs.get(null);
             if (npcs == null) return;
-            boolean hasLtn = false;
-            boolean hasPot = false;
-            for (int i = 0; i < npcs.size(); i++) {
-                Object npc = npcs.elementAt(i);
-                if (npc == null) continue;
-                Object tpl = fNpcTplObj.get(npc);
-                if (tpl != null) {
-                    int tid = fNpcTplId.getInt(tpl);
-                    if (tid == 54) hasLtn = true;
-                    if (tid == 66) hasPot = true;
+            if (mapId == 5) {
+                boolean hasLtn = false;
+                boolean hasPot = false;
+                for (int i = 0; i < npcs.size(); i++) {
+                    Object npc = npcs.elementAt(i);
+                    if (npc == null) continue;
+                    Object tpl = fNpcTplObj.get(npc);
+                    if (tpl != null) {
+                        int tid = fNpcTplId.getInt(tpl);
+                        if (tid == 54) hasLtn = true;
+                        if (tid == 66) hasPot = true;
+                    }
                 }
-            }
-            if (!hasLtn) {
-                Object ltn = ctorNpc.newInstance(
-                        Integer.valueOf(54), Integer.valueOf(1),
-                        Integer.valueOf(1304), Integer.valueOf(408),
-                        Integer.valueOf(54), Integer.valueOf(3049));
-                npcs.addElement(ltn);
-            }
-            if (!hasPot) {
-                Object pot = ctorNpc.newInstance(
-                        Integer.valueOf(66), Integer.valueOf(1),
-                        Integer.valueOf(1140), Integer.valueOf(408),
-                        Integer.valueOf(66), Integer.valueOf(7084));
-                npcs.addElement(pot);
+                if (!hasLtn) {
+                    Object ltn = ctorNpc.newInstance(
+                            Integer.valueOf(54), Integer.valueOf(1),
+                            Integer.valueOf(1304), Integer.valueOf(408),
+                            Integer.valueOf(54), Integer.valueOf(3049));
+                    npcs.addElement(ltn);
+                }
+                if (!hasPot) {
+                    Object pot = ctorNpc.newInstance(
+                            Integer.valueOf(66), Integer.valueOf(1),
+                            Integer.valueOf(1140), Integer.valueOf(408),
+                            Integer.valueOf(66), Integer.valueOf(7084));
+                    npcs.addElement(pot);
+                }
+            } else if (mapId == 102) {
+                boolean hasColChest = false;
+                for (int i = 0; i < npcs.size(); i++) {
+                    Object npc = npcs.elementAt(i);
+                    if (npc == null) continue;
+                    Object tpl = fNpcTplObj.get(npc);
+                    if (tpl != null && fNpcTplId.getInt(tpl) == 82) {
+                        hasColChest = true;
+                        break;
+                    }
+                }
+                if (!hasColChest) {
+                    Object chest = ctorNpc.newInstance(
+                            Integer.valueOf(82), Integer.valueOf(1),
+                            Integer.valueOf(218), Integer.valueOf(360),
+                            Integer.valueOf(82), Integer.valueOf(15288));
+                    npcs.addElement(chest);
+                }
             }
         } catch (Throwable ignored) {}
     }
@@ -2165,6 +2249,94 @@ public final class AdminMenu {
             resolve();
             openToriBotMenu();
         } catch (Throwable ignored) {}
+    }
+
+    public static void openCollectionChestMenuSafe() {
+        try {
+            resolve();
+            openCollectionChestMenu();
+        } catch (Throwable ignored) {}
+    }
+
+    private static void openCollectionChestMenu() throws Exception {
+        xvdb menu = (xvdb) fMenu.get(null);
+        if (menu == null) return;
+        xfi1 items = new xfi1("col_chest");
+        items.addElement(new xav5("Mở rương", ADMIN_LISTENER, 480, null));
+        items.addElement(new xav5("Nâng cấp rương", ADMIN_LISTENER, 481, null));
+        items.addElement(new xav5("Từ chối", ADMIN_LISTENER, 99, null));
+        fMenuShow.setBoolean(menu, false);
+        menu.x3u4(items);
+        showNpcPopup(82, "Vàng bạc châu báu gì cứ yên tâm giao hết cho tôi");
+    }
+
+    private static void openCollectionChestScreen() {
+        try {
+            Class<?> c = Class.forName("mod.CollectionChest");
+            c.getMethod("openNativeBox").invoke(null);
+        } catch (Throwable t) {
+            ModLog.logError("AdminMenu.openCollectionChestScreen", t);
+        }
+    }
+
+    private static void openCollectionChestUpgradeMenu() throws Exception {
+        Class<?> c = Class.forName("mod.CollectionChest");
+        int unlocked = ((Integer) c.getMethod("getUnlockedSlots").invoke(null)).intValue();
+        xvdb menu = (xvdb) fMenu.get(null);
+        if (menu == null) return;
+        if (unlocked >= 60) {
+            xab6.x3u4("Rương sưu tầm đã đạt tối đa 60 ô!");
+            return;
+        }
+        int nextSlot = unlocked + 1;
+        xfi1 items = new xfi1("col_chest_up");
+        if (unlocked < 40) {
+            items.addElement(new xav5("Đồng ý", ADMIN_LISTENER, 482, null));
+            items.addElement(new xav5("Từ chối", ADMIN_LISTENER, 99, null));
+            fMenuShow.setBoolean(menu, false);
+            menu.x3u4(items);
+            showNpcPopup(82, "Bạn có chắc muốn mở thêm ô " + nextSlot + " với giá 1,5 Tỉ vàng ?");
+        } else {
+            items.addElement(new xav5("Đồng ý", ADMIN_LISTENER, 483, null));
+            items.addElement(new xav5("Từ chối", ADMIN_LISTENER, 99, null));
+            fMenuShow.setBoolean(menu, false);
+            menu.x3u4(items);
+            showNpcPopup(82, "Bạn có chắc muốn mở thêm ô " + nextSlot + " với giá 500 ngọc ?");
+        }
+    }
+
+    private static void confirmUpgradeCollectionChest(boolean isGem) throws Exception {
+        Object save = mGetSave != null ? mGetSave.invoke(null) : null;
+        Object player = (save != null && fSavePlayer != null) ? fSavePlayer.get(save) : null;
+        if (player == null) return;
+        Class<?> c = Class.forName("mod.CollectionChest");
+        int unlocked = ((Integer) c.getMethod("getUnlockedSlots").invoke(null)).intValue();
+        if (unlocked >= 60) {
+            xab6.x3u4("Rương sưu tầm đã đạt tối đa 60 ô!");
+            return;
+        }
+        if (isGem) {
+            if (unlocked < 40) return;
+            int curGem = fPlayerGem != null ? fPlayerGem.getInt(player) : 0;
+            if (curGem < 500) {
+                xab6.x3u4("Bạn không đủ 500 ngọc!");
+                return;
+            }
+            fPlayerGem.setInt(player, curGem - 500);
+        } else {
+            if (unlocked >= 40) return;
+            long curGold = fPlayerGold != null ? fPlayerGold.getLong(player) : 0L;
+            if (curGold < 1500000000L) {
+                xab6.x3u4("Bạn không đủ 1,5 Tỉ vàng!");
+                return;
+            }
+            fPlayerGold.setLong(player, curGold - 1500000000L);
+        }
+        int nextSlot = unlocked + 1;
+        syncHudMoney(player);
+        c.getMethod("setUnlockedSlots", int.class).invoke(null, Integer.valueOf(nextSlot));
+        if (mSaveNow != null) mSaveNow.invoke(save);
+        xab6.x3u4("Đã mở thêm ô " + nextSlot + " cho Rương Sưu Tầm!");
     }
 
     static void openToriBotMenu() throws Exception {
@@ -4828,6 +5000,19 @@ public final class AdminMenu {
                     mDropItemPlain.invoke(null, Integer.valueOf(did), Integer.valueOf(dQty),
                             Integer.valueOf(dx), Integer.valueOf(dy));
                 }
+            }
+            // Independent 35% bonus drop: Mảnh hồn khỉ con (2040), qty 1..3
+            if (mDropItemPlain != null && BOSS_RESPAWN_RNG.nextInt(100) < 35) {
+                int shardQty = 1 + BOSS_RESPAWN_RNG.nextInt(3);
+                mDropItemPlain.invoke(null, Integer.valueOf(2040), Integer.valueOf(shardQty),
+                        Integer.valueOf(dx + 20), Integer.valueOf(dy));
+            }
+            // Independent 20% bonus drop: Ngọc rồng 1-2-3 sao (20% 1s, 30% 2s, 50% 3s)
+            if (mDropItemPlain != null && BOSS_RESPAWN_RNG.nextInt(100) < 20) {
+                int dr = BOSS_RESPAWN_RNG.nextInt(100);
+                int dId = (dr < 20) ? 14 : (dr < 50 ? 15 : 16);
+                mDropItemPlain.invoke(null, Integer.valueOf(dId), Integer.valueOf(1),
+                        Integer.valueOf(dx - 20), Integer.valueOf(dy));
             }
         } catch (Throwable t) {
             ModLog.logError("AdminMenu.dropBabyRewards", t);

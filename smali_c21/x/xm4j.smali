@@ -19,6 +19,8 @@
 
 .field private static x_ssjb_respawn:J
 
+.field private static x_last_killer_type:I
+
 .field private static final x004:[I
 
 .field private static final x004:[Ljava/lang/String;
@@ -12651,6 +12653,17 @@
 .method private static x1oh(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)V
     .registers 9
 
+    iget-wide v0, p1, Lx/xzs3;->xcor:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_soi_not_fed
+
+    return-void
+
+    :cond_soi_not_fed
     iget-wide v0, p1, Lx/xzs3;->xvkd:J
 
     const-wide/16 v2, 0x64
@@ -16193,42 +16206,22 @@
     return-object v1
 
     :cond_f
-    iget-object p0, p0, Lx/x7cd;->xyhq:[B
-
-    aget-byte p0, p0, p1
-
-    if-ltz p0, :cond_2d
-
-    const/16 p1, 0x2f
-
-    if-gt p0, p1, :cond_2d
-
-    invoke-static {p2, p3, p0}, Lx/xm4j;->x3u4(JI)J
+    invoke-static {p1}, Lmod/AdminMenu;->getGroupSpawnAt(I)J
 
     move-result-wide v2
 
-    invoke-static {p2, p3, v2, v3}, Lx/xm4j;->x3u4(JJ)Z
+    cmp-long p0, v2, p2
 
-    move-result p1
+    if-lez p0, :cond_no_grp_ts1
 
-    if-nez p1, :cond_2d
+    invoke-static {v2, v3}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
 
-    cmp-long p1, p2, v2
+    move-result-object p0
 
-    if-ltz p1, :cond_28
+    return-object p0
 
-    goto :goto_2c
-
-    :cond_28
-    invoke-static {p0}, Lx/xm4j;->x9xs(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    :goto_2c
-    return-object v1
-
-    :cond_2d
-    const-string p0, "[Ng\u00e0y mai]"
+    :cond_no_grp_ts1
+    const-string p0, "[Ch\u01b0a ra]"
 
     return-object p0
 .end method
@@ -16307,21 +16300,38 @@
 
     if-eqz v0, :cond_65
 
+    if-nez v2, :cond_chk_mdd_q
+
+    sget p0, Lx/xm4j;->x5y7:I
+
+    if-gez p0, :cond_64
+
+    sget-wide v0, Lx/xm4j;->x_kuku_cd:J
+
+    cmp-long p0, v0, p1
+
+    if-lez p0, :cond_not_spawned_q
+
+    invoke-static {v0, v1}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_chk_mdd_q
     if-ne v2, v5, :cond_52
+
+    sget p0, Lx/xm4j;->x43l:I
+
+    if-gez p0, :cond_64
 
     sget-wide v0, Lx/xm4j;->x_mdd_cd:J
 
     cmp-long p0, v0, p1
 
-    if-lez p0, :cond_52
+    if-lez p0, :cond_not_spawned_q
 
-    sget p0, Lx/xm4j;->x43l:I
-
-    if-gez p0, :cond_52
-
-    sget-wide p0, Lx/xm4j;->x_mdd_cd:J
-
-    invoke-static {p0, p1}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
+    invoke-static {v0, v1}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
 
     move-result-object p0
 
@@ -16332,21 +16342,24 @@
 
     if-ne v2, p0, :cond_64
 
-    sget-wide v0, Lx/xm4j;->x_rambo_cd:J
-
-    cmp-long p0, v0, p1
-
-    if-lez p0, :cond_64
-
     sget p0, Lx/xm4j;->xhyo:I
 
     if-gez p0, :cond_64
 
-    sget-wide p0, Lx/xm4j;->x_rambo_cd:J
+    sget-wide v0, Lx/xm4j;->x_rambo_cd:J
 
-    invoke-static {p0, p1}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
+    cmp-long p0, v0, p1
+
+    if-lez p0, :cond_not_spawned_q
+
+    invoke-static {v0, v1}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
 
     move-result-object p0
+
+    return-object p0
+
+    :cond_not_spawned_q
+    const-string p0, "[Ch\u01b0a ra]"
 
     return-object p0
 
@@ -40192,13 +40205,79 @@
 
     if-eqz v1, :cond_49
 
+    const-wide/16 v4, 0x0
+
     iget-boolean v2, v1, Lx/xzs3;->xe1a:Z
+
+    if-nez v2, :cond_xe1a_ok
+
+    iget-wide v2, v1, Lx/xzs3;->xcor:J
+
+    cmp-long v6, v2, v4
+
+    if-lez v6, :cond_49
+
+    cmp-long v6, p0, v2
+
+    if-ltz v6, :cond_49
+
+    iget v2, v1, Lx/xzs3;->x3u4:I
+
+    invoke-static {v2}, Lx/xm4j;->x4qd(I)Lx/xyhq;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    const/4 v6, 0x0
+
+    if-eqz v2, :cond_soi_clr_tgt
+
+    iput-boolean v3, v2, Lx/xyhq;->x4qd:Z
+
+    iput-object v6, v2, Lx/xyhq;->x3u4:Lx/xyhq;
+
+    iput-object v6, v2, Lx/xyhq;->x3u4:[Lx/xyhq;
+
+    :cond_soi_clr_tgt
+    invoke-static {v1}, Lx/xm4j;->x102(Lx/xzs3;)V
+
+    iput-boolean v3, v1, Lx/xzs3;->xyhq:Z
+
+    iput-object v6, v1, Lx/xzs3;->xvkd:Lx/xyhq;
+
+    iput-object v6, v1, Lx/xzs3;->xaqf:Lx/xyhq;
+
+    iput-wide v4, v1, Lx/xzs3;->xcor:J
+
+    iput-wide v4, v1, Lx/xzs3;->x8mt:J
+
+    iput-wide v4, v1, Lx/xzs3;->xf2c:J
+
+    iget-boolean v2, v1, Lx/xzs3;->x9io:Z
 
     if-eqz v2, :cond_49
 
-    iget-wide v2, v1, Lx/xzs3;->x8mt:J
+    const-wide/32 v2, 0x927c0
 
-    const-wide/16 v4, 0x0
+    add-long/2addr v2, p0
+
+    iput-wide v2, v1, Lx/xzs3;->x9io:J
+
+    iget v2, v1, Lx/xzs3;->x004:I
+
+    invoke-static {v2, v1}, Lx/xm4j;->x_rand_map_for(ILx/xzs3;)I
+
+    move-result v2
+
+    iput v2, v1, Lx/xzs3;->xz82:I
+
+    iput v2, v1, Lx/xzs3;->xmrf:I
+
+    goto :goto_49
+
+    :cond_xe1a_ok
+    iget-wide v2, v1, Lx/xzs3;->x8mt:J
 
     cmp-long v6, v2, v4
 
@@ -44641,7 +44720,7 @@
 
     invoke-static {v0, v1}, Lx/xm4j;->x004(II)V
 
-    return-void
+    goto :cond_end_cumber
 
     :cond_cumber_db
     const/16 v1, 0x64
@@ -44675,6 +44754,15 @@
     invoke-static {v0, v1, v2, v3}, Lx/x4jp;->x3u4(IIII)I
 
     :cond_end_cumber
+    if-eqz p1, :cond_cumber_ret
+
+    iget v0, p1, Lx/xyhq;->xvkd:I
+
+    iget v1, p1, Lx/xyhq;->xyhq:I
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->dropBossDragonBall(II)V
+
+    :cond_cumber_ret
     return-void
 
     nop
@@ -44742,6 +44830,15 @@
     invoke-static {v0, v1, v2, v3}, Lx/x4jp;->x3u4(IIII)I
 
     :cond_end_ssjb
+    if-eqz p1, :cond_ssjb_ret
+
+    iget v0, p1, Lx/xyhq;->xvkd:I
+
+    iget v1, p1, Lx/xyhq;->xyhq:I
+
+    invoke-static {v0, v1}, Lmod/Spl10Ext;->onSsjBrolyDie(II)V
+
+    :cond_ssjb_ret
     return-void
 .end method
 
@@ -47439,7 +47536,7 @@
 
     const-wide/16 v3, 0x0
 
-    const-wide/32 v5, 0x493e0
+    const-wide/32 v5, 0x927c0
 
     add-long/2addr v5, p1
 
@@ -47615,30 +47712,6 @@
 
 .method private static x9xs(Lx/xyhq;Lx/xzs3;J)V
     .registers 6
-
-    const-wide/16 v0, 0x2710
-
-    add-long/2addr v0, p2
-
-    iput-wide v0, p1, Lx/xzs3;->xh52:J
-
-    iput-wide p2, p1, Lx/xzs3;->xma4:J
-
-    const/4 p2, 0x0
-
-    iput p2, p1, Lx/xzs3;->xv43:I
-
-    const/4 p1, 0x1
-
-    iput-boolean p1, p0, Lx/xyhq;->xjjj:Z
-
-    const/4 p2, 0x0
-
-    iput-object p2, p0, Lx/xyhq;->x3u4:Lx/xyhq;
-
-    iput-object p2, p0, Lx/xyhq;->x3u4:[Lx/xyhq;
-
-    invoke-virtual {p0, p1}, Lx/xyhq;->xvkd(Z)V
 
     return-void
 .end method
@@ -48650,7 +48723,7 @@
 
     iput-wide v1, v0, Lx/xzs3;->xf2c:J
 
-    const-wide/32 v1, 0x668a0
+    const-wide/32 v1, 0x927c0
 
     add-long/2addr v4, v1
 
@@ -49966,7 +50039,7 @@
 
     move-result-wide v4
 
-    const-wide/32 v6, 0x668a0
+    const-wide/32 v6, 0x927c0
 
     add-long/2addr v4, v6
 
@@ -50201,6 +50274,17 @@
 
     if-eqz v6, :cond_fb
 
+    sget v6, Lx/xm4j;->x_last_killer_type:I
+
+    const/4 v8, 0x1
+
+    if-eq v6, v8, :cond_tdst_ok
+
+    const/4 v8, 0x2
+
+    if-ne v6, v8, :cond_fb
+
+    :cond_tdst_ok
     iget v6, v2, Lx/xzs3;->x004:I
 
     iget v8, v2, Lx/xzs3;->x4qd:I
@@ -63035,42 +63119,22 @@
     return-object v1
 
     :cond_f
-    iget-object p0, p0, Lx/x7cd;->xyhq:[B
-
-    aget-byte p0, p0, p1
-
-    if-ltz p0, :cond_2d
-
-    const/16 p1, 0x2f
-
-    if-gt p0, p1, :cond_2d
-
-    invoke-static {p2, p3, p0}, Lx/xm4j;->x3u4(JI)J
+    invoke-static {p1}, Lmod/AdminMenu;->getGroupSpawnAt(I)J
 
     move-result-wide v2
 
-    invoke-static {p2, p3, v2, v3}, Lx/xm4j;->x3u4(JJ)Z
+    cmp-long p0, v2, p2
 
-    move-result p1
+    if-lez p0, :cond_no_grp_ts1
 
-    if-nez p1, :cond_2d
+    invoke-static {v2, v3}, Lx/xm4j;->xvkd(J)Ljava/lang/String;
 
-    cmp-long p1, p2, v2
+    move-result-object p0
 
-    if-ltz p1, :cond_28
+    return-object p0
 
-    goto :goto_2c
-
-    :cond_28
-    invoke-static {p0}, Lx/xm4j;->x9xs(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    :goto_2c
-    return-object v1
-
-    :cond_2d
-    const-string p0, "[Ng\u00e0y mai]"
+    :cond_no_grp_ts1
+    const-string p0, "[Ch\u01b0a ra]"
 
     return-object p0
 .end method
@@ -69944,7 +70008,11 @@
 
     iput-boolean v8, v15, Lx/xzs3;->xvkd:Z
 
+    sput v10, Lx/xm4j;->x_last_killer_type:I
+
     invoke-static {v0}, Lx/xm4j;->xa7i(Lx/xyhq;)V
+
+    sput v8, Lx/xm4j;->x_last_killer_type:I
 
     goto :goto_600
 
@@ -70489,7 +70557,11 @@
     iput-boolean v8, v15, Lx/xzs3;->xvkd:Z
 
     :cond_7d3
+    sput v10, Lx/xm4j;->x_last_killer_type:I
+
     invoke-static {v0}, Lx/xm4j;->xa7i(Lx/xyhq;)V
+
+    sput v8, Lx/xm4j;->x_last_killer_type:I
 
     :cond_7d6
     const/16 v23, 0x1
@@ -74579,30 +74651,6 @@
 
 .method private static xyhq(Lx/xyhq;Lx/xzs3;J)V
     .registers 6
-
-    const-wide/16 v0, 0x2710
-
-    add-long/2addr v0, p2
-
-    iput-wide v0, p1, Lx/xzs3;->x1at:J
-
-    iput-wide p2, p1, Lx/xzs3;->xorn:J
-
-    const/4 p2, 0x0
-
-    iput p2, p1, Lx/xzs3;->xy1y:I
-
-    const/4 p1, 0x1
-
-    iput-boolean p1, p0, Lx/xyhq;->xjjj:Z
-
-    const/4 p2, 0x0
-
-    iput-object p2, p0, Lx/xyhq;->x3u4:Lx/xyhq;
-
-    iput-object p2, p0, Lx/xyhq;->x3u4:[Lx/xyhq;
-
-    invoke-virtual {p0, p1}, Lx/xyhq;->xvkd(Z)V
 
     return-void
 .end method
