@@ -233,6 +233,9 @@ public final class NgocRong {
 
     // ---------------------------------------------------------------- bàn phím
 
+    /** Mã riêng báo cho game biết Shift (mod.AutoInput): nhấn = đang giữ, nhả = không. */
+    private static final int SHIFT = -200;
+
     private static int ma(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP: return -1;
@@ -240,12 +243,17 @@ public final class NgocRong {
             case KeyEvent.VK_LEFT: return -3;
             case KeyEvent.VK_RIGHT: return -4;
             case KeyEvent.VK_ENTER: return -5;
-            case KeyEvent.VK_F1: case KeyEvent.VK_TAB: return -6;
+            case KeyEvent.VK_F1: return -6;
+            case KeyEvent.VK_TAB: return 9; // game tự đổi: trong map là đổi mục tiêu, chỗ khác là nút trái
             case KeyEvent.VK_F2: case KeyEvent.VK_ESCAPE: return -7;
             case KeyEvent.VK_BACK_SPACE: case KeyEvent.VK_DELETE: return 8;
         }
         char c = e.getKeyChar();
-        return c >= 32 && c < 127 ? c : 0;
+        if (c >= 32 && c < 127) return c;
+        // bộ gõ hay bàn phím đổi chữ thành ký tự khác: lấy theo phím vừa bấm
+        int k = e.getKeyCode();
+        if (k >= KeyEvent.VK_A && k <= KeyEvent.VK_Z) return e.isShiftDown() ? k : k + 32;
+        return 0;
     }
 
     private boolean phim(KeyEvent e) {
@@ -256,6 +264,11 @@ public final class NgocRong {
             Integer cu = dangGiu.get(e.getKeyCode());
             int ma = cu != null ? cu : ma(e);
             if (ma == 0) return false;
+            // Caps Lock cũng ra chữ hoa, nên báo riêng Shift để đi bộ không thành lướt
+            if (cu == null && (ma >= 'a' && ma <= 'z' || ma >= 'A' && ma <= 'Z')) {
+                if (e.isShiftDown()) MobilePlatform.keyPressed(SHIFT);
+                else MobilePlatform.keyReleased(SHIFT);
+            }
             // giữ phím thì hệ điều hành lặp lại: game tự nhớ phím đang giữ, chỉ xoá chữ là cần lặp
             if (cu == null || ma == 8) MobilePlatform.keyPressed(ma);
             dangGiu.put(e.getKeyCode(), ma);

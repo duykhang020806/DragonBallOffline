@@ -125,7 +125,7 @@
 
 .field public x004:Z
 
-.field private x004:[I
+.field public x004:[I
 
 .field private x004:[[Ljava/lang/String;
 

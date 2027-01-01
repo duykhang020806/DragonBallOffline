@@ -7,17 +7,21 @@ import x.*;
 final class AutoKeys extends Page {
    /** Phím và việc, đúng như hiện trong game; gộp dòng cho vừa một màn. J, K, L ở AutoMap, M ở AutoMenu. */
    private static final String[][] TABLE = {
+      {"W A S D / mũi tên", "Đi, chọn mục trong menu"},
+      {"Shift + W A S D", "Lướt nhanh, không xuyên tường"},
+      {"Space / Enter", "Đánh, nói chuyện, đồng ý"},
+      {"Tab  /  1 - 9", "Đổi mục tiêu / Chiêu"},
+      {"R  /  B", "Ăn đậu / Mở hành trang"},
       {"J  K  L", "Qua map trái / giữa / phải"},
-      {"W  A  S  D", "Dịch chuyển lên / trái / xuống / phải"},
       {"T  /  Q", "Tàn sát mọi quái trong map / Tự đánh"},
       {"E  /  N", "Auto hồi sinh / Auto nhặt"},
       {"I  /  V", "Focus boss / Bay tới boss"},
-      {"F  /  C", "Bông tai / Capsule"},
-      {"G", "Giao dịch với người đang chọn"},
-      {"M  /  H", "Menu mod / Bảng phím này"}
+      {"F  /  C  /  G", "Bông tai / Capsule / Giao dịch"},
+      {"M  /  H  /  0", "Menu mod / Bảng phím này / Chat"},
+      {"Esc", "Đóng, quay lại"}
    };
-   /** Những chữ file này nhận. */
-   private static final String OWN = "wasdtqenivfcgh";
+   /** Những phím file này nhận (chữ W A S D tới đây là đã giữ Shift, xem AutoInput). */
+   private static final String OWN = "wasdtqenivfcghb\t";
 
    /** Một lần dịch chuyển đi xa nhất chừng này, dò từng bước nhỏ để không lọt qua tường. */
    private static final int DASH = 96;
@@ -33,7 +37,7 @@ final class AutoKeys extends Page {
    /** Luồng giao diện: chỉ ghi lại, nhịp game sau mới làm. True = đã nhận. */
    static boolean key(int k) {
       int c = k >= 'A' && k <= 'Z' ? k + 32 : k;
-      if (c < 'a' || c > 'z' || OWN.indexOf(c) < 0 || !AutoMenu.free()) {
+      if (OWN.indexOf(c) < 0 || !AutoMenu.free()) {
          return false;
       }
       wanted = c;
@@ -70,6 +74,8 @@ final class AutoKeys extends Page {
          case 'c': capsule(me); break;
          case 'g': trade(me); break;
          case 'h': help(); break;
+         case 'b': bag(); break;
+         case '\t': me.xmrf_V(); break; // như bấm nút đổi mục tiêu
          default:
       }
    }
@@ -229,6 +235,14 @@ final class AutoKeys extends Page {
          }
       }
       AutoMod.say(c.x004_String + " không giao dịch được");
+   }
+
+   /** Bảng chính của game, mở sẵn thẻ Hành trang. */
+   private static void bag() {
+      x9jw panel = xjcx.x3u4_x9jw;
+      panel.x004_aI[0] = 1;
+      panel.xt2k_V();
+      panel.xira_V();
    }
 
    // ---------------------------------------------------------------- màn xem bảng phím

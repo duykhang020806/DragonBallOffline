@@ -8703,6 +8703,16 @@
 .method public final keyPressed(I)V
     .registers 11
 
+    invoke-static/range {p1 .. p1}, Lmod/AutoInput;->press(I)I
+
+    move-result p1
+
+    if-nez p1, :cond_key
+
+    return-void
+
+    :cond_key
+
     invoke-static/range {p1 .. p1}, Lmod/AutoMenu;->key(I)Z
 
     move-result v0
@@ -9430,6 +9440,16 @@
 .method public final keyReleased(I)V
     .registers 9
 
+    invoke-static/range {p1 .. p1}, Lmod/AutoInput;->release(I)I
+
+    move-result p1
+
+    if-nez p1, :cond_key
+
+    return-void
+
+    :cond_key
+
     const/4 v0, 0x0
 
     sput v0, Lx/xjcx;->xt2k:I
@@ -9858,6 +9878,8 @@
 
 .method public final paint(Ljavax/microedition/lcdui/Graphics;)V
     .registers 17
+
+    invoke-static {}, Lmod/AutoInput;->frame()V
 
     sget-boolean v0, Lx/xjcx;->x43l:Z
 

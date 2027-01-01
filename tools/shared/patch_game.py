@@ -118,6 +118,11 @@ def mod_hooks():
     scene = "x004(Lx/xrin;)V"
     # Phím M và nút ở mép phải
     entry("x/xjcx", "keyPressed(I)V", "    invoke-static/range {p1 .. p1}, Lmod/AutoMenu;->key(I)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mod\n\n    return-void\n\n    :cond_mod\n", "AutoMenu;->key")
+    # Chơi bằng bàn phím: đổi phím trước mọi chỗ khác (móc chèn sau nên đứng đầu hàm), và biết lúc nào đang gõ chữ
+    for sig, name in (("keyPressed(I)V", "press"), ("keyReleased(I)V", "release")):
+        entry("x/xjcx", sig, "    invoke-static/range {p1 .. p1}, Lmod/AutoInput;->%s(I)I\n\n    move-result p1\n\n    if-nez p1, :cond_key\n\n    return-void\n\n    :cond_key\n" % name, "AutoInput;->" + name)
+    entry("x/xjcx", "paint(Ljavax/microedition/lcdui/Graphics;)V", "    invoke-static {}, Lmod/AutoInput;->frame()V\n", "AutoInput;->frame")
+    entry("x/xj8y", "x3u4(Lx/xrin;)V", "    invoke-static/range {p0 .. p0}, Lmod/AutoInput;->painted(Lx/xj8y;)V\n", "AutoInput;->painted")
     line = "    invoke-static {}, Lmod/AdminMenu;->handleFocusBossNativeTouch()V\n"
     swap("x/x1at", "x43l()V", line, line + "\n    invoke-static {}, Lmod/AutoMenu;->touch()V\n")
     # Vẽ: thông tin trên màn hình, ẩn item, chớp trắng, màu nền, hào quang

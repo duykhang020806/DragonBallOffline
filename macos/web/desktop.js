@@ -32,6 +32,43 @@
   function releaseAll() {
     for (const name of [...held]) key('keyup', name);
     held.clear();
+    for (const code of [...sent.keys()]) up(code);
+  }
+
+  // Phím chữ và Tab gửi thẳng cho game thay vì qua input.js
+  /** Mã riêng báo cho game biết Shift (mod.AutoInput): nhấn = đang giữ, nhả = không. */
+  const SHIFT = -200, TAB = 9;
+  const sent = new Map();   // e.code -> mã đã gửi
+  const typing = () => document.getElementById('box').style.display === 'flex';
+
+  /** Mã của phím chữ hoặc Tab, 0 nếu không phải. Bộ gõ đổi mất chữ thì lấy theo phím vừa bấm (e.code). */
+  function gameCode(e) {
+    if (e.code === 'Tab') return TAB;
+    if (!/^Key[A-Z]$/.test(e.code)) return 0;
+    if (/^[a-z]$/i.test(e.key)) return e.key.charCodeAt(0);
+    return (e.shiftKey ? e.code[3] : e.code[3].toLowerCase()).charCodeAt(0);
+  }
+
+  function down(e) {
+    const code = gameCode(e);
+    if (!code || !NRO.on) return false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    sys.wakeAudio();
+    if (e.repeat || sent.has(e.code)) return true;
+    // Caps Lock cũng ra chữ hoa, nên báo riêng Shift để đi bộ không thành lướt
+    if (code !== TAB) NRO.on(e.shiftKey ? NRO.EVENT.KEYDOWN : NRO.EVENT.KEYUP, SHIFT, 0, null);
+    sent.set(e.code, code);
+    NRO.on(NRO.EVENT.KEYDOWN, code, 0, null);
+    return true;
+  }
+
+  function up(name) {
+    const code = sent.get(name);
+    if (code === undefined) return false;
+    sent.delete(name);
+    NRO.on(NRO.EVENT.KEYUP, code, 0, null);
+    return true;
   }
 
   // Bắt trước input.js: phím tắt ⌘ và ⌃ là của app, không phải của game
@@ -45,9 +82,11 @@
       escape(e.repeat);
       return;
     }
+    if (!typing() && down(e)) return;
     held.add(e.key);
   }, true);
   window.addEventListener('keyup', (e) => {
+    if (up(e.code)) e.stopImmediatePropagation();
     held.delete(e.key);
     if (e.key === 'Meta') releaseAll();   // đang giữ ⌘ thì macOS không báo nhả các phím khác
   }, true);

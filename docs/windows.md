@@ -15,14 +15,14 @@ Tên người dùng Windows có dấu thì bộ cài chuyển sang `C:\Games\Dra
 | Phím | Việc |
 |---|---|
 | Chuột | Như chạm trên điện thoại |
-| Mũi tên | Di chuyển |
-| Enter | Nút giữa: đồng ý, đánh |
+| W A S D hoặc mũi tên | Đi, bay (giữ phím); trong menu, hội thoại, hành trang thì chọn mục, đổi thẻ |
+| Shift + W A S D | Lướt nhanh một đoạn, không xuyên tường |
+| Space hoặc Enter | Đánh, nói chuyện với NPC, đồng ý |
+| Tab | Đổi mục tiêu (ngoài map: nút trái) |
 | 1–9 | Ô kỹ năng |
-| 0 hoặc Ctrl+T | Mở khung chat |
-| F1/Tab, F2/Esc | Nút trái, nút phải |
+| R | Ăn đậu |
+| B | Mở hành trang |
 | J, K, L | Qua map trái, giữa, phải |
-| M | Menu mod |
-| W A S D | Dịch chuyển một đoạn, không xuyên tường |
 | T | Tàn sát mọi quái trong map |
 | Q | Tự đánh |
 | E | Auto hồi sinh |
@@ -32,10 +32,15 @@ Tên người dùng Windows có dấu thì bộ cài chuyển sang `C:\Games\Dra
 | F | Bông tai |
 | C | Capsule |
 | G | Giao dịch với người đang chọn |
+| M | Menu mod |
 | H | Xem bảng phím tắt |
+| 0 hoặc Ctrl+T | Mở khung chat |
+| F1, F2/Esc | Nút trái, nút phải |
 | F11 | Toàn màn hình |
 
-Phím chữ chỉ ăn lúc đang chơi trong map. Đang bật bộ gõ tiếng Việt thì W, AA, DD... bị đổi thành chữ có dấu, phím tắt không ăn: chuyển bộ gõ sang tiếng Anh.
+Đang ở ô gõ chữ (chat, tên nhân vật, ô tìm) thì các phím là chữ bình thường; ô tìm đang chọn thì đổi mục bằng mũi tên, đồng ý bằng Enter. Trong hành trang, chọn một món rồi bấm trái / phải để sang ngăn 1, 2, 3.
+
+Bộ gõ tiếng Việt như Unikey, EVKey, OpenKey đổi phím trước khi tới game: nếu W A S D không ăn thì chuyển bộ gõ sang tiếng Anh trong lúc chơi.
 
 Ô nhập chữ là ô gõ của Windows, hiện trên nền game: gõ tiếng Việt có dấu bằng bộ gõ quen dùng, Ctrl+C/Ctrl+V hoặc chuột phải để chép, dán. Enter là xong, Esc là huỷ.
 

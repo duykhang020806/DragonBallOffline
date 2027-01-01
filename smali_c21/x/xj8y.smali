@@ -903,6 +903,8 @@
 .method public final x3u4(Lx/xrin;)V
     .registers 25
 
+    invoke-static/range {p0 .. p0}, Lmod/AutoInput;->painted(Lx/xj8y;)V
+
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
