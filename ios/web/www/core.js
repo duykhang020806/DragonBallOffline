@@ -26,6 +26,23 @@ window.NRO = {
   sys.post = (message) => { if (sys.native) sys.native.postMessage(message); };
 
   NRO.log = (text) => sys.post({ op: 'log', s: String(text) });
+  NRO.clipHas = () => !!sys.native;
+  NRO.clipCopy = (s) => {
+    if (!sys.native) return false;
+    sys.post({ op: 'copy', v: s == null ? '' : String(s) });
+    return true;
+  };
+  NRO.clipPaste = () => {
+    if (!sys.native) return '';
+    try {
+      const x = new XMLHttpRequest();
+      x.open('GET', 'clip.txt?t=' + Date.now(), false);
+      x.send();
+      return x.status === 200 ? (x.responseText || '') : '';
+    } catch (e) {
+      return '';
+    }
+  };
   sys.fail = (text) => { errors.push(text); NRO.log(text); };
   window.addEventListener('error', (e) => sys.fail(e.message + ' ' + ((e.error && e.error.stack) || '')));
   window.addEventListener('unhandledrejection', (e) => sys.fail('promise ' + e.reason));

@@ -30,6 +30,15 @@ public final class Js {
    @JSBody(params = "s", script = "NRO.log(s);")
    public static native void log(String s);
 
+   @JSBody(script = "return NRO.clipHas();")
+   public static native boolean clipHas();
+
+   @JSBody(params = "s", script = "return NRO.clipCopy(s);")
+   public static native boolean clipCopy(String s);
+
+   @JSBody(script = "return NRO.clipPaste();")
+   public static native String clipPaste();
+
    @JSBody(script = "NRO.quit();")
    public static native void quit();
 

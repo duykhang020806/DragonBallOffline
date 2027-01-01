@@ -65,6 +65,10 @@ static void runNet(NSDictionary *b) {
     NSData *d;
     if ([f isEqualToString:@"saves.json"]) d = savesJson();
     else if ([f isEqualToString:@"ip.txt"]) d = [[NSString stringWithFormat:@"%s", netLocalIp()] dataUsingEncoding:4];
+    else if ([f isEqualToString:@"clip.txt"]) {
+        NSString *s = [[UIPasteboard generalPasteboard] string];
+        d = [(s ? s : @"") dataUsingEncoding:4];
+    }
     else d = [NSData dataWithContentsOfFile:[[[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"www"] stringByAppendingPathComponent:f] options:1 error:0];
     // Thêm loại file mới vào www/ thì khai ở đây: sai kiểu là WebKit bỏ qua cả file (.css mất hết giao diện)
     if ([x isEqualToString:@"html"]) type = @"text/html; charset=utf-8";
@@ -87,6 +91,11 @@ static void runNet(NSDictionary *b) {
     }
     if ([op isEqualToString:@"net"]) {
         runNet(b);
+        return;
+    }
+    if ([op isEqualToString:@"copy"]) {
+        NSString *v = [b objectForKey:@"v"];
+        [[UIPasteboard generalPasteboard] setString:(v ? v : @"")];
         return;
     }
     if (!isHex(k)) return;

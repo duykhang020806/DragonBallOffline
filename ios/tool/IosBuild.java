@@ -217,6 +217,9 @@ public class IosBuild {
                   case "java/lang/Runtime.freeMemory()J": rt("freeMemory", "(Ljava/lang/Runtime;)J"); return;
                   case "java/lang/Runtime.totalMemory()J": rt("totalMemory", "(Ljava/lang/Runtime;)J"); return;
                   case "java/lang/System.gc()V": rt("gc", de); return;
+                  case "mod/XAccess.clipHas()Z": rt("clipHas", de); return;
+                  case "mod/XAccess.clipCopy(Ljava/lang/String;)Z": rt("clipCopy", de); return;
+                  case "mod/XAccess.clipPaste()Ljava/lang/String;": rt("clipPaste", de); return;
                   default: super.visitMethodInsn(op, o, m, de, itf);
                }
             }

@@ -124,6 +124,11 @@ LATE @interface UIApplication : UIResponder
 - (NSUInteger)beginBackgroundTaskWithExpirationHandler:(void (^)(void))h;
 - (void)endBackgroundTask:(NSUInteger)t;
 @end
+LATE @interface UIPasteboard : NSObject
++ (UIPasteboard *)generalPasteboard;
+- (NSString *)string;
+- (void)setString:(NSString *)s;
+@end
 int UIApplicationMain(int argc, char **argv, NSString *principal, NSString *delegate);
 
 @protocol WKURLSchemeTask

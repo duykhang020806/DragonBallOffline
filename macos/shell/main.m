@@ -79,6 +79,9 @@ static void runNet(NSDictionary *body) {
         data = savesJson();
     } else if ([file isEqualToString:@"ip.txt"]) {
         data = [@(netLocalIp()) dataUsingEncoding:NSUTF8StringEncoding];
+    } else if ([file isEqualToString:@"clip.txt"]) {
+        NSString *text = [NSPasteboard.generalPasteboard stringForType:NSPasteboardTypeString] ?: @"";
+        data = [text dataUsingEncoding:NSUTF8StringEncoding];
     } else {
         NSString *path = [[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"www"] stringByAppendingPathComponent:file];
         data = [NSData dataWithContentsOfFile:path options:NSDataReadingMappedIfSafe error:nil];
@@ -107,6 +110,10 @@ static void runNet(NSDictionary *body) {
         [NSApp terminate:nil];
     } else if ([op isEqual:@"net"]) {
         runNet(body);
+    } else if ([op isEqual:@"copy"] && [body[@"v"] isKindOfClass:NSString.class]) {
+        NSPasteboard *pb = NSPasteboard.generalPasteboard;
+        [pb clearContents];
+        [pb setString:body[@"v"] forType:NSPasteboardTypeString];
     } else if (isHex(key)) {
         NSString *path = [saveDir() stringByAppendingPathComponent:[key stringByAppendingPathExtension:@"rms"]];
         if ([op isEqual:@"del"]) {

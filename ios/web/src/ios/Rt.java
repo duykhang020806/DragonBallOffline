@@ -75,4 +75,16 @@ public final class Rt {
 
    public static void gc() {
    }
+
+   public static boolean clipHas() {
+      return Js.clipHas();
+   }
+
+   public static boolean clipCopy(String s) {
+      return Js.clipCopy(s);
+   }
+
+   public static String clipPaste() {
+      return Js.clipPaste();
+   }
 }
