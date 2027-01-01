@@ -20,6 +20,10 @@ public final class AutoInput {
    private static boolean hasShift;
    private static int frame;
    private static int fieldFrame = -10;
+   /** Hộp hỏi vừa bật lên thì chờ chừng này mới nhận, kẻo đang bấm đánh mà thành Đồng ý. */
+   private static final long ASK_WAIT = 600L;
+   private static xvcv asked;
+   private static long askedAt;
 
    /** Mã game sẽ nhận thay cho k; 0 = bỏ qua. */
    public static int press(int k) {
@@ -93,7 +97,10 @@ public final class AutoInput {
    /** Nút giữa; hộp hỏi chỉ có hai nút (Đồng ý / Hủy) thì là nút trái, không thì phải bấm chuột. */
    private static int fire() {
       xvcv dialog = xjcx.x3u4_xvcv;
-      return dialog != null && dialog.xvkd_xav5 == null && dialog.x3u4_xav5 != null ? -6 : -5;
+      if (dialog == null || dialog.xvkd_xav5 != null || dialog.x3u4_xav5 == null) {
+         return -5;
+      }
+      return dialog == asked && System.currentTimeMillis() - askedAt >= ASK_WAIT ? -6 : 0;
    }
 
    private static boolean typing() {
@@ -104,6 +111,11 @@ public final class AutoInput {
    /** Đầu mỗi khung hình. */
    public static void frame() {
       frame++;
+      xvcv dialog = xjcx.x3u4_xvcv;
+      if (dialog != asked) {
+         asked = dialog;
+         askedAt = System.currentTimeMillis();
+      }
    }
 
    /** Mỗi khi một ô chữ của game được vẽ: ô đang được chọn thì các phím là chữ. */
