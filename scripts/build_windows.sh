@@ -11,6 +11,7 @@ WORK="$ROOT/build/windows"
 JAR="$ROOT/build/j2me/dist/NgocRongOffline.jar"
 APK=""
 OUT="$ROOT/build/NgocRongOffline-Windows.exe"
+PIXEL=""
 PYTHON="${PYTHON:-python3}"
 JRE_URL="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip"
 JRE_SHA=739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795
@@ -21,14 +22,13 @@ FJ_COMMIT=52b25f75824d247c23e352625be45157bfe87620 # source of release 1.53
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
-  [ $# -ge 2 ] || die "missing value for $1"
   case "$1" in
-    --jar) JAR="$2" ;;
-    --apk) APK="$2" ;;
-    --out) OUT="$2" ;;
+    --jar) [ $# -ge 2 ] || die "missing value for $1"; JAR="$2"; shift 2 ;;
+    --apk) [ $# -ge 2 ] || die "missing value for $1"; APK="$2"; shift 2 ;;
+    --out) [ $# -ge 2 ] || die "missing value for $1"; OUT="$2"; shift 2 ;;
+    --pixel) PIXEL="--pixel"; shift 1 ;;
     *) die "unknown option: $1" ;;
   esac
-  shift 2
 done
 
 [ -f "$JAR" ] || die "J2ME jar not found: $JAR. Download it from the Releases page or pass --jar <path>."
@@ -55,7 +55,7 @@ fi
 echo "[2/4] Compiling the window..."
 rm -rf "$WORK/src" "$WORK/cls" "$WORK/pack"
 mkdir -p "$WORK/src" "$WORK/cls" "$WORK/pack/app"
-"$PYTHON" "$ROOT/windows/tool/prepare.py" --jar "$JAR" --apk "$APK" --jre "$WORK/dl/jre.zip" --freej2me "$WORK/dl/freej2me.zip" \
+"$PYTHON" "$ROOT/windows/tool/prepare.py" --jar "$JAR" --apk "$APK" $PIXEL --jre "$WORK/dl/jre.zip" --freej2me "$WORK/dl/freej2me.zip" \
   --freej2me-src "$FJ/src" --src "$WORK/src" --cls "$WORK/cls" --pack "$WORK/pack"
 FJ_JAR="$WORK/pack/app/freej2me_plus.jar"
 find "$WORK/src" "$ROOT/windows/src/javax" -name '*.java' -print0 |

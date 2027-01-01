@@ -301,16 +301,19 @@ jobs:
           gh release download --repo "${{ github.repository }}" --pattern "*.apk" --dir build/base_apk \
             || gh release download --repo "$UPSTREAM_REPO" --pattern "*.apk" --dir build/base_apk
 
-      - name: Build the Windows installer
+      - name: Build the Windows installers (HD + Pixel)
         run: |
           APK="$(find build/base_apk -maxdepth 1 -name '*.apk' | head -n 1)"
-          PYTHON=/usr/bin/python3 bash scripts/build_windows.sh --apk "$APK"
-          sha256sum build/NgocRongOffline-Windows.exe
+          PYTHON=/usr/bin/python3 bash scripts/build_windows.sh --apk "$APK" --out build/NgocRongOffline-Windows_HD.exe
+          PYTHON=/usr/bin/python3 bash scripts/build_windows.sh --pixel --out build/NgocRongOffline-Windows_pixel.exe
+          sha256sum build/NgocRongOffline-Windows_HD.exe build/NgocRongOffline-Windows_pixel.exe
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: NgocRongOffline-Windows
-          path: build/NgocRongOffline-Windows.exe
+          path: |
+            build/NgocRongOffline-Windows_HD.exe
+            build/NgocRongOffline-Windows_pixel.exe
           compression-level: 0
           if-no-files-found: error
