@@ -1,4 +1,4 @@
-.class public final Lx/xnew;
+.class public final Lx/xnewi;
 .super Ljava/lang/Object;
 
 
@@ -2902,7 +2902,7 @@
 
     aput-object v1, v0, v2
 
-    sput-object v0, Lx/xnew;->x3u4:[[Ljava/lang/String;
+    sput-object v0, Lx/xnewi;->x3u4:[[Ljava/lang/String;
 
     return-void
 .end method
