@@ -8344,6 +8344,8 @@
 
     if-nez v1, :cond_3f0
 
+    invoke-static {v0}, Lmod/TruyNa;->killed(Lx/x9io;)V
+
     invoke-static {v0, v10, v8}, Lx/xeor;->x3u4(Lx/x9io;ZI)V
 
     :cond_3f0

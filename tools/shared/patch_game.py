@@ -180,6 +180,9 @@ def hooks():
     # Rơi đồ nhiều lần
     swap("x/x6uu", None, "invoke-static/range {v3 .. v8}, Lx/x6uu;->x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I", "invoke-static/range {v3 .. v8}, Lmod/GameMod;->drops(Lx/x9io;Lx/x7cd;ZZJ)[I")
     swap("x/x6uu", None, "invoke-static/range {v0 .. v5}, Lx/x6uu;->x3u4(Lx/x9io;Lx/x7cd;ZZJ)[I", "invoke-static/range {v0 .. v5}, Lmod/GameMod;->drops(Lx/x9io;Lx/x7cd;ZZJ)[I")
+    # Truy nã: người chơi vừa hạ một con quái (ngay trước chỗ game tính cho nhiệm vụ)
+    line = "    invoke-static {v0, v10, v8}, Lx/xeor;->x3u4(Lx/x9io;ZI)V\n"
+    swap("x/x6uu", None, line, "    invoke-static {v0}, Lmod/TruyNa;->killed(Lx/x9io;)V\n\n" + line)
     # Tỉ lệ đập đồ, pha lê hóa
     entry("x/xv9c", "x3u4(D)Z", "    invoke-static {p0, p1}, Lmod/GameMod;->luck(D)D\n\n    move-result-wide p0\n", "GameMod;->luck")
     # Đồ đã bỏ yêu cầu sức mạnh

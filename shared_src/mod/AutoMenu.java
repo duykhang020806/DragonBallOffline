@@ -52,6 +52,7 @@ public final class AutoMenu implements x5j3, CommandListener {
    static final int NEXT_MAP = 52;
    private static final int BOTS = 53;
    private static final int BOT = 54;
+   private static final int BOUNTY = 55;
    private static final String[] BOT_LEVEL = {"Tắt", "Vừa", "Khó"};
    private static final int ASK = 100;
    /** 1000 + k: bật tắt công tắc k. */
@@ -92,6 +93,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       add(v, "Tiện ích", TOOLS, null);
       add(v, "Chức năng", FEATURES, null);
       add(v, "Boss", BOSSES, null);
+      add(v, "Truy nã", BOUNTY, null);
       add(v, "Cài đặt", SETTINGS, null);
       show(v);
    }
@@ -230,6 +232,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       switch (cmd) {
          case BOSSES: bosses(); break;
          case AUTO: auto(); break;
+         case BOUNTY: BuffScr.alone(new TruyNaPage()); break;
          case TOOLS: tools(); break;
          case FEATURES: features(); break;
          case SETTINGS: AutoMod.settings(); break;

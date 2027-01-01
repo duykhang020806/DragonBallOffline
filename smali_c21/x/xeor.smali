@@ -5185,7 +5185,7 @@
     return p0
 .end method
 
-.method static xvkd(Lx/x7cd;I)Z
+.method public static xvkd(Lx/x7cd;I)Z
     .registers 9
 
     const/4 v0, 0x1
