@@ -59,6 +59,7 @@ public final class NgocRong {
     static final String TEN = "Ngọc Rồng Offline";
 
     private final int rong, cao; // khung hình trong game
+    private final boolean laPixel; // true nếu bản pixel (x1), false nếu bản HD (x3)
     final JFrame khung = new JFrame(TEN);
     final Man man = new Man();
     private final ONhap oNhap = new ONhap();
@@ -76,7 +77,9 @@ public final class NgocRong {
         System.setProperty("nro.ip", ipMayNay());
 
         Mobile.clearOldLog();
-        final int[] co = coGame();
+        final String jarPath = System.getProperty("nro.jar");
+        final boolean pixel = !coX3(jarPath);
+        final int[] co = coGame(pixel);
         Mobile.lcdWidth = co[0];
         Mobile.lcdHeight = co[1];
         Mobile.setPlatform(new MobilePlatform(co[0], co[1]), new Runnable() {
@@ -87,13 +90,13 @@ public final class NgocRong {
         try { javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName()); } catch (Exception e) { e.printStackTrace(); }
 
         EventQueue.invokeAndWait(new Runnable() {
-            public void run() { app = new NgocRong(co[0], co[1]); }
+            public void run() { app = new NgocRong(co[0], co[1], pixel); }
         });
         Mobile.getPlatform().setPainter(new Runnable() {
             public void run() { app.man.chup(); }
         });
-        if (!Mobile.getPlatform().load(new File(System.getProperty("nro.jar")).toURI().toString())) {
-            System.err.println("Khong mo duoc file game: " + System.getProperty("nro.jar"));
+        if (!Mobile.getPlatform().load(new File(jarPath).toURI().toString())) {
+            System.err.println("Khong mo duoc file game: " + jarPath);
             System.exit(1);
         }
         // màn hình có thể đổi giữa hai lần mở: không dùng cỡ đã lưu
@@ -108,15 +111,30 @@ public final class NgocRong {
         Mobile.getPlatform().runJar();
     }
 
+    /** Kiểm tra game.jar có gói ảnh HD (x3) hay là bản pixel (x1). */
+    private static boolean coX3(String jarPath) {
+        if (jarPath == null) return true;
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(jarPath)) {
+            return z.getEntry("x3/graphics.ready") != null;
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
     /**
-     * Game bật đồ hoạ HD khi khung từ 1280x720. Lấy theo tỉ lệ màn hình để toàn màn hình không có viền đen. Đặt cứng bằng -Dnro.co=1280x720.
+     * Cả bản Pixel (x1) và bản HD (x3) đều dùng cùng khung logic ~640x360:
+     * - Pixel (x1): khung nội bộ ~640x360, phóng to bằng nearest-neighbor cho sắc nét.
+     * - HD (x3): khung nội bộ ~1920x1080 (tức 640x360 × 3), vừa mắt không bị quá to.
+     * Đặt cứng bằng -Dnro.co=WxH.
      */
-    private static int[] coGame() {
+    private static int[] coGame(boolean pixel) {
         String dat = System.getProperty("nro.co");
         if (dat != null) return new int[] {Integer.parseInt(dat.split("x")[0]), Integer.parseInt(dat.split("x")[1])};
         Dimension m = Toolkit.getDefaultToolkit().getScreenSize();
         double tiLe = Math.min(2.2, Math.max(1.3, m.getWidth() / m.getHeight()));
-        int h = (int) Math.ceil(Math.max(720, 1280 / tiLe) / 8) * 8;
+        int baseH = pixel ? 360 : 1080;
+        int minW = pixel ? 640 : 1920;
+        int h = (int) Math.ceil(Math.max(baseH, minW / tiLe) / 8) * 8;
         return new int[] {(int) Math.ceil(tiLe * h / 8) * 8, h};
     }
 
@@ -139,9 +157,10 @@ public final class NgocRong {
         return "";
     }
 
-    private NgocRong(int rong, int cao) {
+    private NgocRong(int rong, int cao, boolean laPixel) {
         this.rong = rong;
         this.cao = cao;
+        this.laPixel = laPixel;
         khung.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         khung.getContentPane().setBackground(Color.BLACK);
         khung.getContentPane().add(man, BorderLayout.CENTER);
@@ -152,8 +171,10 @@ public final class NgocRong {
         if (hinhNho != null) khung.setIconImage(new javax.swing.ImageIcon(hinhNho).getImage());
 
         Rectangle cho = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
-        double s = Math.min(1, Math.min(cho.width * 0.92 / rong, (cho.height - 60) * 0.95 / cao));
-        man.setPreferredSize(new Dimension((int) (rong * s), (int) (cao * s)));
+        // Mở cửa sổ mặc định khoảng 1280x720 (theo tỉ lệ khung) cho cả bản Pixel và HD
+        double s = Math.min(1280.0 / rong, 720.0 / cao);
+        s = Math.min(s, Math.min(cho.width * 0.92 / rong, (cho.height - 60) * 0.95 / cao));
+        man.setPreferredSize(new Dimension((int) Math.round(rong * s), (int) Math.round(cao * s)));
         khung.pack();
         khung.setMinimumSize(new Dimension(480, 320));
         khung.setLocationRelativeTo(null);
@@ -324,7 +345,8 @@ public final class NgocRong {
                 if (moi < 0) return;
                 dangVe = moi;
             }
-            ((Graphics2D) g).setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            ((Graphics2D) g).setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                    laPixel ? RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR : RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             g.drawImage(hinh[dangVe], x, y, w, h, null);
             if (oNhap.isVisible()) { // đang gõ chữ: game vẫn hiện phía sau, chỉ tối đi một chút
                 g.setColor(new Color(0, 0, 0, 70));
