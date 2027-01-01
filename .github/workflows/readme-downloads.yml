@@ -1,0 +1,36 @@
+name: Update README download table
+
+# Ra bản mới (hoặc sửa, xoá bản cũ) thì bảng tải trong README tự đổi link theo
+on:
+  release:
+    types: [published, released, prereleased, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: readme-downloads
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Rewrite the table
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASES_REPO: ${{ github.repository }}
+        run: python3 scripts/update_readme.py
+
+      - name: Commit if it changed
+        run: |
+          set -euo pipefail
+          git diff --quiet -- README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "README: cập nhật bảng tải theo bản phát hành mới" -- README.md
+          git push
