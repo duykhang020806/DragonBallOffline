@@ -44217,6 +44217,10 @@
 
     if-ne v0, v1, :cond_not_xinbato
 
+    iget-boolean v1, p1, Lx/xzs3;->xt2k:Z
+
+    if-nez v1, :cond_not_xinbato
+
     invoke-static {p0, p2, p3, p4}, Lmod/BossSafe;->tickXinbato(Lx/xyhq;Lx/xyhq;J)V
 
     goto :cond_after_aura
@@ -44374,6 +44378,10 @@
     const/16 v2, -0x4f
 
     if-ne v0, v2, :cond_not_xinbato_atk
+
+    iget-boolean v2, p1, Lx/xzs3;->xt2k:Z
+
+    if-nez v2, :cond_not_xinbato_atk
 
     return-void
 
@@ -51842,6 +51850,10 @@
     const/16 v11, -0x4f
 
     if-ne v10, v11, :cond_not_xinbato_pk
+
+    iget-boolean v10, p0, Lx/xzs3;->xt2k:Z
+
+    if-nez v10, :cond_not_xinbato_pk
 
     const/4 v12, 0x0
 
@@ -75961,6 +75973,10 @@
     const/16 v3, -0x4f
 
     if-ne v2, v3, :cond_not_xinbato_target
+
+    iget-boolean v2, v0, Lx/xzs3;->xt2k:Z
+
+    if-nez v2, :cond_not_xinbato_target
 
     return v1
 
