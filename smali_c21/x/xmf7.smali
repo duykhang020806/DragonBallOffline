@@ -405,96 +405,6 @@
     :goto_41
     if-lt v3, v0, :cond_46
 
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, "loadSlot failed slot="
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, " lens="
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const/4 v4, 0x0
-
-    aget-object v4, v2, v4
-
-    if-eqz v4, :cond_l0
-
-    array-length v4, v4
-
-    goto :goto_l0_ok
-
-    :cond_l0
-    const/4 v4, -0x1
-
-    :goto_l0_ok
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, ","
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const/4 v4, 0x1
-
-    aget-object v4, v2, v4
-
-    if-eqz v4, :cond_l1
-
-    array-length v4, v4
-
-    goto :goto_l1_ok
-
-    :cond_l1
-    const/4 v4, -0x1
-
-    :goto_l1_ok
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, ","
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const/4 v4, 0x2
-
-    aget-object v4, v2, v4
-
-    if-eqz v4, :cond_l2
-
-    array-length v4, v4
-
-    goto :goto_l2_ok
-
-    :cond_l2
-    const/4 v4, -0x1
-
-    :goto_l2_ok
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "NRO_SAVE"
-
-    invoke-static {v4, v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
     return-object v1
 
     :cond_46
@@ -2250,31 +2160,6 @@
     :cond_549
     iput-byte v2, v6, Lx/x7cd;->xvkd:B
 
-    invoke-virtual {v0}, Ljava/io/DataInputStream;->available()I
-
-    move-result v0
-
-    if-eqz v0, :cond_55a
-
-    const-string v2, "NRO_SAVE"
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, "trailing bytes="
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    :cond_55a
     iget v0, v6, Lx/x7cd;->x9io:I
 
     iput v0, v6, Lx/x7cd;->x99k:I
