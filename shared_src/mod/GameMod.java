@@ -93,6 +93,7 @@ public final class GameMod {
 
    public static void tick() {
       try {
+         BotCrowd.off();
          x7cd p = x15f.x3u4_x15f().x3u4_x7cd;
          if (p != null) {
             BuffScr.popup();

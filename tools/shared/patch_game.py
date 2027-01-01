@@ -138,6 +138,27 @@ def mod_hooks():
     swap("x/x41b", "xvkd()V", "    :cond_38\n    return-void\n", "    :cond_38\n    invoke-static {p0}, Lmod/SaveClip;->touch(Lx/x41b;)V\n\n    return-void\n")
 
 
+def crowd_hooks():
+    """Mức đông của bot nền: mod.BotCrowd. Danh sách bot và các mảng đi song song phải nới cùng nhau."""
+    bot = "x/xle6"
+    init = "<clinit>()V"
+    swap(bot, init, "    new-array v6, v13, [Lx/x6we;\n", "    const/16 v6, 0x28\n\n    new-array v6, v6, [Lx/x6we;\n")
+    for t in ("xjx9", "xnbu", "xxj6"):
+        swap(bot, init, "    new-array v12, v3, [Lx/%s;\n" % t, "    const/16 v12, 0x30\n\n    new-array v12, v12, [Lx/%s;\n" % t)
+    cap = "    invoke-static {}, Lmod/BotCrowd;->cap()I\n\n    move-result %s\n"
+    size = "    sget-object {0}, Lx/xle6;->x3u4:[Lx/x6we;\n\n    array-length {0}, {0}\n"
+    swap(bot, "x9xs()Z", "    const/16 v1, 0x10\n", cap % "v1")
+    swap(bot, "x9xs()Z", size.format("v2"), cap % "v2")
+    swap(bot, "x9xs(Lx/x6we;)Z", size.format("v1"), cap % "v1")
+    for call, mod in (("xyhq(J)I", "farm"), ("x004(J)I", "npc")):
+        line = "    invoke-static {p3, p4}, Lx/xle6;->%s\n\n    move-result v2\n" % call
+        swap(bot, None, line, line + "\n    invoke-static {v2}, Lmod/BotCrowd;->%s(I)I\n\n    move-result v2\n" % mod)
+    # Tắt: không sinh, không dựng lại bot đánh quái (xziu), đứng chơi (xbik), đi ngang (x4ks)
+    for sig in ("xvkd(Lx/xziu;ILx/x542;J)V", "xyhq(Lx/xbik;ILx/x542;J)V", "x004(Lx/xbik;ILx/x542;J)V",
+                "xyhq(Lx/x4ks;ILx/x542;J)V", "x004(Lx/x4ks;ILx/x542;J)V"):
+        entry(bot, sig, "    invoke-static {}, Lmod/BotCrowd;->off()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_crowd\n\n    return-void\n\n    :cond_crowd\n", "BotCrowd;->off")
+
+
 def bot_hooks():
     """Người chơi ảo: mod.BotWorld chọn bot là ai, mod.BotMind lo nhịp tay."""
     bot = "x/xle6"
@@ -203,6 +224,7 @@ open_members()
 hooks()
 mod_hooks()
 bot_hooks()
+crowd_hooks()
 for cls in sorted(changed):
     with open(os.path.join(root, cls + ".smali"), "w", encoding="utf-8", newline="") as f:
         f.write(files[cls].replace("\n", "\r\n") if cls in crlf else files[cls])

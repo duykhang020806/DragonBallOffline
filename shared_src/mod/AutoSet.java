@@ -82,8 +82,10 @@ final class AutoSet {
    static final int RUN = 14;
    /** Bot như người: 0 = tắt, 1 = vừa, 2 = khó. */
    static final int BOTS = 15;
+   /** Mức đông của bot nền, xem BotCrowd. */
+   static final int CROWD = 16;
 
-   static final long[] num = {6000L, 521L, 99L, 1000L, 1000L, 1000L, 1000L, 1L, 149000000L, 7L, 200000000L, 1L, 20L, -1L, 0L, 1L};
+   static final long[] num = {6000L, 521L, 99L, 1000L, 1000L, 1000L, 1000L, 1L, 149000000L, 7L, 200000000L, 1L, 20L, -1L, 0L, 1L, 1L};
 
    // Chữ
    static final int CHAT_TEXT = 0;
