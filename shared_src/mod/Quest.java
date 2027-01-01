@@ -65,6 +65,7 @@ final class Quest {
       }
       if (xm4j.x3u4_xzs3(p) != null) {
          BuffScr.shut();
+         TruyNa.flew();
          xm4j.xz82_Z();
          return;
       }

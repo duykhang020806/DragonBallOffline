@@ -19,18 +19,44 @@ import x.*;
  */
 public final class TruyNa {
    static final int HUNT = 0;
+   static final int ELITE = 1;
+   static final int DELIVERY = 2;
+   static final int NO_BEAN = 3;
+   static final int SURVIVE = 4;
+   static final int BOSS = 5;
 
-   static final String[] KIND = {"Săn có giờ"};
+   static final String[] KIND = {"Săn có giờ", "Truy tinh anh", "Giao hàng cấm bay", "Không ăn đậu", "Sống sót", "Hạ boss có giờ"};
    /** Số việc phải xong mới mở kiểu này. */
-   private static final int[] UNLOCK = {0};
+   private static final int[] UNLOCK = {0, 3, 6, 10, 15, 20};
    /** Bậc thấp nhất được chào kiểu này. */
-   private static final int[] MIN_TIER = {1};
+   private static final int[] MIN_TIER = {1, 2, 1, 2, 1, 4};
    /** Thưởng nhân theo kiểu việc, phần trăm. */
-   private static final int[] KIND_PAY = {100};
+   private static final int[] KIND_PAY = {100, 150, 120, 160, 180, 250};
    static final int OFFERS = 3;
 
    /** Sức mạnh bắt đầu của bậc 1 đến 8. */
    private static final long[] TIER_POWER = {0L, 40000L, 340000L, 1500000L, 150000000L, 5000000000L, 40000000000L, 100000000000L};
+   /** Map theo bậc, để chọn chỗ truy tinh anh. */
+   private static final int[][] TIER_MAPS = {
+      {1, 2, 8, 9, 15, 16}, {3, 4, 11, 12, 17, 18}, {5, 13, 20, 27, 28, 29, 31, 32, 33, 35, 36, 37},
+      {6, 10, 19, 30, 34, 38, 68, 69, 70, 71, 72}, {63, 64, 65, 66, 67, 73, 92}, {74, 75, 76, 77, 81, 82, 93, 94},
+      {79, 80, 83, 96, 97, 98, 99, 100}, {105, 106, 107, 108, 109, 110, 156, 157, 158, 159, 160, 161, 162, 163}
+   };
+   private static final int[][] SURVIVE_MAPS = {{3, 11, 17}, {27, 31, 35}, {30, 34, 38}, {64, 65}, {75, 77}, {79, 80}, {107, 108}, {159, 162}};
+   private static final int[] SURVIVE_SECS = {120, 120, 150, 150, 180, 180, 210, 240};
+   /** Người nhận hàng: {map, x, y}. */
+   private static final int[][] TARGETS = {
+      {5, 1068, 408}, {13, 732, 384}, {20, 996, 360}, {19, 1140, 360}, {0, 228, 432}, {7, 300, 432}, {14, 396, 408}, {24, 516, 336}, {25, 348, 336}
+   };
+   private static final String[] TARGET_NAMES = {"Quy Lão Kame", "Trưởng lão Guru", "Vua Vegeta", "Cui", "Bunma", "Dende", "Appule", "Dr. Brief", "Cargo"};
+   private static final int ELITE_SECS = 420;
+   private static final int DELIVERY_SECS = 240;
+   private static final int BOSS_SECS = 180;
+   /** Boss ít máu hơn mức này (Pi láp, Mai, Su 100 máu...) thì không đáng thưởng. */
+   private static final long BOSS_MIN_HP = 50000L;
+   /** Sống sót: thời gian tìm đến map. */
+   private static final int TRAVEL_SECS = 420;
+   private static final int NEAR = 80;
    /** Việc săn theo bậc: {map, loại quái, số con, giây}. */
    private static final int[][][] HUNTS = {
       {{1, 1, 20, 240}, {8, 2, 20, 240}, {15, 3, 20, 240}, {2, 4, 20, 240}},
@@ -73,6 +99,15 @@ public final class TruyNa {
       int need;
       int have;
       int secs;
+      /** Giao hàng: chỗ người nhận. */
+      int x;
+      int y;
+      /** Số của boss trên bảng boss. */
+      int boss = -1;
+      /** Tên người nhận hoặc tên boss. */
+      String name = "";
+      /** Sống sót: đã đến nơi. Truy tinh anh: đã gặp nó. */
+      boolean seen;
       /** Giờ thật phải xong, tính cả lúc tắt game. */
       long until;
 
@@ -85,6 +120,11 @@ public final class TruyNa {
          d.writeInt(this.have);
          d.writeInt(this.secs);
          d.writeLong(this.until);
+         d.writeInt(this.x);
+         d.writeInt(this.y);
+         d.writeInt(this.boss);
+         d.writeUTF(this.name);
+         d.writeBoolean(this.seen);
       }
 
       static Job read(DataInputStream d) throws IOException {
@@ -97,6 +137,11 @@ public final class TruyNa {
          j.have = d.readInt();
          j.secs = d.readInt();
          j.until = d.readLong();
+         j.x = d.readInt();
+         j.y = d.readInt();
+         j.boss = d.readInt();
+         j.name = d.readUTF();
+         j.seen = d.readBoolean();
          return j;
       }
    }
@@ -113,7 +158,7 @@ public final class TruyNa {
    private static final int VERSION = 1;
    /** "ô/tên" -> Record. */
    private static final Hashtable records = new Hashtable();
-   private static final Random random = new Random();
+   static final Random random = new Random();
    private static boolean loaded;
 
    /** Nhân vật đang chơi; null khi chưa vào game. */
@@ -126,6 +171,14 @@ public final class TruyNa {
    private static volatile String[] banner;
    private static long bannerUntil;
    private static volatile String status;
+
+   /** Người chơi vừa dịch chuyển bằng menu mod. */
+   private static volatile boolean flown;
+   /** Lúc người chơi rời map phải ở lại. */
+   private static long leftAt;
+   private static long engagedAt;
+   private static long bossAt;
+   private static int beans = -1;
 
    // ---------------------------------------------------------------- lưu
 
@@ -238,15 +291,40 @@ public final class TruyNa {
       owner = key;
       banner = null;
       status = null;
-      if (r == null) {
-         // Chưa ghi gì cho tới khi người chơi mở bảng
-         r = new Record();
-      } else if (r.job != null && System.currentTimeMillis() >= r.job.until) {
-         now = r;
-         fail(r, "Hết giờ trong lúc vắng mặt");
+      reset();
+      TinhAnh.drop();
+      // Chưa ghi gì cho tới khi người chơi mở bảng
+      now = r != null ? r : new Record();
+      Job j = now.job;
+      if (j == null) {
          return;
       }
-      now = r;
+      if (j.kind == SURVIVE && j.seen) {
+         fail(now, "Thoát ra giữa lúc đang sống sót");
+      } else if (System.currentTimeMillis() >= j.until) {
+         fail(now, "Hết giờ trong lúc vắng mặt");
+      } else {
+         j.seen = false;
+         if (j.kind == BOSS) {
+            BossRow b = boss(j.boss);
+            if (b == null || !b.alive) {
+               fail(now, "Boss không còn ở đó");
+            }
+         }
+      }
+   }
+
+   private static void reset() {
+      flown = false;
+      leftAt = 0L;
+      engagedAt = 0L;
+      bossAt = 0L;
+      beans = -1;
+   }
+
+   /** Menu mod vừa đưa người chơi đi nơi khác (gọi từ luồng giao diện, nhịp sau mới xử lý). */
+   static void flew() {
+      flown = true;
    }
 
    /** Ghi nhân vật đang chơi vào kho. */
@@ -260,6 +338,7 @@ public final class TruyNa {
    /** GameMod.tick gọi. */
    static void tick(x7cd p) {
       if (guest() || p.x3u4_String == null || p.x3u4_String.length() == 0) {
+         TinhAnh.drop();
          now = null;
          status = null;
          return;
@@ -269,13 +348,14 @@ public final class TruyNa {
       Record r = now;
       Job j = r.job;
       long time = System.currentTimeMillis();
-      if (j != null) {
-         if (j.have >= j.need) {
-            win(p, r);
-         } else if (time >= j.until) {
-            fail(r, "Hết giờ");
+      // Đang nạp map thì danh sách quái và vị trí chưa đúng
+      if (!x6uu.xvkd_Z()) {
+         elite(r, time);
+         if (r.job != null) {
+            check(p, r, time);
          }
       }
+      flown = false;
       status = r.job == null ? null : line(r.job, time);
       if (dirty && time - savedAt > 1000L) {
          save();
@@ -287,7 +367,8 @@ public final class TruyNa {
       try {
          Record r = now;
          Job j = r == null || guest() ? null : r.job;
-         if (j != null && j.kind == HUNT && mob.x7ug_I == j.mob && x2qg.xz82_I == j.map && j.have < j.need) {
+         TinhAnh.killed(mob);
+         if (j != null && (j.kind == HUNT || j.kind == NO_BEAN) && mob.x7ug_I == j.mob && x2qg.xz82_I == j.map && j.have < j.need) {
             j.have++;
             dirty = true;
          }
@@ -296,10 +377,168 @@ public final class TruyNa {
       }
    }
 
+   // ---------------------------------------------------------------- theo dõi việc đang làm
+
+   private static void elite(Record r, long time) {
+      Job j = r.job;
+      boolean wanted = j != null && j.kind == ELITE && j.map == x2qg.xz82_I;
+      if (TinhAnh.check(time) == 1 && wanted) {
+         j.have = 1;
+      }
+      if (wanted && j.have == 0 && !TinhAnh.active() && TinhAnh.spawn(j.tier)) {
+         show(new String[]{"Tinh anh " + TinhAnh.name + " ở ngay đây!"}, 4000);
+         j.seen = true;
+         keep();
+      }
+   }
+
+   private static void check(x7cd p, Record r, long time) {
+      Job j = r.job;
+      int map = x2qg.xz82_I;
+      xyhq me = xyhq.x3u4_xyhq();
+      if (me == null) {
+         return;
+      }
+      switch (j.kind) {
+         case ELITE:
+            if (j.have == 0 && j.seen && away(j, map, time, 60000L)) {
+               fail(r, "Rời chỗ tinh anh quá 60 giây");
+               return;
+            }
+            break;
+         case DELIVERY:
+            if (flown) {
+               fail(r, "Đã dùng dịch chuyển");
+               return;
+            }
+            if (map == j.map && Math.abs(me.xvkd_I - j.x) <= NEAR && Math.abs(me.xyhq_I - j.y) <= NEAR) {
+               j.have = 1;
+            }
+            break;
+         case NO_BEAN:
+            int n = beans(p);
+            if (beans >= 0 && n < beans) {
+               fail(r, "Đậu trong hành trang bị giảm");
+               return;
+            }
+            beans = n;
+            break;
+         case SURVIVE:
+            if (!j.seen) {
+               if (map == j.map && me.xyhq_J > 0L) {
+                  j.seen = true;
+                  j.until = time + j.secs * 1000L;
+                  keep();
+                  show(new String[]{"Bắt đầu: sống sót " + clock(j.secs * 1000L)}, 4000);
+               } else if (time >= j.until) {
+                  fail(r, "Không kịp đến nơi");
+               }
+               return;
+            }
+            if (me.xyhq_J <= 0L) {
+               fail(r, "Đã bị hạ");
+               return;
+            }
+            if (away(j, map, time, 5000L)) {
+               fail(r, "Rời map quá 5 giây");
+               return;
+            }
+            if (map == j.map && time >= j.until) {
+               j.have = 1;
+               break;
+            }
+            return;
+         case BOSS:
+            if (!hunting(r, me, map, time)) {
+               return;
+            }
+            break;
+         default:
+      }
+      if (j.have >= j.need) {
+         win(p, r);
+      } else if (time >= j.until) {
+         fail(r, "Hết giờ");
+      } else if (dirty && time - savedAt > 1000L) {
+         save();
+      }
+   }
+
+   /** Rời map của việc quá lâu. */
+   private static boolean away(Job j, int map, long time, long limit) {
+      if (map == j.map) {
+         leftAt = 0L;
+         return false;
+      }
+      if (leftAt == 0L) {
+         leftAt = time;
+      }
+      return time - leftAt > limit;
+   }
+
+   /** false = việc đã kết thúc vì boss bị người khác hạ. */
+   private static boolean hunting(Record r, xyhq me, int map, long time) {
+      Job j = r.job;
+      // Người chơi đang nhắm đúng boss thì ghi lại giờ
+      xyhq f = me.x3u4_xyhq;
+      if (map == j.map && me.xyhq_J > 0L && AutoHunt.isBoss(me, f) && same(f.x004_String, j.name)) {
+         engagedAt = time;
+      }
+      if (time - bossAt < 500L) {
+         return true;
+      }
+      bossAt = time;
+      BossRow b = boss(j.boss);
+      if (b != null && b.alive) {
+         j.map = b.mapId;
+         return true;
+      }
+      if (map == j.map && time - engagedAt <= 8000L) {
+         j.have = 1;
+         return true;
+      }
+      fail(r, "Boss bị người khác hạ");
+      return false;
+   }
+
+   private static boolean same(String a, String b) {
+      return a != null && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+   }
+
+   private static BossRow boss(int id) {
+      if (Host.it == null) {
+         return null;
+      }
+      for (int g = Host.WORLD; g >= Host.ALL_MINI; g--) {
+         Vector v = Host.it.bosses(g);
+         for (int i = 0; v != null && i < v.size(); i++) {
+            BossRow b = (BossRow)v.elementAt(i);
+            if (b.id == id) {
+               return b;
+            }
+         }
+      }
+      return null;
+   }
+
+   /** Số đậu thần trong hành trang. */
+   private static int beans(x7cd p) {
+      int n = 0;
+      for (int i = 0; i < p.x004_axe73.length; i++) {
+         xe73 it = p.x004_axe73[i];
+         if (it != null && !it.x3u4_Z() && xbmw.x3u4_I(it.x3u4_I) >= 0) {
+            n += it.xvkd_I;
+         }
+      }
+      return n;
+   }
+
    // ---------------------------------------------------------------- thắng, thua
 
    private static void finish(Record r) {
       r.job = null;
+      reset();
+      TinhAnh.drop();
       r.offers.removeAllElements();
       status = null;
    }
@@ -419,24 +658,91 @@ public final class TruyNa {
    }
 
    private static boolean doable(x7cd p, Job j) {
+      if (j.kind == BOSS) {
+         BossRow b = boss(j.boss);
+         return b != null && b.alive;
+      }
+      if (j.kind == DELIVERY && (j.map == x2qg.xz82_I || planet(j.map) == planet(x2qg.xz82_I))) {
+         return false;
+      }
       return xeor.xvkd_Z(p, j.map);
+   }
+
+   private static int planet(int map) {
+      String[] m = xk3w.x3u4_aString(map);
+      return m == null || m.length <= 6 ? -1 : AdminBuff.parse(m[6], -1);
    }
 
    private static Job make(x7cd p, int kind, int tier, Vector taken) {
       Vector pick = new Vector();
-      // Bậc không còn map nào đã mở thì lấy bậc dưới
-      for (int b = tier; b >= 1 && pick.size() == 0; b--) {
-         for (int i = 0; i < HUNTS[b - 1].length; i++) {
-            int[] h = HUNTS[b - 1][i];
-            Job j = new Job();
-            j.map = h[0];
-            j.mob = h[1];
-            j.need = h[2];
-            j.secs = h[3];
+      if (kind == BOSS) {
+         bosses(p, tier, taken, pick);
+      } else if (kind == DELIVERY) {
+         for (int i = 0; i < TARGETS.length; i++) {
+            Job j = single(TARGETS[i][0], DELIVERY_SECS);
+            j.x = TARGETS[i][1];
+            j.y = TARGETS[i][2];
+            j.name = TARGET_NAMES[i];
             add(p, j, kind, tier, taken, pick);
          }
       }
+      // Bậc không còn map nào đã mở thì lấy bậc dưới
+      for (int b = tier; kind != BOSS && kind != DELIVERY && b >= 1 && pick.size() == 0; b--) {
+         if (kind == HUNT || kind == NO_BEAN) {
+            for (int i = 0; i < HUNTS[b - 1].length; i++) {
+               int[] h = HUNTS[b - 1][i];
+               Job j = new Job();
+               j.map = h[0];
+               j.mob = h[1];
+               // Không ăn đậu: hạ nhiều hơn một nửa
+               j.need = kind == NO_BEAN ? (h[2] * 3 + 1) / 2 : h[2];
+               j.secs = h[3];
+               add(p, j, kind, tier, taken, pick);
+            }
+         } else {
+            int[] maps = kind == ELITE ? TIER_MAPS[b - 1] : SURVIVE_MAPS[b - 1];
+            for (int i = 0; i < maps.length; i++) {
+               if (kind != ELITE || TinhAnh.allowed(maps[i])) {
+                  add(p, single(maps[i], kind == ELITE ? ELITE_SECS : SURVIVE_SECS[tier - 1]), kind, tier, taken, pick);
+               }
+            }
+         }
+      }
       return pick.size() == 0 ? null : (Job)pick.elementAt(random.nextInt(pick.size()));
+   }
+
+   /** Việc không đếm số con. */
+   private static Job single(int map, int secs) {
+      Job j = new Job();
+      j.map = map;
+      j.need = 1;
+      j.secs = secs;
+      return j;
+   }
+
+   /** Ba boss đang sống ít máu nhất (từ mức tối thiểu trở lên) ở map đã mở. */
+   private static void bosses(x7cd p, int tier, Vector taken, Vector pick) {
+      Vector rows = new Vector();
+      for (int g = Host.WORLD; Host.it != null && g >= Host.ALL_MINI; g--) {
+         Vector v = Host.it.bosses(g);
+         for (int i = 0; v != null && i < v.size(); i++) {
+            BossRow b = (BossRow)v.elementAt(i);
+            if (b.alive && b.mapId >= 0 && b.max >= BOSS_MIN_HP && xeor.xvkd_Z(p, b.mapId)) {
+               int at = 0;
+               while (at < rows.size() && ((BossRow)rows.elementAt(at)).max <= b.max) {
+                  at++;
+               }
+               rows.insertElementAt(b, at);
+            }
+         }
+      }
+      for (int i = 0; i < rows.size() && i < 3; i++) {
+         BossRow b = (BossRow)rows.elementAt(i);
+         Job j = single(b.mapId, BOSS_SECS);
+         j.boss = b.id;
+         j.name = b.name;
+         add(p, j, BOSS, tier, taken, pick);
+      }
    }
 
    private static void add(x7cd p, Job j, int kind, int tier, Vector taken, Vector pick) {
@@ -447,7 +753,7 @@ public final class TruyNa {
       }
       for (int i = 0; i < taken.size(); i++) {
          Job o = (Job)taken.elementAt(i);
-         if (o.kind == j.kind && o.map == j.map && o.mob == j.mob) {
+         if (o.kind == j.kind && o.map == j.map && o.mob == j.mob && o.boss == j.boss) {
             return;
          }
       }
@@ -460,7 +766,9 @@ public final class TruyNa {
          return;
       }
       j.have = 0;
-      j.until = System.currentTimeMillis() + j.secs * 1000L;
+      j.seen = false;
+      j.until = System.currentTimeMillis() + (j.kind == SURVIVE ? TRAVEL_SECS : j.secs) * 1000L;
+      reset();
       r.job = j;
       r.offers.removeAllElements();
       keep();
@@ -509,17 +817,47 @@ public final class TruyNa {
       return "quái " + id;
    }
 
-   static String title(Job j) {
-      return KIND[j.kind] + ": " + j.need + " " + mobName(j.mob);
+   private static String planetName(int map) {
+      int t = planet(map);
+      return t == 0 ? "Trái Đất" : t == 1 ? "Namếc" : t == 2 ? "Xayda" : "nơi khác";
    }
 
+   static String title(Job j) {
+      String s = KIND[j.kind] + ": ";
+      switch (j.kind) {
+         case ELITE: return s + "ở " + planetName(j.map);
+         case DELIVERY: return s + j.name;
+         case SURVIVE: return s + AutoPaint.mapName(j.map);
+         case BOSS: return s + j.name;
+         default: return s + j.need + " " + mobName(j.mob);
+      }
+   }
+
+   /** Việc phải làm và lúc nào thì thua, mỗi ý một dòng ngắn. */
    static String detail(Job j) {
-      return AutoPaint.mapName(j.map) + " - " + clock(j.secs * 1000L) + ". Thua khi hết giờ";
+      String t = clock(j.secs * 1000L);
+      switch (j.kind) {
+         case ELITE: return "Tìm trong " + t + ". Thấy rồi đừng rời map quá 60s";
+         case DELIVERY: return AutoPaint.mapName(j.map) + " trong " + t + ". Cấm dịch chuyển";
+         case NO_BEAN: return AutoPaint.mapName(j.map) + " - " + t + ". Không ăn đậu";
+         case SURVIVE: return "Trụ " + t + ". Bị hạ hoặc rời 5s là thua";
+         case BOSS: return "Hạ ở " + AutoPaint.mapName(j.map) + " trong " + t;
+         default: return AutoPaint.mapName(j.map) + " - " + t + ". Thua khi hết giờ";
+      }
    }
 
    /** Dòng theo dõi việc đang làm. */
    static String line(Job j, long time) {
-      return "Truy nã " + j.have + "/" + j.need + " " + mobName(j.mob) + " (" + AutoPaint.mapName(j.map) + ") " + clock(j.until - time);
+      String left = " " + clock(j.until - time);
+      switch (j.kind) {
+         case ELITE: return "Truy tinh anh ở " + planetName(j.map) + left;
+         case DELIVERY: return "Giao cho " + j.name + " (" + AutoPaint.mapName(j.map) + ")" + left;
+         case SURVIVE: return (j.seen ? "Sống sót" : "Đến " + AutoPaint.mapName(j.map)) + left;
+         case BOSS: return "Hạ " + j.name + " (" + AutoPaint.mapName(j.map) + ")" + left;
+         default:
+            return (j.kind == NO_BEAN ? "Nhịn đậu " : "Truy nã ") + j.have + "/" + j.need + " " + mobName(j.mob)
+               + " (" + AutoPaint.mapName(j.map) + ")" + left;
+      }
    }
 
    static String payText(Job j, int streak) {
@@ -537,6 +875,7 @@ public final class TruyNa {
 
    /** AutoPaint gọi sau khi vẽ cảnh. */
    static void paint(xrin g) {
+      TinhAnh.paint(g);
       int x = xjcx.x652_I / 2;
       int y = 44;
       String s = status;

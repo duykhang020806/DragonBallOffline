@@ -168,6 +168,20 @@ def bot_hooks():
     swap(bot, ready, "    :cond_3b\n    const/4 p0, 0x1\n", "    :cond_3b\n    invoke-static {v7, v8, v9}, Lmod/BotMind;->press(Lx/xjx9;J)Z\n\n    move-result p0\n")
 
 
+def elite_hooks():
+    """Tinh anh: sát thương quái đánh ra hỏi mod.TinhAnh thay vì lấy thẳng máu đầy, để tăng máu không tăng đau."""
+    cls = "x/x4jp"
+    old = r"iget-wide ([vp]\d+), ([vp]\d+), Lx/x9io;->xyhq:J\n(?=\n    const/4 ([vp]\d+), 0x3\n\n    invoke-static \{\3\}, Lx/x4jp;->x3u4\(I\)I\n)"
+    new = r"invoke-static/range {\2 .. \2}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J\n\n    move-result-wide \1\n"
+    text, n = re.subn(old, new, load(cls))
+    if n == 0:
+        return
+    if n != 5:
+        raise SystemExit("%s: cần 5 chỗ tính sát thương, thấy %d" % (cls, n))
+    store(cls, text)
+    print("móc:", cls, "sát thương tinh anh")
+
+
 def hooks():
     # TNSM: hệ số riêng cho người chơi và đệ
     swap("x/x6uu", None, "invoke-static {v0, v9, v10}, Lx/xc40;->xvkd(Lx/x7cd;J)J", "invoke-static {v0, v9, v10}, Lmod/GameMod;->exp(Lx/x7cd;J)J")
@@ -204,6 +218,7 @@ def hooks():
 
 open_members()
 hooks()
+elite_hooks()
 mod_hooks()
 bot_hooks()
 for cls in sorted(changed):

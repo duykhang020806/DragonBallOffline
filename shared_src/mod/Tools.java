@@ -305,6 +305,7 @@ final class Tools {
                return;
             }
             BuffScr.shut();
+            TruyNa.flew();
             xm4j.xz82_Z();
             return;
          case WORLD: BuffScr.openChild(new BossPage(Host.WORLD)); return;

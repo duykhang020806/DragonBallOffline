@@ -404,6 +404,7 @@ public final class AdminTool {
 
    /** Đứng giữa map; game tự chỉnh lại vị trí khi vào map. */
    static void go(int map) {
+      TruyNa.flew();
       x6uu.x3u4_Z(map, 300, 336);
    }
 }

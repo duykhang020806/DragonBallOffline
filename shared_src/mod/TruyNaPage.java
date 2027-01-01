@@ -68,8 +68,7 @@ final class TruyNaPage extends Page {
          return "Làm nhiệm vụ chính để mở map săn quái rồi quay lại";
       }
       if (r.job != null) {
-         return i == 0 ? "Còn " + TruyNa.clock(r.job.until - System.currentTimeMillis()) + " - " + r.job.have + "/" + r.job.need
-            + " - " + AutoPaint.mapName(r.job.map) : "Chuỗi thắng về 0";
+         return i == 0 ? TruyNa.line(r.job, System.currentTimeMillis()) : "Chuỗi thắng về 0";
       }
       TruyNa.Job j = offer(r, i);
       return j != null ? TruyNa.detail(j) + ". Thưởng " + TruyNa.payText(j, r.streak)

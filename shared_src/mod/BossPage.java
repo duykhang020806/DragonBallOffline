@@ -77,6 +77,9 @@ public final class BossPage extends Page {
          return;
       }
       BuffScr.shut();
+      if (Host.it.unlocked()) {
+         TruyNa.flew();
+      }
       Host.it.goBoss(b.id);
    }
 }

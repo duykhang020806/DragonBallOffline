@@ -93,7 +93,7 @@
 
 .field private static final xyhq:[I
 
-.field private static final xyhq:[J
+.field public static final xyhq:[J
 
 .field private static final xyhq:[Z
 
@@ -3046,7 +3046,9 @@
 
     move-result p1
 
-    iget-wide v0, p0, Lx/x9io;->xyhq:J
+    invoke-static/range {p0 .. p0}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J
+
+    move-result-wide v0
 
     const/4 v2, 0x3
 
@@ -6688,7 +6690,9 @@
 
     if-gez v3, :cond_62
 
-    iget-wide v10, v0, Lx/x9io;->xyhq:J
+    invoke-static/range {v0 .. v0}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J
+
+    move-result-wide v10
 
     const/4 v3, 0x3
 
@@ -12241,7 +12245,9 @@
 
     if-gez v5, :cond_51
 
-    iget-wide v1, p0, Lx/x9io;->xyhq:J
+    invoke-static/range {p0 .. p0}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J
+
+    move-result-wide v1
 
     const/4 v3, 0x3
 
@@ -12533,7 +12539,9 @@
 
     move-result v0
 
-    iget-wide v1, p0, Lx/x9io;->xyhq:J
+    invoke-static/range {p0 .. p0}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J
+
+    move-result-wide v1
 
     const/4 v3, 0x3
 
@@ -13205,7 +13213,9 @@
 
     if-gez v5, :cond_4b
 
-    iget-wide v1, p0, Lx/x9io;->xyhq:J
+    invoke-static/range {p0 .. p0}, Lmod/TinhAnh;->damageHp(Lx/x9io;)J
+
+    move-result-wide v1
 
     const/4 v3, 0x3
 
