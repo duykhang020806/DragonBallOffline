@@ -35,6 +35,8 @@ Tên người dùng Windows có dấu thì bộ cài chuyển sang `C:\Games\Dra
 | H | Xem bảng phím tắt |
 | F11 | Toàn màn hình |
 
+Phím chữ chỉ ăn lúc đang chơi trong map. Đang bật bộ gõ tiếng Việt thì W, AA, DD... bị đổi thành chữ có dấu, phím tắt không ăn: chuyển bộ gõ sang tiếng Anh.
+
 Ô nhập chữ là ô gõ của Windows, hiện trên nền game: gõ tiếng Việt có dấu bằng bộ gõ quen dùng, Ctrl+C/Ctrl+V hoặc chuột phải để chép, dán. Enter là xong, Esc là huỷ.
 
 ## Chơi mạng LAN

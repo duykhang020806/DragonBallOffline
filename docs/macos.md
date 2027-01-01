@@ -36,6 +36,8 @@ xattr -dr com.apple.quarantine /Applications/NgocRongOffline.app
 | ⌃⌘F | Toàn màn hình |
 | ⌘R | Lưu và vẽ lại theo cỡ cửa sổ |
 
+Phím chữ chỉ ăn lúc đang chơi trong map. Đang bật bộ gõ tiếng Việt thì W, AA, DD... bị đổi thành chữ có dấu, phím tắt không ăn: chuyển bộ gõ sang tiếng Anh.
+
 Game chọn độ nét một lần lúc mở. Đổi cỡ cửa sổ thì hình được phóng theo; bấm ⌘R để vẽ lại cho nét (game lưu rồi về màn hình đầu).
 
 Cửa sổ bị thu nhỏ hoặc bị che kín thì game tự lưu và tạm dừng, như khi app điện thoại xuống nền. Đang chơi mạng LAN thì game vẫn chạy tiếp để các máy khác không mất kết nối.
