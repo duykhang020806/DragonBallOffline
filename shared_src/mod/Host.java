@@ -48,6 +48,11 @@ public abstract class Host {
    /** Tắt menu hack (hỏi lại trước khi tắt). */
    public abstract void lock();
 
+   /** Vì sao chưa được bay tới boss; null = để goBoss tự quyết. */
+   public String bossLock() {
+      return null;
+   }
+
    public boolean hasClipboard() {
       return false;
    }

@@ -20,6 +20,19 @@ Tên người dùng Windows có dấu thì bộ cài chuyển sang `C:\Games\Dra
 | 1–9 | Ô kỹ năng |
 | 0 hoặc Ctrl+T | Mở khung chat |
 | F1/Tab, F2/Esc | Nút trái, nút phải |
+| J, K, L | Qua map trái, giữa, phải |
+| M | Menu mod |
+| W A S D | Dịch chuyển một đoạn, không xuyên tường |
+| T | Tàn sát mọi quái trong map |
+| Q | Tự đánh |
+| E | Auto hồi sinh |
+| N | Auto nhặt |
+| I | Focus boss |
+| V | Bay tới boss (theo luật của menu Boss) |
+| F | Bông tai |
+| C | Capsule |
+| G | Giao dịch với người đang chọn |
+| H | Xem bảng phím tắt |
 | F11 | Toàn màn hình |
 
 Ô nhập chữ là ô gõ của Windows, hiện trên nền game: gõ tiếng Việt có dấu bằng bộ gõ quen dùng, Ctrl+C/Ctrl+V hoặc chuột phải để chép, dán. Enter là xong, Esc là huỷ.

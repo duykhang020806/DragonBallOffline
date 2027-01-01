@@ -53,6 +53,7 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int BOTS = 53;
    private static final int BOT = 54;
    private static final String[] BOT_LEVEL = {"Tắt", "Vừa", "Khó"};
+   private static final int KEYS = 55;
    private static final int ASK = 100;
    /** 1000 + k: bật tắt công tắc k. */
    private static final int FLIP = 1000;
@@ -144,6 +145,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       add(v, pointKind >= 0 ? "Dừng cộng\ntiềm năng" : "Cộng\ntiềm năng", POINTS, null);
       add(v, AutoHunt.locked != null ? "Hủy khóa\nmục tiêu" : "Khóa\nmục tiêu", LOCKS, null);
       add(v, "Tùy chỉnh", CUSTOM, null);
+      add(v, "Phím tắt", KEYS, null);
       show(v);
    }
 
@@ -296,6 +298,7 @@ public final class AutoMenu implements x5j3, CommandListener {
             AutoSet.touch();
             AutoMod.say("Bot như người: " + BOT_LEVEL[BotWorld.level()]);
             break;
+         case KEYS: AutoKeys.help(); break;
          case COLORS: colors(); break;
          case COLOR: save(AutoSet.BACKGROUND, (long)((Integer)arg).intValue()); break;
          case ITEMS: items(0, AutoItem.FOOD); break;
@@ -463,6 +466,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       }
       pointTick(p, now);
       AutoMap.tick();
+      AutoKeys.tick(p);
       if (wantOpen) {
          wantOpen = false;
          if (free()) {
@@ -471,9 +475,9 @@ public final class AutoMenu implements x5j3, CommandListener {
       }
    }
 
-   /** Phím M, và J, K, L để qua map (chạy ở luồng giao diện). True = đã nhận. */
+   /** Phím M, J, K, L để qua map, và các phím trong AutoKeys (chạy ở luồng giao diện). True = đã nhận. */
    public static boolean key(int k) {
-      if (AutoMap.key(k)) {
+      if (AutoMap.key(k) || AutoKeys.key(k)) {
          return true;
       }
       if (k != 'm' && k != 'M' || !free()) {

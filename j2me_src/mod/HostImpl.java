@@ -31,6 +31,10 @@ final class HostImpl extends Host {
         }
     }
 
+    public String bossLock() {
+        return AdminMenu.isCheatUnlocked() ? null : "Chưa mở cheat, hãy tự đi tới chỗ boss";
+    }
+
     public void bossPanel(int group) {
         try {
             AdminMenu.openBossListPanel(group == ALL_MINI ? "Mini Boss" : "Boss", group);

@@ -19,7 +19,19 @@ xattr -dr com.apple.quarantine /Applications/NgocRongOffline.app
 | Mũi tên | Di chuyển |
 | Enter | Nút giữa: đồng ý, đánh |
 | 1–9 | Ô kỹ năng |
+| J, K, L | Qua map trái, giữa, phải |
 | M | Menu mod |
+| W A S D | Dịch chuyển một đoạn, không xuyên tường |
+| T | Tàn sát mọi quái trong map |
+| Q | Tự đánh |
+| E | Auto hồi sinh |
+| N | Auto nhặt |
+| I | Focus boss |
+| V | Bay tới boss (theo luật của menu Boss) |
+| F | Bông tai |
+| C | Capsule |
+| G | Giao dịch với người đang chọn |
+| H | Xem bảng phím tắt |
 | Esc | Đóng, quay lại; hủy ô nhập chữ |
 | ⌃⌘F | Toàn màn hình |
 | ⌘R | Lưu và vẽ lại theo cỡ cửa sổ |
