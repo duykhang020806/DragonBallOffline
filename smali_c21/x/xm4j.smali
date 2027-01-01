@@ -8882,11 +8882,17 @@
 
     if-eq v3, v9, :cond_270_broly
 
+    const v9, -0x1416a
+
+    if-eq v3, v9, :cond_270_broly
+
     iget-boolean v3, v1, Lx/xzs3;->xfi1:Z
 
-    if-eqz v3, :cond_27e
+    if-eqz v3, :cond_27e_fix
 
     :cond_270_broly
+    const/16 v9, -0x71e
+
     invoke-static {v0, v1, v2, v4, v5}, Lx/xm4j;->xyhq(Lx/xyhq;Lx/xzs3;Lx/xyhq;J)Z
 
     move-result v3
@@ -8894,6 +8900,9 @@
     if-nez v3, :cond_27e
 
     goto/16 :goto_606
+
+    :cond_27e_fix
+    const/16 v9, -0x71e
 
     :cond_27e
     invoke-static {v0, v1, v4, v5}, Lx/xm4j;->x9io(Lx/xyhq;Lx/xzs3;J)V
@@ -75028,6 +75037,10 @@
     if-eq v0, v1, :cond_broly_retaliate
 
     const/16 v1, -0x1664
+
+    if-eq v0, v1, :cond_broly_retaliate
+
+    const v1, -0x1416a
 
     if-eq v0, v1, :cond_broly_retaliate
 
