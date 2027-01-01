@@ -27622,18 +27622,6 @@
 
     if-ltz p0, :cond_8c
 
-    invoke-static {}, Lx/x1at;->x3u4()I
-
-    move-result p0
-
-    sget-object v0, Lx/x2qg;->x3u4:[Ljava/lang/String;
-
-    array-length v0, v0
-
-    add-int/lit8 v0, v0, -0x1
-
-    if-gt p0, v0, :cond_8c
-
     sget-object v6, Lx/xfp4;->xa7i:Lx/xfp4;
 
     invoke-static {}, Lx/x1at;->x3u4()I
@@ -33357,8 +33345,6 @@
     const/4 v2, 0x0
 
     sput-object v2, Lx/xbci;->x3u4:[Ljavax/microedition/lcdui/Image;
-
-    sput-boolean v1, Lx/x1at;->xmrf:Z
 
     invoke-static {}, Ljava/lang/System;->gc()V
 
