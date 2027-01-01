@@ -28,7 +28,7 @@ Các tính năng thú vị quay trở lại:
 
 
 Cách tải Game: 
-PC: tải MicroEmulator về giải nén ra chạy lên -> Tải .JAR kéo file vào và chạy
+PC (Windows 10/11): chạy bộ cài NgocRongOffline-Windows.exe, không cần giả lập ([hướng dẫn](docs/windows.md)). Hoặc tải MicroEmulator về giải nén ra chạy lên -> Tải .JAR kéo file vào và chạy
 IOS: Đã có .IPA hoặc tải app Chơi Game Tuổi Thơ (Appstore) và tải .JAR
 Android: Có sẵn APK hoặc có thể tải J2ME (CHPlay) 
 
