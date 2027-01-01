@@ -113,6 +113,27 @@ def swap_re(cls, sig, old, new, count):
     print("móc:", cls, sig)
 
 
+def mute_hooks():
+    """Tắt boss, tắt lá rơi: mod.Mute."""
+    no = "    invoke-static {}, Lmod/Mute;->quiet()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_mute\n\n%s\n\n    :cond_mute\n"
+    zero = "    const/4 v0, 0x0\n\n    return v0"
+    # Cổng chung: boss này có mặt ở map này không
+    entry("x/xm4j", "x3u4(Lx/xzs3;Lx/x7cd;I)Z", no.replace("{}, Lmod/Mute;->quiet()Z", "{p0}, Lmod/Mute;->gone(Lx/xzs3;)Z") % zero, "Mute;->gone")
+    # Không cho ra mới, để khỏi báo tin: Super Broly, mini boss lang thang
+    entry("x/xm4j", "x_sb2()V", no % "    return-void", "Mute;->quiet")
+    entry("x/xm4j", "x102(I)Z", no % zero, "Mute;->quiet")
+    # Fide Vàng 21 giờ (hàm chỉ có thanh ghi tham số)
+    old = "    const/16 p1, 0x15\n\n    if-ne p0, p1, :cond_a\n"
+    swap("x/xm4j", "xvkd(J)Z", old, old + "\n    invoke-static {}, Lmod/Mute;->quiet()Z\n\n    move-result p0\n\n    if-nez p0, :cond_a\n")
+    # Lá và hoa rơi: hai lớp vẽ và nhịp di chuyển
+    for sig in ("x004(Lx/xrin;)V", "xz82(Lx/xrin;)V", "xvkd()V"):
+        a, b = method("x/x4j7", sig)
+        if "Mute;->effect" in load("x/x4j7")[a:b]:
+            continue
+        swap_re("x/x4j7", sig, r"(    iget v3, v\d+, Lx/x4j7;->x3u4:I\n)(?=(?:\n    const/\S+ v\d+, \S+\n)*\n    (?:packed|sparse)-switch v3,)",
+                r"\1\n    invoke-static {v3}, Lmod/Mute;->effect(I)I\n\n    move-result v3\n", 1)
+
+
 def mod_hooks():
     """Menu mod (tàn sát, auto...): mod.AutoMenu, AutoMod, AutoPaint, AutoLab."""
     scene = "x004(Lx/xrin;)V"
@@ -202,6 +223,7 @@ def hooks():
 open_members()
 hooks()
 mod_hooks()
+mute_hooks()
 bot_hooks()
 for cls in sorted(changed):
     with open(os.path.join(root, cls + ".smali"), "w", encoding="utf-8", newline="") as f:

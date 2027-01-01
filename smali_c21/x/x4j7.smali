@@ -1426,6 +1426,10 @@
     :try_start_13
     iget v3, v0, Lx/x4j7;->x3u4:I
 
+    invoke-static {v3}, Lmod/Mute;->effect(I)I
+
+    move-result v3
+
     packed-switch v3, :pswitch_data_120
 
     :pswitch_18
@@ -2163,6 +2167,10 @@
 
     :try_start_13
     iget v3, v0, Lx/x4j7;->x3u4:I
+
+    invoke-static {v3}, Lmod/Mute;->effect(I)I
+
+    move-result v3
 
     const/4 v4, 0x4
 
@@ -3618,6 +3626,10 @@
     check-cast v0, Lx/x4j7;
 
     iget v3, v0, Lx/x4j7;->x3u4:I
+
+    invoke-static {v3}, Lmod/Mute;->effect(I)I
+
+    move-result v3
 
     sparse-switch v3, :sswitch_data_f2
 

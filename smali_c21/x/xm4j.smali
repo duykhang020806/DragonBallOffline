@@ -10952,6 +10952,18 @@
 .method private static x102(I)Z
     .registers 4
 
+    invoke-static {}, Lmod/Mute;->quiet()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mute
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mute
+
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -14578,7 +14590,7 @@
     return p0
 .end method
 
-.method private static x3u4(Lx/x7cd;)I
+.method public static x3u4(Lx/x7cd;)I
     .registers 8
 
     const/4 v0, -0x1
@@ -31083,6 +31095,16 @@
 .method private static x_sb2()V
     .registers 12
 
+    invoke-static {}, Lmod/Mute;->quiet()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mute
+
+    return-void
+
+    :cond_mute
+
     invoke-static {}, Lx/x391;->xyhq()Z
 
     move-result v0
@@ -36585,6 +36607,18 @@
 
 .method private static x3u4(Lx/xzs3;Lx/x7cd;I)Z
     .registers 9
+
+    invoke-static {p0}, Lmod/Mute;->gone(Lx/xzs3;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_mute
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_mute
 
     const/4 v0, 0x0
 
@@ -49235,7 +49269,7 @@
     return-void
 .end method
 
-.method private static x9xs()Z
+.method public static x9xs()Z
     .registers 1
 
     invoke-static {}, Lx/x391;->xyhq()Z
@@ -70665,6 +70699,12 @@
     const/16 p1, 0x15
 
     if-ne p0, p1, :cond_a
+
+    invoke-static {}, Lmod/Mute;->quiet()Z
+
+    move-result p0
+
+    if-nez p0, :cond_a
 
     const/4 p0, 0x1
 

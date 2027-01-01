@@ -93,6 +93,7 @@ public final class CallPage extends Page {
          if (i < 3) {
             xm4j.xz82_V(i);
          } else {
+            Mute.call(MINI_TPLS[i]);
             xm4j.x_spawn_mb(MINI_TPLS[i]);
          }
       } else if (this.alive(i) && this.map(i) >= 0) {

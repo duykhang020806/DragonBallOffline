@@ -5,7 +5,7 @@
 # instance fields
 .field x004:B
 
-.field x004:I
+.field public x004:I
 
 .field x004:J
 
@@ -163,7 +163,7 @@
 
 .field x9io:J
 
-.field x9io:Z
+.field public x9io:Z
 
 .field x9jw:I
 
@@ -215,7 +215,7 @@
 
 .field xe1a:J
 
-.field xe1a:Z
+.field public xe1a:Z
 
 .field xetz:J
 
@@ -237,7 +237,7 @@
 
 .field xfxq:J
 
-.field xfxq:Z
+.field public xfxq:Z
 
 .field xh52:I
 
@@ -325,13 +325,13 @@
 
 .field xqdt:J
 
-.field xqdt:Z
+.field public xqdt:Z
 
 .field xrin:I
 
 .field xrin:J
 
-.field xrin:Z
+.field public xrin:Z
 
 .field xrj2:J
 
@@ -347,7 +347,7 @@
 
 .field xss0:Z
 
-.field xt2k:I
+.field public xt2k:I
 
 .field xt2k:J
 

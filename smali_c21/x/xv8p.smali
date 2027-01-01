@@ -19,7 +19,7 @@
 
 .field xvkd:J
 
-.field xvkd:Z
+.field public xvkd:Z
 
 .field xyhq:I
 

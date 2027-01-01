@@ -90,6 +90,9 @@ public final class BossSafe {
          if (manual || p == null || maps == null) {
             return maps;
          }
+         if (Mute.group(group)) {
+            return new int[0];
+         }
          long hp = weakestHp(group);
          int[] kept = new int[maps.length];
          int n = 0;

@@ -38,6 +38,8 @@ public final class AutoMenu implements x5j3, CommandListener {
    private static final int COLORS = 31;
    private static final int COLOR = 32;
    private static final int ITEMS = 40;
+   private static final int BOSS_ON = 62;
+   private static final int LEAF_ON = 63;
    private static final int FOODS = 41;
    private static final int ITEM = 42;
    private static final int FILTER = 43;
@@ -167,9 +169,17 @@ public final class AutoMenu implements x5j3, CommandListener {
    }
 
    private static void switches(String[] names, int[] keys) {
+      switches(names, keys, null, 0);
+   }
+
+   /** Các công tắc, rồi thêm một mục last mở lệnh cmd. */
+   private static void switches(String[] names, int[] keys, String last, int cmd) {
       xfi1 v = new xfi1("");
       for (int i = 0; i < keys.length; i++) {
          flip(v, names[i], keys[i]);
+      }
+      if (last != null) {
+         add(v, last, cmd, null);
       }
       show(v);
    }
@@ -243,15 +253,19 @@ public final class AutoMenu implements x5j3, CommandListener {
          case SKILL: AutoHunt.toggle((xfxq)arg); skills(); break;
          case SHOW:
             switches(new String[]{"Thông báo\nBoss", "Người\ntrong map", "Thông tin\nsư phụ", "Thông tin\nđệ tử"},
-               new int[]{AutoSet.SHOW_BOSS, AutoSet.SHOW_CHARS, AutoSet.SHOW_ME, AutoSet.SHOW_PET});
+               new int[]{AutoSet.SHOW_BOSS, AutoSet.SHOW_CHARS, AutoSet.SHOW_ME, AutoSet.SHOW_PET},
+               "Boss\nxuất hiện\n" + (Mute.bossOn() ? "Bật" : "Tắt"), BOSS_ON);
             break;
+         case BOSS_ON: Mute.flipBoss(); break;
+         case LEAF_ON: Mute.flipLeaf(); break;
          case HIDE:
             switches(new String[]{"Ẩn item", "Load map\nnhanh"},
                new int[]{AutoSet.HIDE_ITEMS, AutoSet.SHOW_NEXT});
             break;
          case EFFECTS:
             switches(new String[]{"Xóa\nhào quang", "Xóa bom\nvà QCKK", "Xóa\nhợp thể", "Hào quang\nđặc biệt"},
-               new int[]{AutoSet.NO_AURA, AutoSet.NO_FLASH, AutoSet.NO_FUSE, AutoSet.AURA});
+               new int[]{AutoSet.NO_AURA, AutoSet.NO_FLASH, AutoSet.NO_FUSE, AutoSet.AURA},
+               "Lá rơi\n" + (Mute.leafOn() ? "Bật" : "Tắt"), LEAF_ON);
             break;
          case POINTS: points(); break;
          case POINT_KIND: pointSteps(((Integer)arg).intValue()); break;
