@@ -235,7 +235,8 @@ final class AutoHunt {
       if ((AutoSet.on[AutoSet.PICK] || AutoQuest.item() >= 0) && pick(me, now)) {
          return;
       }
-      if (AutoSet.on[AutoSet.FOCUS_BOSS] && locked == null) {
+      // Boss yếu ở lì trong map thì không được giành mục tiêu của nhiệm vụ
+      if (AutoSet.on[AutoSet.FOCUS_BOSS] && locked == null && !AutoQuest.hunting()) {
          xyhq b = boss(me, false);
          if (b != null) {
             aim(me, b);
