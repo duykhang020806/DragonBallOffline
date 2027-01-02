@@ -39896,6 +39896,8 @@
     goto/16 :goto_122
 
     :cond_9
+    invoke-static {}, Lmod/CollectionChest;->deactivate()V
+
     const/4 v0, 0x0
 
     iput-object v0, p0, Lx/x9jw;->x3u4:Lx/x004;
