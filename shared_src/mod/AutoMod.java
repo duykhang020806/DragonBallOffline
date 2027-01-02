@@ -341,12 +341,16 @@ public final class AutoMod {
             return;
          }
          tryAt = now;
+         boolean quest = AutoQuest.on();
+         if (quest) {
+            AutoQuest.died(now);
+         }
          if (AutoSet.on[AutoSet.REVIVE] && p.x4qd_I > 0) {
             x3l5.x3u4_x3l5().x652_V();
          } else if (AutoSet.on[AutoSet.REVIVE]) {
             AutoSet.stop(AutoSet.REVIVE, "Hết ngọc để hồi sinh");
-         } else if (AutoQuest.on()) {
-            AutoQuest.dead(now);
+         } else if (quest) {
+            AutoQuest.goHome(now);
          }
          return;
       }

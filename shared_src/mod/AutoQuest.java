@@ -136,7 +136,7 @@ final class AutoQuest {
    }
 
    private static boolean training(x7cd p) {
-      return power(p) >= 0L || p.x4qd_J < trainTo || xeor.x3u4_I(p) < 0 && avoided(Quest.map(p));
+      return power(p) >= 0L || p.x4qd_J < trainTo || isSpendStep(p) && p.xz82_J < cost(p, hitNext(p)) || xeor.x3u4_I(p) < 0 && avoided(Quest.map(p));
    }
 
    private static void fail(x7cd p) {
@@ -243,7 +243,7 @@ final class AutoQuest {
       }
       watchBoss(p, me, now);
       spend(p, now);
-      if (isSpendStep(p) || heal(p, me, now)) {
+      if (isSpendStep(p) && !training(p) || heal(p, me, now)) {
          return;
       }
       int m = map(p);
@@ -442,20 +442,28 @@ final class AutoQuest {
    private static final boolean[] full = new boolean[2];
    private static long spendAt;
 
-   private static void spend(x7cd p, long now) {
-      if (now - spendAt < 500L || full[0] && full[1]) {
-         return;
-      }
-      spendAt = now;
+   /** Lần cộng tới là sức đánh (true) hay HP. */
+   private static boolean hitNext(x7cd p) {
       // Tiềm năng đã dồn vào từng chỉ số, tính từ chỉ số lúc mới tạo nhân vật
       long hit0 = p.x3u4_B == 2 ? 15L : 10L;
       long hp0 = p.x3u4_B == 0 ? 200L : 100L;
       long n = Math.max(0L, ((long)p.x9io_I - hp0) / 20L);
       long inHp = n * (hp0 + 1000L) + 10L * n * (n - 1L);
       long inHit = 50L * Math.max(0L, (long)p.x5p9_I * p.x5p9_I - hit0 * hit0);
-      boolean hit = full[0] || !full[1] && inHit * 4L <= inHp * 6L;
-      long cost = hit ? 100L * p.x5p9_I : p.x9io_I + 1000L;
-      if (p.xz82_J < cost) {
+      return full[0] || !full[1] && inHit * 4L <= inHp * 6L;
+   }
+
+   private static long cost(x7cd p, boolean hit) {
+      return hit ? 100L * p.x5p9_I : p.x9io_I + 1000L;
+   }
+
+   private static void spend(x7cd p, long now) {
+      if (now - spendAt < 500L || full[0] && full[1]) {
+         return;
+      }
+      spendAt = now;
+      boolean hit = hitNext(p);
+      if (p.xz82_J < cost(p, hit)) {
          return;
       }
       long had = p.xz82_J;
@@ -467,25 +475,32 @@ final class AutoQuest {
 
    // ---------------------------------------------------------------- gục
 
-   /** Gục thì về nhà (không tốn ngọc) rồi làm tiếp; gục liên tiếp nhiều lần thì dừng hẳn. */
-   static void dead(long now) {
+   /** Đếm số lần gục, kể cả khi Auto hồi sinh lo việc sống lại; gục liên tiếp nhiều lần thì dừng hẳn. */
+   static void died(long now) {
+      if (wasDead) {
+         return;
+      }
+      wasDead = true;
       ready = false;
       healing = false;
       resting = false;
-      if (!wasDead) {
-         wasDead = true;
-         homeAt = now;
-         x7cd p = AdminBuff.now();
-         deaths = now - deadAt < 60000L && training(p) ? deaths + 1 : 1;
-         deadAt = now;
-         watchBoss(p, xyhq.x3u4_xyhq(), now);
-         fail(p);
-         // Gục ở bước nhiệm vụ thì đi luyện thêm; bãi luyện dễ nhất mà vẫn gục hoài thì chịu
-         if (deaths >= MAX_DEATH) {
-            stop("bạn gục " + MAX_DEATH + " lần liên tiếp, hãy mạnh thêm rồi bật lại");
+      homeAt = now;
+      x7cd p = AdminBuff.now();
+      deaths = now - deadAt < 60000L && training(p) ? deaths + 1 : 1;
+      deadAt = now;
+      watchBoss(p, xyhq.x3u4_xyhq(), now);
+      fail(p);
+      // Gục ở bước nhiệm vụ thì đi luyện thêm; bãi luyện dễ nhất mà vẫn gục hoài thì chịu
+      if (deaths >= MAX_DEATH) {
+         stop("bạn gục " + MAX_DEATH + " lần liên tiếp, hãy mạnh thêm rồi bật lại");
+         if (AutoSet.on[AutoSet.REVIVE]) {
+            AutoSet.stop(AutoSet.REVIVE, "Tắt luôn Auto hồi sinh để khỏi tốn ngọc");
          }
-         return;
       }
+   }
+
+   /** Về nhà sống lại, không tốn ngọc. */
+   static void goHome(long now) {
       if (now - homeAt >= 3000L) {
          homeAt = now;
          x3l5.x3u4_x3l5().xv4z_V();

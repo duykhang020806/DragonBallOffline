@@ -137,7 +137,7 @@ final class AutoHunt {
    static boolean finishing(x7cd p, long hp) {
       // Bị cả bầy vây thì mỗi đòn mình đánh mất chừng 5% máu
       long hits = (mob == null ? 0L : mob.xvkd_J) / Math.max(1, p.x5p9_I) + 1L;
-      return wanted(mob) && here(mob) && hp > 5L * hits;
+      return live(mob) && here(mob) && AutoQuest.wants(mob) && hp > 5L * hits;
    }
 
    private static long far(xyhq me, int x, int y) {
@@ -426,6 +426,9 @@ final class AutoHunt {
    // ---------------------------------------------------------------- nhặt đồ
 
    private static final Vector tried = new Vector();
+   /** Món nhiệm vụ nhặt chưa được vì đầy túi: lát nữa thử lại, vì thiếu nó thì nhiệm vụ không đi tiếp. */
+   private static final Vector later = new Vector();
+   private static long laterAt;
    private static int pickId = -1;
    private static int pickTry;
    private static long pickAt;
@@ -443,17 +446,21 @@ final class AutoHunt {
       if (pickMap != x2qg.xz82_I) {
          pickMap = x2qg.xz82_I;
          tried.removeAllElements();
+         later.removeAllElements();
          away = false;
          pickId = -1;
       }
       if (now - pickAt < 120L) {
          return pickId >= 0;
       }
+      if (later.size() > 0 && now >= laterAt) {
+         later.removeAllElements();
+      }
       xjn4 best = null;
       long bestFar = Long.MAX_VALUE;
       for (int i = 0; i < x1at.x4qd_xfi1.size(); i++) {
          xjn4 it = (xjn4)x1at.x4qd_xfi1.elementAt(i);
-         if (it == null || it.x3u4_xkok == null || it.xyhq_I != -1 && it.xyhq_I != me.x652_I || tried.contains(new Integer(it.x004_I))
+         if (it == null || it.x3u4_xkok == null || it.xyhq_I != -1 && it.xyhq_I != me.x652_I || tried.contains(new Integer(it.x004_I)) || later.contains(new Integer(it.x004_I))
             || !worth(it.x3u4_xkok.x3u4_S)) {
             continue;
          }
@@ -488,7 +495,12 @@ final class AutoHunt {
       }
       if (++pickTry > 5) {
          // Đầy túi hoặc món không nhặt được
-         tried.addElement(new Integer(best.x004_I));
+         if (best.x3u4_xkok.x3u4_S == AutoQuest.item()) {
+            later.addElement(new Integer(best.x004_I));
+            laterAt = now + 10000L;
+         } else {
+            tried.addElement(new Integer(best.x004_I));
+         }
          pickId = -1;
       } else {
          x3l5.x3u4_x3l5().x102_V(best.x004_I);
