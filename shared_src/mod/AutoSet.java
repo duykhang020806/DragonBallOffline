@@ -49,6 +49,7 @@ final class AutoSet {
    static final int BEAN_ASK = 31;
    static final int BEAN_GIVE = 32;
    static final int BEAN_TREE = 33;
+   static final int QUEST = 34;
 
    private static final String[] NAMES = {
       "Thông báo Boss", "Người trong map", "Thông tin sư phụ", "Thông tin đệ tử", "Ẩn item",
@@ -56,7 +57,7 @@ final class AutoSet {
       "Tàn sát", "Tự đánh", "Focus boss", "Auto skill", "Auto HS namek", "Auto chat", "Auto nhặt", "Auto hồi sinh",
       "Auto mua", "Buff đậu theo chỉ số sư phụ", "Buff đậu theo chỉ số đệ tử", "Auto bán Thỏi vàng", "Auto mở nội tại",
       "Auto mở capsule kì bí", "Bán đồ", "Vứt đồ", "Auto đệ", "Treo cờ chống PK",
-      "Thoát khi đệ đủ sức mạnh", "Auto nhảy", "Xin đậu", "Cho đậu", "Thu đậu"
+      "Thoát khi đệ đủ sức mạnh", "Auto nhảy", "Xin đậu", "Cho đậu", "Thu đậu", "Auto nhiệm vụ"
    };
 
    static final boolean[] on = new boolean[NAMES.length];

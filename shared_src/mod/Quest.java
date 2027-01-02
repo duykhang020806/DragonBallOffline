@@ -27,7 +27,7 @@ final class Quest {
    }
 
    /** Map của bước hiện tại, -1 = không gắn với map nào. */
-   private static int map(x7cd p) {
+   static int map(x7cd p) {
       int q = p.xi3g_I;
       int s = p.x3u4_S;
       if (q == 1 && s == 0) {

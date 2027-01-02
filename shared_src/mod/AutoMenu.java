@@ -102,6 +102,7 @@ public final class AutoMenu implements x5j3, CommandListener {
       xfi1 v = new xfi1("");
       add(v, AutoSet.on[AutoSet.HUNT] ? "Tàn sát\nBật" : "Tàn sát\nTắt", HUNT_LIST, null);
       add(v, "Skill\ntàn sát", SKILLS, null);
+      flip(v, "Auto\nnhiệm vụ", AutoSet.QUEST);
       flip(v, "Tự đánh", AutoSet.HIT);
       flip(v, "Auto skill", AutoSet.SKILLS);
       add(v, "Đậu khi\nHP, KI\ndưới " + AutoSet.num[AutoSet.BEAN_PERCENT] + "%", ASK + AutoSet.BEAN_PERCENT, null);
