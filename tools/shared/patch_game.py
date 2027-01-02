@@ -220,11 +220,20 @@ def hooks():
     entry("x/xab6", "x3u4(Ljava/lang/String;)V", "    invoke-static {p0}, Lmod/GameMod;->toast(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_toast\n\n    return-void\n\n    :cond_toast\n", "GameMod;->toast")
 
 
+def gfx_hooks():
+    """Đồ họa HD / Pixel: mod.GfxMode đặt cỡ khung trước khi game dựng màn hình."""
+    line = "    new-instance v0, Lx/xjcx;\n\n    invoke-direct {v0}, Lx/xjcx;-><init>()V\n"
+    swap("main/GameMidlet", "startApp()V", line, "    invoke-static {}, Lmod/AdminMenu;->ensureHost()V\n\n    invoke-static {}, Lmod/GfxMode;->start()V\n\n" + line)
+    line = "    sget-object v4, Lx/xjcx;->x3u4:Lx/xvdb;\n\n    invoke-virtual {v4, v14}, Lx/xvdb;->x3u4(Lx/xfi1;)V\n"
+    swap("x/xh1g", "x3u4(ILjava/lang/Object;)V", line, "    invoke-static {v14}, Lmod/GfxMode;->menu(Lx/xfi1;)V\n\n" + line)
+
+
 open_members()
 hooks()
 mod_hooks()
 bot_hooks()
 crowd_hooks()
+gfx_hooks()
 for cls in sorted(changed):
     with open(os.path.join(root, cls + ".smali"), "w", encoding="utf-8", newline="") as f:
         f.write(files[cls].replace("\n", "\r\n") if cls in crlf else files[cls])

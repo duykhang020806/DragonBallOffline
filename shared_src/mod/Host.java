@@ -48,6 +48,10 @@ public abstract class Host {
    /** Tắt menu hack (hỏi lại trước khi tắt). */
    public abstract void lock();
 
+   /** Đặt cỡ khung hình theo lựa chọn đồ họa (GfxMode), trước khi game dựng màn hình. */
+   public void screen(int mode) {
+   }
+
    public boolean hasClipboard() {
       return false;
    }

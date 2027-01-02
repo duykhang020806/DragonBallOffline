@@ -10,12 +10,13 @@
   /** Game chỉ nhận cỡ màn hình lúc mở, nên đổi cỡ cửa sổ thì phóng cả canvas cho vừa và đặt vào giữa. */
   function fit(canvas, width, height) {
     const scale = Math.min(window.innerWidth / width, window.innerHeight / height), w = width * scale, h = height * scale;
-    const sharp = Math.abs(w * window.devicePixelRatio - canvas.width) < 1;
+    const zoom = (w * window.devicePixelRatio) / canvas.width;
+    const sharp = Math.abs(zoom - 1) * canvas.width < 1 || (NRO.zoom === 1 && zoom >= 2);   // đồ họa Pixel phóng to thì giữ ô vuông
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     canvas.style.left = (window.innerWidth - w) / 2 + 'px';
     canvas.style.top = (window.innerHeight - h) / 2 + 'px';
-    canvas.style.imageRendering = sharp ? 'pixelated' : 'auto';   // phóng lẻ mà giữ pixelated thì điểm ảnh to nhỏ không đều
+    canvas.style.imageRendering = sharp ? 'pixelated' : 'auto';   // phóng lẻ ít mà giữ pixelated thì điểm ảnh to nhỏ không đều
   }
 
   const openScreen = sys.openScreen;

@@ -19,6 +19,7 @@ final class Tools {
    private static final int SAVE = 8;
    private static final int LOCK = 9;
    private static final int DUNGEON = 10;
+   private static final int GRAPHICS = 11;
 
    private static final int Q_BOSS = 20;
    private static final int WORLD = 21;
@@ -68,7 +69,9 @@ final class Tools {
    private static final int G_BOT = 104;
    private static final int G_SHOP = 105;
 
-   private static final int[] MAIN = {BAG, CLEAN, OUTFIT, UP_ME, UP_PET, RATE, MONEY, MAP, G_BOSS, G_QUEST, G_PET, G_ME, DUNGEON, G_SHOP, G_BOT, SAVE, LOCK};
+   private static final int[] MAIN = GfxMode.ready()
+      ? new int[]{BAG, CLEAN, OUTFIT, UP_ME, UP_PET, RATE, MONEY, MAP, G_BOSS, G_QUEST, G_PET, G_ME, DUNGEON, G_SHOP, G_BOT, GRAPHICS, SAVE, LOCK}
+      : new int[]{BAG, CLEAN, OUTFIT, UP_ME, UP_PET, RATE, MONEY, MAP, G_BOSS, G_QUEST, G_PET, G_ME, DUNGEON, G_SHOP, G_BOT, SAVE, LOCK};
    private static final int[][] GROUPS = {
       {Q_BOSS, WORLD, CALL_WORLD, MINI, CALL_MINI, SCHEDULE, NAMEK},
       {Q_GO, Q_STEP, Q_SKIP, Q_PICK, Q_DAILY},
@@ -92,6 +95,7 @@ final class Tools {
          case SAVE: return r("Sao lưu nhân vật", 400, "backup khoi phuc save");
          case LOCK: return r("Tắt menu hack", 12, "khoa cheat");
          case DUNGEON: return r("Mở phó bản", 568, "dungeon key ma bu 12h 14h namec hirudegarn");
+         case GRAPHICS: return r("Đồ họa HD / Pixel", 400, "do hoa hinh anh net man hinh x1 x3");
          case Q_BOSS: return r("Tới boss của nhiệm vụ", 441, "tim boss");
          case WORLD: return r("Boss thế giới", 441, "danh sach tim boss dich chuyen");
          case MINI: return r("Mini boss", 441, "danh sach tim boss dich chuyen");
@@ -228,6 +232,7 @@ final class Tools {
          case SAVE: return SavePage.brief();
          case LOCK: return "Bật lại: gõ xacnhancheat ở khung chat";
          case DUNGEON: return xc6c.xyhq_I == 0 ? "Ma Bư, Namếc, Hirudegarn ngoài giờ" : "ĐANG MỞ 1 phó bản";
+         case GRAPHICS: return GfxMode.NAMES[GfxMode.mode()] + (GfxMode.waiting() ? ", mở lại game để đổi" : ", chạm để đổi");
          case Q_BOSS: return xm4j.x3u4_xzs3(p) == null ? "Bước hiện tại không phải diệt boss" : Quest.brief(p);
          case WORLD: case MINI: return "Xem con nào còn sống, chạm để tới";
          case CALL_WORLD: return "Ra ngay, không chờ lịch";
@@ -302,6 +307,10 @@ final class Tools {
             Host.it.lock();
             return;
          case DUNGEON: BuffScr.openChild(new DungeonPage()); return;
+         case GRAPHICS:
+            BuffScr.shut();
+            GfxMode.set(GfxMode.mode() == GfxMode.HD ? GfxMode.PIXEL : GfxMode.HD);
+            return;
          case Q_BOSS:
             if (xm4j.x3u4_xzs3(AdminBuff.player) == null) {
                BuffScr.note("Bước nhiệm vụ hiện tại không yêu cầu diệt boss");

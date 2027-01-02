@@ -6,6 +6,8 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import java.util.Vector;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Displayable;
 import javax.microedition.util.ContextHolder;
 import x.xab6;
 
@@ -18,6 +20,27 @@ final class HostImpl extends Host implements Runnable {
     private String clipRes;
     private boolean clipOk;
     private boolean clipDone;
+
+    /** Chiều cao khung: Pixel khoảng 360 điểm rồi phóng nguyên lần; HD theo màn hình, từ 720 (game mới dùng ảnh x3) tới 1080. */
+    private static final int PIXEL_H = 360, HD_MIN_W = 1280, HD_MIN_H = 720, HD_MAX_H = 1080;
+
+    /** Chưa chọn thì giữ cỡ khung trong cấu hình có sẵn của app. */
+    public void screen(int mode) {
+        // lúc này màn hình có thể chưa kịp xoay ngang
+        int a = ContextHolder.getDisplayWidth(), b = ContextHolder.getDisplayHeight();
+        int w = Math.max(a, b), h = Math.min(a, b);
+        if (mode == GfxMode.PIXEL) {
+            int k = Math.max(1, Math.round(h / (float) PIXEL_H));
+            Displayable.setVirtualSize((w + k - 1) / k, (h + k - 1) / k);
+            Canvas.setFilterBitmap(false);
+        } else if (mode == GfxMode.HD) {
+            double s = Math.max(Math.min(1.0, HD_MAX_H / (double) h), Math.max(HD_MIN_H / (double) h, HD_MIN_W / (double) w));
+            Displayable.setVirtualSize((int) Math.ceil(w * s), (int) Math.ceil(h * s));
+            Canvas.setFilterBitmap(s != 1.0);
+        }
+        boolean hd = Displayable.getVirtualWidth() >= HD_MIN_W && Displayable.getVirtualHeight() >= HD_MIN_H;
+        System.setProperty("nro.gfx", hd ? "hd" : "pixel");
+    }
 
     private static void fail(String what, Throwable t) {
         ModLog.logError("HostImpl." + what, t);

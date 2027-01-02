@@ -24,14 +24,29 @@
 
   const density = () => window.devicePixelRatio || 1;
 
+  /** Người chơi chọn Pixel trong game (mod.GfxMode): kho "nrogfx" có một bản ghi một byte nằm cuối file, 2 = Pixel. */
+  const GFX_STORE = [...'nrogfx'].map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+  function wantsPixel() {
+    if (!NRO.saveKeys().split(' ').includes(GFX_STORE)) return false;
+    const bytes = NRO.saveGet(GFX_STORE);
+    return bytes[bytes.length - 1] === 2;
+  }
+
   /** Cảnh game vẽ tràn cả màn hình; bảng và menu thì chừa NRO.side (đơn vị của game) ở hai bên. */
   sys.pickZoom = function () {
     const area = layout(), w = Math.round(area.w * density()), h = Math.round(area.h * density());
     screenW = w;
     screenH = h;
+    let scale = Math.max(1, Math.round(h / ZOOM1_HEIGHT));
+    NRO.gfx = null;   // thuộc tính "nro.gfx" của game: null = chỉ có ảnh pixel, không đổi được
     for (const zoom of [4, 3, 2]) {
       const [minW, minH] = MIN_SIZE[zoom];
       if (sys.index[`x${zoom}/graphics.ready`] && w >= minW && h >= minH) {
+        NRO.gfx = wantsPixel() ? 'pixel' : 'hd';
+        if (NRO.gfx === 'pixel') {
+          scale = zoom;   // nút và chữ giữ cỡ như lúc chơi HD
+          break;
+        }
         NRO.zoom = zoom;
         NRO.side = Math.ceil((area.side * density()) / zoom);
         NRO.W = Math.ceil(w / zoom) * zoom;
@@ -39,7 +54,9 @@
         return;
       }
     }
-    pixelScale = Math.max(1, Math.round(h / ZOOM1_HEIGHT));
+    // game tự chọn lại zoom theo cỡ khung: giữ khung nhỏ hơn mức zoom 2
+    while (w / scale >= MIN_SIZE[2][0] && h / scale >= MIN_SIZE[2][1]) scale++;
+    pixelScale = scale;
     NRO.zoom = 1;
     NRO.side = Math.ceil((area.side * density()) / pixelScale);
     screenW = NRO.W = Math.ceil(w / pixelScale);

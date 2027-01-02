@@ -32,6 +32,7 @@ import java.util.Map;
 import javax.microedition.lcdui.Displayable;
 import javax.microedition.lcdui.TextBox;
 import javax.microedition.lcdui.TextField;
+import javax.microedition.rms.RecordStore;
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -59,7 +60,7 @@ public final class NgocRong {
     static final String TEN = "Ngọc Rồng Offline";
 
     private final int rong, cao; // khung hình trong game
-    private final boolean laPixel; // true nếu bản pixel (x1), false nếu bản HD (x3)
+    private final boolean laPixel; // đang chạy ảnh pixel (x1) hay HD (x3)
     final JFrame khung = new JFrame(TEN);
     final Man man = new Man();
     private final ONhap oNhap = new ONhap();
@@ -78,27 +79,32 @@ public final class NgocRong {
 
         Mobile.clearOldLog();
         final String jarPath = System.getProperty("nro.jar");
-        final boolean pixel = !coX3(jarPath);
-        final int[] co = coGame(pixel);
-        Mobile.lcdWidth = co[0];
-        Mobile.lcdHeight = co[1];
-        Mobile.setPlatform(new MobilePlatform(co[0], co[1]), new Runnable() {
+        final boolean coHD = coX3(jarPath);
+        int[] tam = coGame(!coHD);
+        Mobile.lcdWidth = tam[0];
+        Mobile.lcdHeight = tam[1];
+        Mobile.setPlatform(new MobilePlatform(tam[0], tam[1]), new Runnable() {
             public void run() { Mobile.updateSettings(); }
         });
         // giả lập đổi đường dẫn này sang byte ISO-8859-1 rồi đọc lại bằng UTF-8: gói sẵn để tên người dùng có dấu không hỏng
         Mobile.getPlatform().dataPath = new String(dir.getBytes("UTF-8"), "ISO-8859-1");
         try { javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName()); } catch (Exception e) { e.printStackTrace(); }
 
+        if (!Mobile.getPlatform().load(new File(jarPath).toURI().toString())) {
+            System.err.println("Khong mo duoc file game: " + jarPath);
+            System.exit(1);
+        }
+        // nạp game xong mới đọc được bản lưu, nên tới đây mới biết người chơi chọn HD hay Pixel
+        final boolean pixel = !coHD || chonPixel();
+        final int[] co = coGame(pixel);
+        if (coHD) System.setProperty("nro.gfx", pixel ? "pixel" : "hd");
+        Mobile.getPlatform().resizeLCD(co[0], co[1]);
         EventQueue.invokeAndWait(new Runnable() {
             public void run() { app = new NgocRong(co[0], co[1], pixel); }
         });
         Mobile.getPlatform().setPainter(new Runnable() {
             public void run() { app.man.chup(); }
         });
-        if (!Mobile.getPlatform().load(new File(jarPath).toURI().toString())) {
-            System.err.println("Khong mo duoc file game: " + jarPath);
-            System.exit(1);
-        }
         // màn hình có thể đổi giữa hai lần mở: không dùng cỡ đã lưu
         Mobile.config.settings.put("scrwidth", "" + co[0]);
         Mobile.config.settings.put("scrheight", "" + co[1]);
@@ -109,6 +115,18 @@ public final class NgocRong {
             e.printStackTrace();
         }
         Mobile.getPlatform().runJar();
+    }
+
+    /** Lựa chọn trong game, mod.GfxMode lưu ở kho "nrogfx": một bản ghi một byte, 2 = Pixel. */
+    private static boolean chonPixel() {
+        try {
+            RecordStore s = RecordStore.openRecordStore("nrogfx", false);
+            byte[] b = s.getNumRecords() > 0 ? s.getRecord(1) : null;
+            s.closeRecordStore();
+            return b != null && b.length == 1 && b[0] == 2;
+        } catch (Exception e) {
+            return false; // chưa chọn lần nào
+        }
     }
 
     /** Kiểm tra game.jar có gói ảnh HD (x3) hay là bản pixel (x1). */
