@@ -73352,12 +73352,6 @@
     goto :cond_2b
 
     :cond_chk_xt2k
-    iget v4, v3, Lx/xzs3;->xt2k:I
-
-    if-eqz v4, :cond_2b
-
-    goto :cond_38
-
     :cond_2b
     iget v4, v3, Lx/xzs3;->x3u4:I
 
