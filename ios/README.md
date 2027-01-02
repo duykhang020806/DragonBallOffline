@@ -20,7 +20,7 @@ Jar J2ME được TeaVM chuyển thành `game.js`, chạy trong một WKWebView 
 | `web/src` | Lớp J2ME (`javax.microedition.*`) viết lại cho iOS, gọi xuống JavaScript qua `ios/Js.java` |
 | `web/www` | Phần nền JavaScript: đọc PNG, vẽ WebGL, tiếng, lưu game, chạm, ô nhập chữ |
 | `shell` | App iOS bọc ngoài (`main.m`), socket cho mạng LAN (`net.c`, dùng chung với macOS) và khai báo tối thiểu thay cho iOS SDK (`apple.h`, `darwin.h`, `tbd`) |
-| `tool` | `IosBuild.java` (jar -> `game.js`), `PanelShift.java` (dời bảng tránh tai thỏ), `pack_assets.py` (gom tài nguyên), `pack_ipa.py` (đóng gói) |
+| `tool` | `IosBuild.java` (jar -> `game.js`), `PanelShift.java` (dời bảng tránh tai thỏ), `MessageSplit.java` (tách hàm nhận gói tin để WebKit không đứng hình), `pack_assets.py` (gom tài nguyên), `pack_ipa.py` (đóng gói) |
 | `assets` | Ảnh và chữ riêng cho zoom 4 và 2 |
 
 ## Mạng LAN

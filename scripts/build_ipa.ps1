@@ -53,7 +53,7 @@ $TeaCp = ($teaJars | ForEach-Object { $_.FullName }) -join ";"
 $JsoJar = ($teaJars | Where-Object { $_.Name -match '^teavm-jso-\d' } | Select-Object -First 1).FullName
 
 Write-Host "[1/4] Compiling the J2ME layer for iOS..."
-& $Javac -nowarn -encoding UTF-8 -cp $TeaCp -d $ToolCls (Join-Path $IosDir "tool\IosBuild.java") (Join-Path $IosDir "tool\PanelShift.java")
+& $Javac -nowarn -encoding UTF-8 -cp $TeaCp -d $ToolCls (Join-Path $IosDir "tool\IosBuild.java") (Join-Path $IosDir "tool\PanelShift.java") (Join-Path $IosDir "tool\MessageSplit.java")
 if ($LASTEXITCODE -ne 0) { throw "javac IosBuild failed ($LASTEXITCODE)" }
 $shimSrc = Get-ChildItem (Join-Path $IosDir "web\src") -Recurse -Filter *.java | ForEach-Object { $_.FullName }
 & $Javac -nowarn --release 8 -encoding UTF-8 -cp "$JsoJar;$Jar" -d $ShimCls $shimSrc
