@@ -3679,8 +3679,6 @@
     :cond_19
     iput p1, v2, Lx/xe73;->xvkd:I
 
-    invoke-static {v2}, Lx/x6gh;->x3u4(Lx/xe73;)Z
-
     int-to-short p0, p0
 
     invoke-static {p0}, Lx/xs7o;->x3u4(S)Lx/xkok;
@@ -3784,6 +3782,8 @@
 
     :goto_66
     if-lt v1, p1, :cond_69
+
+    invoke-static {v2}, Lx/x6gh;->x3u4(Lx/xe73;)Z
 
     return-object v2
 
