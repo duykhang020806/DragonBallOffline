@@ -44,8 +44,8 @@ Cơ chế Game đầy đủ:
 + ĐỆ TỬ: Săn Super Broly, săn Hirudegarn có trứng Mabu, up đệ Mabu 40 tỷ sm -> Săn Hirudegarn có rơi bình hút năng lượng. Theo Osin tại DHVT để up đủ 3000kilis sẽ có đệ tử 2 Uub, Beerus, Jiren.
 + Item buff, sao pha lê: Mua ở Cửa hàng ký gửi.
 + Săn boss SSJ Broly để rơi ra hộp Ngọc rồng xanh. Đập đồ lên SPL 10 cần ép ngọc rồng Xanh. Có thể gỡ chỉ số đã ép bằng Mũi Khoang VIP ở điều ước Ngọc Rồng Siêu Cấp.
-
-
++ Kiếm mảnh khi con ở Boss Baby, vòng quay thượng đế. Mảnh broly ở quái HT Ngục tù
++ Up cold, ngục tù, thực vật sẽ có tỉ lễ rơi set Gohan (50% may mắn + 150% vàng rơi)
 
 
 
