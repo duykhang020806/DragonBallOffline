@@ -282,7 +282,7 @@ public final class DragonExt implements x5j3 {
    private static void showAdminWelcome() {
       String msg =
          "Cách bật cheat là chat \"xacnhancheat\" nhé.\n"
-         + "Fix rất nhiều lỗi ở bản 1.0.80\n"
+         + "Thêm Sổ sưu tầm mảnh Broly và toàn bộ cải trang của Teamobi\n"
          + "Thêm toàn bộ Cải trang, Thú cưỡi, Item của Teamobi mới nhất.\n"
          + "Thêm sổ sưu tầm Mảnh khỉ con có hào quang mới.\n"
          + "Thêm pha lê hoá trang bị lên 10 sao, ép bằng Ngọc rồng Xanh, gỡ sao pha lê bằng Mũi Khoan VIP\n"

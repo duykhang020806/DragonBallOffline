@@ -8982,6 +8982,10 @@
     :cond_35
     sget-object v0, Lx/xjcx;->x3u4:Lx/xvdb;
 
+    const/4 v2, 0x0
+
+    iput-boolean v2, v0, Lx/xvdb;->x3u4:Z
+
     invoke-virtual {v0, v1}, Lx/xvdb;->x3u4(Lx/xfi1;)V
 
     return-void
@@ -13688,6 +13692,10 @@
     invoke-virtual {v0, v1}, Lx/xfi1;->x3u4(Ljava/lang/Object;)V
 
     sget-object v1, Lx/xjcx;->x3u4:Lx/xvdb;
+
+    const/4 v2, 0x0
+
+    iput-boolean v2, v1, Lx/xvdb;->x3u4:Z
 
     invoke-virtual {v1, v0}, Lx/xvdb;->x3u4(Lx/xfi1;)V
 
