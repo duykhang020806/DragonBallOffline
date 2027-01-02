@@ -42,6 +42,8 @@ Chọn theo số điểm ảnh thật của màn hình, cùng bảng ngưỡng v
 
 Bản gốc khóa zoom 2 và 4; `IosBuild.java` mở lại lúc chuyển mã, jar và APK không đổi. Thêm ảnh x4 đẹp hơn: bỏ file vào `assets/x4` theo đúng đường dẫn của ảnh x3, cỡ bằng 4/3. `tool/make_zoom_assets.py` tạo lại cả thư mục `assets`.
 
+Người chơi chọn Pixel trong game (**Cấu hình → Đồ họa**) thì `screen.js` dùng zoom 1 với ảnh x1, phóng nguyên lần đúng bằng mức zoom đang có để nút và chữ giữ cỡ. Lựa chọn nằm ở kho lưu `nrogfx` (`shared_src/mod/GfxMode.java`). IPA chỉ có ảnh x1 thì không hiện mục này.
+
 ## Tai thỏ và Dynamic Island
 
 Cảnh game vẽ tràn cả màn hình. Bảng hai bên và menu admin thì chừa `NRO.side` ở mỗi bên (lấy từ vùng an toàn của iOS, máy không có tai thỏ là 0). Menu admin nhận lề qua `BuffScr.margin`; bảng của game do `PanelShift.java` sửa lúc chuyển mã.

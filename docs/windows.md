@@ -1,6 +1,6 @@
 # Bản Windows
 
-Chạy trên Windows 10/11 64-bit. Một file `NgocRongOffline-Windows.exe`, không phải cài Java hay giả lập. Game giống bản J2ME, đồ hoạ HD.
+Chạy trên Windows 10/11 64-bit. Một file `NgocRongOffline-Windows.exe`, không phải cài Java hay giả lập. Game giống bản J2ME, có đồ hoạ HD và Pixel.
 
 ## Cài
 
@@ -23,6 +23,10 @@ Tên người dùng Windows có dấu thì bộ cài chuyển sang `C:\Games\Dra
 | F11 | Toàn màn hình |
 
 Ô nhập chữ là ô gõ của Windows, hiện trên nền game: gõ tiếng Việt có dấu bằng bộ gõ quen dùng, Ctrl+C/Ctrl+V hoặc chuột phải để chép, dán. Enter là xong, Esc là huỷ.
+
+## Đồ họa HD / Pixel
+
+Ở màn hình đầu bấm **Cấu hình → Đồ họa**, hoặc trong game mở menu mod rồi vào **Tiện ích → Tùy chỉnh → Đồ họa**. Chọn xong bấm OK: game lưu rồi thoát, mở lại là đổi. Bộ cài `_pixel` không có ảnh HD nên không có mục này.
 
 ## Chơi mạng LAN
 

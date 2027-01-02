@@ -28,6 +28,10 @@ Game chọn độ nét một lần lúc mở. Đổi cỡ cửa sổ thì hình 
 
 Cửa sổ bị thu nhỏ hoặc bị che kín thì game tự lưu và tạm dừng, như khi app điện thoại xuống nền. Đang chơi mạng LAN thì game vẫn chạy tiếp để các máy khác không mất kết nối.
 
+## Đồ họa HD / Pixel
+
+Ở màn hình đầu bấm **Cấu hình → Đồ họa**, hoặc trong game mở menu mod rồi vào **Tiện ích → Tùy chỉnh → Đồ họa**. Chọn xong bấm OK: game lưu rồi tự vào lại với đồ họa mới.
+
 ## Chơi mạng LAN
 
 Các máy phải chung Wi-Fi hoặc mạng dây và dùng cùng phiên bản game. macOS, iOS, Android và J2ME dùng chung một giao thức.

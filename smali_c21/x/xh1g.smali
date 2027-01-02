@@ -2789,6 +2789,8 @@
 
     invoke-virtual {v14, v4}, Lx/xfi1;->x3u4(Ljava/lang/Object;)V
 
+    invoke-static {v14}, Lmod/GfxMode;->menu(Lx/xfi1;)V
+
     sget-object v4, Lx/xjcx;->x3u4:Lx/xvdb;
 
     invoke-virtual {v4, v14}, Lx/xvdb;->x3u4(Lx/xfi1;)V

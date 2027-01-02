@@ -270,6 +270,7 @@ public final class AutoMenu implements x5j3, CommandListener {
             add(v, "Tốc độ\ngame\n" + RatePage.speed(Host.it.speed()), SPEEDS, null);
             add(v, "Bot\nnhư người\n" + BOT_LEVEL[BotWorld.level()], BOTS, null);
             add(v, "Mức đông\ncủa bot\n" + BotCrowd.NAMES[BotCrowd.level()], CROWDS, null);
+            GfxMode.menu(v);
             show(v);
             break;
          }

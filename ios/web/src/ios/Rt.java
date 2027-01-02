@@ -46,6 +46,9 @@ public final class Rt {
       if ("microedition.encoding".equals(k)) {
          return "UTF-8";
       }
+      if ("nro.gfx".equals(k)) {
+         return Js.gfx();
+      }
       return "microedition.platform".equals(k) ? "iOS" : null;
    }
 

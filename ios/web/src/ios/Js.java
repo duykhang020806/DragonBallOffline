@@ -27,6 +27,10 @@ public final class Js {
    @JSBody(script = "return NRO.side;")
    public static native int side();
 
+   /** "hd" / "pixel", hoặc null khi bản này không đổi được đồ họa. */
+   @JSBody(script = "return NRO.gfx;")
+   public static native String gfx();
+
    @JSBody(params = "s", script = "NRO.log(s);")
    public static native void log(String s);
 

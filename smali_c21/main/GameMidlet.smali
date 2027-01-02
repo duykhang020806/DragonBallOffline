@@ -96,6 +96,10 @@
 
     if-nez v0, :cond_51
 
+    invoke-static {}, Lmod/AdminMenu;->ensureHost()V
+
+    invoke-static {}, Lmod/GfxMode;->start()V
+
     new-instance v0, Lx/xjcx;
 
     invoke-direct {v0}, Lx/xjcx;-><init>()V
