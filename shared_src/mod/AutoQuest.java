@@ -52,6 +52,7 @@ final class AutoQuest {
    private static long[] bossUntil = new long[256];
    private static long healAt;
    private static long healWait;
+   private static long pickAt;
    /** Số lần phải bỏ dở (về hồi máu hoặc gục) từ lúc bước này tiến thêm lần cuối. */
    private static int fails;
    private static int count;
@@ -171,11 +172,11 @@ final class AutoQuest {
       return map >= 0 && map < bossUntil.length && System.currentTimeMillis() < bossUntil[map];
    }
 
-   /** Có boss quá sức ở map này. Bọn Pi láp ở Làng Aru cũng là boss nhưng chỉ có 100 HP, không cần tránh. */
+   /** Có boss quá sức ở map này. Bọn Pi láp (100 HP), Virut (2000 HP) cũng là boss nhưng yếu và ở lì một chỗ, không tránh. */
    private static boolean danger(xyhq me) {
       for (int i = 0; i < x1at.x004_xfi1.size(); i++) {
          xyhq c = (xyhq)x1at.x004_xfi1.elementAt(i);
-         if (AutoHunt.isBoss(me, c) && AutoMod.alive(c) && c.x004_J > me.x004_J * 10L) {
+         if (AutoHunt.isBoss(me, c) && AutoMod.alive(c) && c.x004_J > Math.max(5000L, me.x004_J * 10L)) {
             return true;
          }
       }
@@ -230,7 +231,14 @@ final class AutoQuest {
       }
       // Đang đổi map, đang đáp xuống (đổi map lúc này thì game không mở khóa nhân vật nữa),
       // hoặc người chơi đang mở bảng, menu, lời thoại khác
-      if (x6uu.xvkd_Z() || me.xvkd_Z || !AutoMenu.free() || AutoMod.held(me)) {
+      if (x6uu.xvkd_Z() || me.xvkd_Z) {
+         return;
+      }
+      if (!AutoMenu.free() || AutoMod.held(me)) {
+         // Mở ô chat hay bảng thì quái vẫn đánh, không ăn đậu là gục trong lúc đang gõ
+         if (me.xyhq_J * 2L <= me.x004_J && AutoMod.beans(p.x004_axe73) > 0) {
+            AutoMod.bean(p, now);
+         }
          return;
       }
       watchBoss(p, me, now);
@@ -299,17 +307,18 @@ final class AutoQuest {
       }
    }
 
-   /** Máu hoặc KI cạn mà hết đậu thì về nhà ăn đùi gà, hết thể lực thì về nghỉ. True = đang bận hồi. */
+   /** Máu hoặc KI cạn mà hết đậu thì về nhà ăn đùi gà, hái đậu; hết thể lực thì về nghỉ. True = đang bận hồi. */
    private static boolean heal(x7cd p, xyhq me, long now) {
       long hp = me.xyhq_J * 100L / Math.max(1L, me.x004_J);
       long ki = me.xvkd_J * 100L / Math.max(1L, me.x4qd_J);
       if (!healing) {
          // Nhân vật mới ít máu, đợi tới mức đậu trong Cài đặt thì không kịp. Bãi luyện dễ thì để dành đậu
-         if (hp <= 50L && !training(p) && AutoMod.beans(p.x004_axe73) > 0) {
+         boolean fed = AutoMod.beans(p.x004_axe73) > 0;
+         if (fed && (hp <= 50L && !training(p) || ki <= 8L && waiting(p))) {
             AutoMod.bean(p, now);
          }
          // Rời map là cả bãi quái hồi đầy máu, nên con sắp chết thì đánh nốt đã
-         boolean fighting = p.xvkd_I == map(p);
+         boolean fighting = p.xvkd_I == map(p) && p.xvkd_I != AutoMod.home(p);
          if (me.xma4_I <= 0 && xeor.x3u4_I(p) < 0) {
             if (eatGrape(p)) {
                return false;
@@ -321,12 +330,13 @@ final class AutoQuest {
          }
          if (resting) {
             AutoMod.say("Hết thể lực, về nhà nghỉ khoảng " + RESTED / 30 + " phút");
-         } else if (p.xi3g_I < 3 || now < healWait || (fighting ? hp > 20L && ki > 8L || ki > 8L && AutoHunt.finishing(p, hp) : hp >= 80L && ki >= 30L || xeor.x3u4_I(p) >= 0)) {
+         } else if (now < healWait || (fighting ? hp > 20L && (ki > 8L || fed && waiting(p)) || ki > 8L && AutoHunt.finishing(p, hp) : hp >= 80L && ki >= 30L || xeor.x3u4_I(p) >= 0)) {
             return false;
          }
          healing = true;
          healAt = 0L;
-         if (fighting && !resting) {
+         pickAt = now;
+         if (fighting && !resting && !waiting(p)) {
             fail(p);
          }
       }
@@ -348,10 +358,18 @@ final class AutoQuest {
          }
       } else if (hp >= 80L && ki >= 30L) {
          healing = false;
-      } else if (now - healAt > 8000L) {
-         // Không có đùi gà để ăn: đánh tiếp, lát nữa mới thử về lại
+      } else if (now - healAt > (hp < 50L ? 90000L : 8000L)) {
+         // Không hồi thêm được: đánh tiếp, lát nữa mới thử về lại
          healing = false;
          healWait = now + 15000L;
+      } else if (waiting(p) || now - healAt > 4000L) {
+         // Không có đùi gà: ăn đậu, hết thì đợi cây ở nhà ra hạt (mỗi phút một hạt). Ra bãi lúc này là gục ngay
+         if (AutoMod.beans(p.x004_axe73) > 0) {
+            AutoMod.bean(p, now);
+         } else if (now - pickAt >= 5000L) {
+            pickAt = now;
+            harvest(p);
+         }
       }
       return healing;
    }
