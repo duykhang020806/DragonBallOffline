@@ -66,7 +66,7 @@
 
     sput-object v1, Lx/x7h1;->x3u4:[[Ljava/lang/String;
 
-    const/16 v1, 0xa8
+    const/16 v1, 0xae
 
     new-array v1, v1, [[Ljava/lang/String;
 
@@ -1741,6 +1741,68 @@
     move-result-object v0
 
     const/16 v3, 0xa7
+
+    aput-object v0, v1, v3
+
+    const-string v2, "8"
+
+    const-string v0, "aura_61_0"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa8
+
+    aput-object v0, v1, v3
+
+    const-string v0, "aura_61_1"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xa9
+
+    aput-object v0, v1, v3
+
+    const-string v0, "aura_62_0"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xaa
+
+    aput-object v0, v1, v3
+
+    const-string v0, "aura_62_1"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xab
+
+    aput-object v0, v1, v3
+
+    const-string v0, "aura_63_0"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xac
+
+    aput-object v0, v1, v3
+
+    const-string v0, "aura_63_1"
+
+    filled-new-array {v0, v2}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v3, 0xad
 
     aput-object v0, v1, v3
 

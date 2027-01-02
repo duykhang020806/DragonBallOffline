@@ -27,6 +27,7 @@ public final class ScamBotExt {
 
    private static int scamCharId = 0;
    private static boolean isScamActive = false;
+   private static boolean lastWasScam = false;
 
    private static int pendingChatCharId = 0;
    private static long pendingChatAt = 0L;
@@ -35,12 +36,14 @@ public final class ScamBotExt {
    private ScamBotExt() {}
 
    public static void onTradeOpen(int charId) {
-      if (RNG.nextInt(10) == 0) {
+      if (!lastWasScam && RNG.nextInt(10) == 0) {
          scamCharId = charId;
          isScamActive = true;
+         lastWasScam = true;
       } else {
          scamCharId = 0;
          isScamActive = false;
+         lastWasScam = false;
       }
    }
 

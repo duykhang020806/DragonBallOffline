@@ -309,16 +309,52 @@ public final class DragonExt implements x5j3 {
    }
 
    private static final int[] EXTRA_COSPLAY_IDS = {
-      2075, 2053, 2052, 2051, 2050, 2049, 2048, 2043, 2039, 2033, 2027, 2026, 2020, 2005,
-      1919, 1913, 1907, 1906, 1889, 1886, 1880, 1879, 1870, 1867, 1866, 1865,
-      1855, 1854, 1853, 1851, 1850, 1849, 1848, 1847, 1846, 1845, 1844, 1843, 1842, 1841,
-      1832, 1829, 1827, 1826, 1818, 1817, 1816, 1815, 1811, 1810, 1808, 1807, 1805, 1804, 1803, 1800,
-      1797, 1796, 1795, 1788, 1786, 1785, 1784, 1783, 1782, 1781, 1780, 1779, 1778, 1775, 1764, 1763, 1762, 1761
+      2108, 2104, 2091, 2086, 2085, 2082, 2075, 2053, 2052, 2051, 2050, 2049, 2048, 2043, 2039,
+      2033, 2027, 2026, 2020, 2005, 1999, 1997, 1996, 1972, 1968, 1957, 1955, 1952, 1949, 1946,
+      1937, 1934, 1933, 1931, 1926, 1921, 1919, 1913, 1907, 1906, 1889, 1886, 1880, 1879, 1869,
+      1867, 1866, 1865, 1854, 1853, 1848, 1847, 1832, 1829, 1827, 1826, 1811, 1810, 1805, 1803,
+      1800, 1797, 1795, 1790, 1785, 1778, 1777, 1775, 1764, 1763, 1762
    };
    private static final int EXTRA_COSPLAY_PRICE = 500;
 
    public static int getExtraCosplayCount() {
       return EXTRA_COSPLAY_IDS.length;
+   }
+
+   /** Rơi Mảnh Broly (2106, opt 30) tỉ lệ 0.2% khi đánh quái ở Hành tinh Ngục tù (map 155). */
+   public static void onMobKill() {
+      try {
+         if (x2qg.xz82_I != 155) {
+            return;
+         }
+         if (RNG.nextInt(1000) >= 2) {
+            return;
+         }
+         x7cd p = AdminBuff.now();
+         if (p == null || p.x004_axe73 == null) {
+            return;
+         }
+         xe73 it = xe73.x3u4_xe73();
+         it.x3u4_I = 2106;
+         it.xvkd_I = 1;
+         it.x3u4_J = 0L;
+         it.x3u4_V(30, 0);
+         it.xvkd_V();
+         int slot = xkj0.x3u4_I(p.x004_axe73, it);
+         if (slot < 0) {
+            return;
+         }
+         xe73 cur = p.x004_axe73[slot];
+         if (cur != null && !cur.x3u4_Z() && cur.x3u4_I == 2106) {
+            cur.xvkd_I += 1;
+         } else {
+            p.x004_axe73[slot] = it;
+         }
+         x6gh.x3u4_V(p, true);
+         x15f.x3u4_x15f().xyhq_V();
+         xab6.x3u4_V("Nh\u1eadn \u0111\u01b0\u1ee3c 1 M\u1ea3nh Broly");
+      } catch (Throwable ignored) {
+      }
    }
 
    public static boolean isExtraCosplay(int itemId) {
@@ -345,10 +381,6 @@ public final class DragonExt implements x5j3 {
          it.x652_I = EXTRA_COSPLAY_PRICE;
          it.x004_I = 1;
          it.x3u4_ax5x9 = new x5x9[]{
-            new x5x9(50, 20),
-            new x5x9(77, 20),
-            new x5x9(103, 20),
-            new x5x9(14, 10),
             new x5x9(251, 0)
          };
          arr[startIdx++] = it;
@@ -368,10 +400,6 @@ public final class DragonExt implements x5j3 {
       it.x3u4_I = itemId;
       it.xvkd_I = 1;
       it.x3u4_J = 0L;
-      it.x3u4_V(50, 20);
-      it.x3u4_V(77, 20);
-      it.x3u4_V(103, 20);
-      it.x3u4_V(14, 10);
       it.x3u4_V(251, 0);
       it.xvkd_V();
       int slot = xkj0.x3u4_I(p.x004_axe73, it);
@@ -770,12 +798,22 @@ public final class DragonExt implements x5j3 {
             xab6.x3u4_V("Ngươi đâu có đệ tử?");
             return false;
          }
+         if (p.xt2k_aI == null || p.x38g_aI == null || p.xt2k_aI.length < 4 || p.x38g_aI.length < 4
+               || p.xt2k_aI[2] < 0) {
+            xab6.x3u4_V("Ít nhất đệ tử ngươi phải có chiêu 3 chứ!");
+            return false;
+         }
          p.xt2k_aI[2] = xg8h.xyhq_I(2);
          p.x38g_aI[2] = 1;
-         p.xt2k_aI[3] = xg8h.xyhq_I(3);
-         p.x38g_aI[3] = 1;
+         boolean hasSkill4 = (p.xt2k_aI[3] >= 0);
+         if (hasSkill4) {
+            p.xt2k_aI[3] = xg8h.xyhq_I(3);
+            p.x38g_aI[3] = 1;
+         }
          xg8h.xvkd_V(p, xyhq.xyhq_xyhq());
-         xab6.x3u4_V("Đã đổi kỹ năng 3 và 4 của đệ tử!");
+         xab6.x3u4_V(hasSkill4
+               ? "Đã đổi kỹ năng 3 và 4 của đệ tử!"
+               : "Đã đổi kỹ năng 3 của đệ tử!");
          return true;
       }
       if (wish == 2) {
@@ -820,15 +858,27 @@ public final class DragonExt implements x5j3 {
             xab6.x3u4_V("Ngươi đâu có đệ tử?");
             return false;
          }
-         int[] punch = {0, 14, 28};
-         p.xt2k_aI[0] = punch[RNG.nextInt(punch.length)];
-         p.x38g_aI[0] = 1;
+         if (p.xt2k_aI == null || p.x38g_aI == null || p.xt2k_aI.length < 3 || p.x38g_aI.length < 3
+               || p.xt2k_aI[1] < 0) {
+            xab6.x3u4_V("Ít nhất đệ tử ngươi phải có chiêu 2 chứ!");
+            return false;
+         }
+         if (p.xt2k_aI[0] >= 0) {
+            int[] punch = {0, 14, 28};
+            p.xt2k_aI[0] = punch[RNG.nextInt(punch.length)];
+            p.x38g_aI[0] = 1;
+         }
          p.xt2k_aI[1] = xg8h.xyhq_I(1);
          p.x38g_aI[1] = 1;
-         p.xt2k_aI[2] = xg8h.xyhq_I(2);
-         p.x38g_aI[2] = 1;
+         boolean hasSkill3 = (p.xt2k_aI[2] >= 0);
+         if (hasSkill3) {
+            p.xt2k_aI[2] = xg8h.xyhq_I(2);
+            p.x38g_aI[2] = 1;
+         }
          xg8h.xvkd_V(p, xyhq.xyhq_xyhq());
-         xab6.x3u4_V("Đã đổi cả 3 kỹ năng đầu của đệ tử!");
+         xab6.x3u4_V(hasSkill3
+               ? "Đã đổi cả 3 kỹ năng đầu của đệ tử!"
+               : "Đã đổi 2 kỹ năng đầu của đệ tử!");
          return true;
       }
       if (wish >= 2 && wish <= 6) {

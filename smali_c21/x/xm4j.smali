@@ -31428,23 +31428,9 @@
 
     move-result v0
 
-    const/16 v2, -0x4d
-
-    if-eq p0, v2, :cond_chk_skh
-
-    const/16 v2, -0x4e
-
-    if-eq p0, v2, :cond_chk_skh
-
-    const/16 v2, -0x4f
-
-    if-eq p0, v2, :cond_chk_skh
-
-    const/16 v2, -0x16d
-
-    if-ne p0, v2, :cond_not_skh
-
     :cond_chk_skh
+    if-eqz v0, :cond_skh_retry
+
     const/4 v2, 0x1
 
     if-eq v0, v2, :cond_skh_retry
@@ -31457,6 +31443,10 @@
 
     if-eq v0, v2, :cond_skh_retry
 
+    const/4 v2, 0x7
+
+    if-eq v0, v2, :cond_skh_retry
+
     const/16 v2, 0x8
 
     if-eq v0, v2, :cond_skh_retry
@@ -31466,6 +31456,10 @@
     if-eq v0, v2, :cond_skh_retry
 
     const/16 v2, 0xa
+
+    if-eq v0, v2, :cond_skh_retry
+
+    const/16 v2, 0xe
 
     if-eq v0, v2, :cond_skh_retry
 
@@ -31484,11 +31478,16 @@
     :cond_skh_retry
     add-int/lit8 v1, v1, 0x1
 
-    const/16 v2, 0x10
+    const/16 v2, 0x80
 
-    if-ge v1, v2, :cond_ok
+    if-ge v1, v2, :cond_skh_fallback
 
     goto :goto_try
+
+    :cond_skh_fallback
+    const/4 v0, 0x6
+
+    return v0
 
     :cond_not_skh
     sget-object v2, Lx/xm4j;->x3u4:[Lx/xzs3;
@@ -32433,6 +32432,18 @@
     return p0
 
     :cond_8
+    invoke-static {}, Lx/xxn3;->x3u4()I
+
+    move-result v7
+
+    invoke-static {}, Lx/x391;->x652()I
+
+    move-result v8
+
+    invoke-static {v0, p1, p2, v7, v8}, Lmod/BossDamageExt;->apply(Lx/xyhq;JII)J
+
+    move-result-wide p1
+
     move-wide v1, p1
 
     move v3, p3

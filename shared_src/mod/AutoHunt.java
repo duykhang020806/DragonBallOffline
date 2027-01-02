@@ -164,10 +164,21 @@ final class AutoHunt {
    }
 
    static boolean isBoss(xyhq me, xyhq c) {
-      return c != null && c != me && c.x652_I < 0 && c.x652_I != -me.x652_I
-         && c.x652_I != -10001
-         && !(c.x652_I <= -700000 && c.x652_I >= -770000)
-         && c.x004_B == 5;
+      if (c == null || c == me || c.x4qd_Z) {
+         return false;
+      }
+      int id = c.x652_I;
+      if (id >= 0 || id == -me.x652_I || id == -10001) {
+         return false;
+      }
+      if (id <= -700000 && id >= -800000) {
+         return false;
+      }
+      String name = c.x004_String;
+      if (name != null && (name.length() == 0 || name.charAt(0) == '$' || name.charAt(0) == '#')) {
+         return false;
+      }
+      return c.x004_B == 5;
    }
 
    /** Boss đánh được đang ở map này; named = chỉ những tên trong Cài đặt. */
@@ -383,7 +394,8 @@ final class AutoHunt {
       if (m == null) {
          return;
       }
-      if (far(me, m.x1oh_I, m.xv4z_I) > 280L) {
+      long maxDistance = p.xt2k_B == 1 ? 120L : 280L;
+      if (far(me, m.x1oh_I, m.xv4z_I) > maxDistance) {
          if (!toldFar) {
             toldFar = true;
             AutoMod.say("Quái ở xa quá, hãy đứng gần để đệ đánh");
