@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
@@ -29,7 +30,7 @@ import org.teavm.vm.TeaVMOptimizationLevel;
 /**
  * IosBuild game.jar shimClasses gameClasses outDir teavmLibs [debug]
  * 1. Chỉnh bytecode của game: bỏ khóa luồng (luồng TeaVM chỉ đổi nhau khi ngủ), đổi vài hàm hệ thống sang ios.Rt,
- *    mở zoom 4 và 2, dời bảng hai bên tránh tai thỏ (PanelShift), cho luồng nhận LAN chờ dữ liệu.
+ *    mở zoom 4 và 2, dời bảng hai bên tránh tai thỏ (PanelShift), tách hàm nhận gói tin (MessageSplit), cho luồng nhận LAN chờ dữ liệu.
  * 2. Biên dịch tất cả sang outDir/game.js.
  */
 public class IosBuild {
@@ -56,6 +57,9 @@ public class IosBuild {
       }
       if (PanelShift.count != PanelShift.EXPECTED) {
          throw new IOException("panel shift: expected " + PanelShift.EXPECTED + " places to patch, found " + PanelShift.count);
+      }
+      if (MessageSplit.parts == 0) {
+         throw new IOException("message split: " + MessageSplit.CLASS + "." + MessageSplit.METHOD + " not found");
       }
       List<File> cp = new ArrayList<>();
       cp.add(shim);
@@ -156,6 +160,19 @@ public class IosBuild {
             locks++;
          }
          final String method = n + d;
+         if (cls.equals(MessageSplit.CLASS) && method.equals(MessageSplit.METHOD)) {
+            return new MethodNode(Opcodes.ASM9, ac & ~Opcodes.ACC_SYNCHRONIZED, n, d, s, ex) {
+               @Override
+               public void visitEnd() {
+                  try {
+                     MessageSplit.apply(this, rewrite(method, Fix.super.visitMethod(access, name, desc, null, null)),
+                        part -> rewrite(part + desc, Fix.super.visitMethod(Opcodes.ACC_PRIVATE | Opcodes.ACC_FINAL, part, desc, null, null)));
+                  } catch (IOException e) {
+                     throw new UncheckedIOException(e);
+                  }
+               }
+            };
+         }
          final MethodVisitor out = rewrite(method, super.visitMethod(ac & ~Opcodes.ACC_SYNCHRONIZED, n, d, s, ex));
          if (!cls.equals(PanelShift.CLASS)) {
             return out;
