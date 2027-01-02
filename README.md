@@ -1,6 +1,6 @@
 # DragonBoy Offline - Ngọc Rồng Offline
 > **Lưu ý:** Đây là bản **phi lợi nhuận** mã nguồn mở, được phát triển chỉ nhằm **mục đích giải trí**.
-- **Box Zalo: https://zalo.me/g/o1jp71wyliobp6n94jx6
+- **Tele: https://t.me/ngocrongoffline
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
 ## Giới thiệu sơ lược:
@@ -13,6 +13,7 @@ Bạn không cô dơn vì **Người chơi ảo BOT PLAYER** có thể:
 + Bán item, vật phẩm tại vách núi KKR và Siêu thị, có thể buôn bán ở Cửa hàng ký gửi (ký lên sẽ có người mua nếu giá hợp lý).
 + Gạ solo PK (bot có thể chủ động mời bạn, hoặc bạn thử gạ nó xem, chat gạ có từ "solo" và "pk")
 + Biết săn Boss đi theo team, KS boss khi Boss sắp ngỏm, nói chuyện khen chê đầy đủ.
++ Cẩn thận khi mua bán vì có thể sẽ gặp scam nhé.
 
 Các tính năng thú vị quay trở lại:
 + Có thể chơi Co-op LAN khi chung 1 mạng wifi
@@ -23,7 +24,6 @@ Các tính năng thú vị quay trở lại:
 + Mời bot vào bang hội, bot sẽ thông báo Boss ra cho bạn, click vào thông báo có thể dịch chuyển tới nếu mang cải trang Yardrat
 + Hiển thị danh sách Boss toàn server tại: Menu góc phải -> Boss -> Boss thế giới/ Mini-boss
 + Có đầy đủ Boss Chilled, SSJ Broly, Baby sát tiến trình game gốc
-
 
 
 
@@ -43,6 +43,7 @@ Cơ chế Game đầy đủ:
 + KIẾM VÀNG: dùng ngọc mua thỏi vàng tại Cửa hàng ký gửi, up quái rơi, bán đồ ký gửi vàng.
 + ĐỆ TỬ: Săn Super Broly, săn Hirudegarn có trứng Mabu, up đệ Mabu 40 tỷ sm -> Săn Hirudegarn có rơi bình hút năng lượng. Theo Osin tại DHVT để up đủ 3000kilis sẽ có đệ tử 2 Uub, Beerus, Jiren.
 + Item buff, sao pha lê: Mua ở Cửa hàng ký gửi.
++ Săn boss SSJ Broly để rơi ra hộp Ngọc rồng xanh. Đập đồ lên SPL 10 cần ép ngọc rồng Xanh. Có thể gỡ chỉ số đã ép bằng Mũi Khoang VIP ở điều ước Ngọc Rồng Siêu Cấp.
 
 
 
