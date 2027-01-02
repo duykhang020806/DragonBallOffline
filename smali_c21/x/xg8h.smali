@@ -1197,6 +1197,13 @@
 
     move-result v0
 
+    const/16 v2, 0xd2
+
+    if-ne p0, v2, :cond_pet_head_ok
+
+    const/4 v0, 0x0
+
+    :cond_pet_head_ok
     invoke-static {p0}, Lx/xlit;->xvkd(I)S
 
     move-result v1
@@ -1210,6 +1217,12 @@
     if-eq v0, v2, :cond_138
 
     iput v0, p1, Lx/xyhq;->xkmf:I
+
+    invoke-static {v0}, Lx/xqwr;->x3u4(I)I
+
+    move-result v0
+
+    iput v0, p1, Lx/xyhq;->x9oi:I
 
     :cond_138
     if-eq v1, v2, :cond_13c

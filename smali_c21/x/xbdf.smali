@@ -2563,6 +2563,13 @@
     iput-wide v6, v2, Lx/xqti;->xz82:J
 
     :cond_40
+    if-eqz v2, :cond_clr_scam_done
+
+    iget v0, v2, Lx/xqti;->xvkd:I
+
+    invoke-static {v0}, Lmod/ScamBotExt;->clearIfActive(I)V
+
+    :cond_clr_scam_done
     sput-object v1, Lx/xbdf;->x3u4:Lx/xdo8;
 
     invoke-static {}, Lx/xbdf;->xvkd()V
@@ -2688,11 +2695,21 @@
     :cond_3c
     if-eqz p1, :cond_58
 
+    iget v0, p1, Lx/xqti;->xvkd:I
+
+    invoke-static {v0}, Lmod/ScamBotExt;->hasPendingChat(I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_skip_polite
+
     invoke-static {p1}, Lx/xbdf;->x3u4(Lx/xqti;)Ljava/lang/String;
 
     move-result-object p0
 
     invoke-static {p1, p0}, Lx/xbdf;->x3u4(Lx/xqti;Ljava/lang/String;)V
+
+    :cond_skip_polite
 
     invoke-static {}, Lx/x391;->x9xs()Z
 
@@ -3115,6 +3132,10 @@
     goto :goto_eb
 
     :cond_d5
+    iget v1, v0, Lx/xqti;->xvkd:I
+
+    invoke-static {v1}, Lmod/ScamBotExt;->onTradeOpen(I)V
+
     iget-wide v1, v0, Lx/xqti;->xyhq:J
 
     invoke-static {v3, v1, v2, v4}, Lx/xbdf;->x3u4([Lx/xe73;JZ)V
@@ -3540,6 +3561,8 @@
 
     sget-object p0, Lx/xbdf;->x3u4:Lx/xdo8;
 
+    iget-boolean v0, p0, Lx/xdo8;->xvkd:Z
+
     iget p0, p0, Lx/xdo8;->x3u4:I
 
     invoke-static {p0}, Lx/xbdf;->xvkd(I)Lx/xqti;
@@ -3558,6 +3581,29 @@
 
     if-eqz p0, :cond_a4
 
+    iget p1, p0, Lx/xqti;->xvkd:I
+
+    invoke-static {p1, v0}, Lmod/ScamBotExt;->onPlayerCancel(IZ)Ljava/lang/String;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_cancel_normal
+
+    invoke-static {p0, p1}, Lx/xbdf;->x3u4(Lx/xqti;Ljava/lang/String;)V
+
+    invoke-static {}, Lx/x92o;->x3u4()J
+
+    move-result-wide v0
+
+    const-wide/16 v4, 0x1f4
+
+    add-long/2addr v0, v4
+
+    iput-wide v0, p0, Lx/xqti;->xv4z:J
+
+    return v3
+
+    :cond_cancel_normal
     const-string p1, "Giao d\u1ecbch \u0111\u00e3 h\u1ee7y"
 
     invoke-static {p0, p1}, Lx/xbdf;->x3u4(Lx/xqti;Ljava/lang/String;)V
@@ -6009,6 +6055,8 @@
 .method static xvkd(J)V
     .registers 7
 
+    invoke-static {p0, p1}, Lmod/ScamBotExt;->tick(J)V
+
     sget-object v0, Lx/xbdf;->x3u4:Lx/xdo8;
 
     if-eqz v0, :cond_16
@@ -6288,8 +6336,22 @@
 
     const/4 v0, 0x0
 
+    iget v1, p0, Lx/xqti;->xvkd:I
+
+    invoke-static {v1}, Lmod/ScamBotExt;->isScam(I)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_lock_normal
+
+    const-wide/16 v1, 0x0
+
+    goto :goto_lock_gold
+
+    :cond_lock_normal
     iget-wide v1, p0, Lx/xqti;->xyhq:J
 
+    :goto_lock_gold
     invoke-static {v0, v1, v2, v3}, Lx/xbdf;->x3u4([Lx/xe73;JZ)V
 
     const-string v0, "\u0110\u00fang h\u00e0ng r\u1ed3i, ch\u1ed1t nh\u00e9."
@@ -7791,6 +7853,37 @@
     return-void
 
     :cond_c9
+    iget v2, p0, Lx/xqti;->xvkd:I
+
+    invoke-static {v2}, Lmod/ScamBotExt;->isScam(I)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_confirm_normal
+
+    iput-object v1, v0, Lx/x7cd;->x004:[Lx/xe73;
+
+    invoke-static {}, Lx/x92o;->x3u4()J
+
+    move-result-wide v7
+
+    iget v1, p0, Lx/xqti;->xvkd:I
+
+    invoke-static {v1, v7, v8}, Lmod/ScamBotExt;->onScamSuccess(IJ)V
+
+    const-string v1, "Giao d\u1ecbch th\u00e0nh c\u00f4ng"
+
+    invoke-static {v0, p0, v1}, Lx/xbdf;->x3u4(Lx/x7cd;Lx/xqti;Ljava/lang/String;)V
+
+    const-wide/16 v9, 0xdac
+
+    add-long/2addr v7, v9
+
+    iput-wide v7, p0, Lx/xqti;->xv4z:J
+
+    return-void
+
+    :cond_confirm_normal
     iget-wide v7, v0, Lx/x7cd;->x3u4:J
 
     iget-wide v9, p0, Lx/xqti;->xyhq:J

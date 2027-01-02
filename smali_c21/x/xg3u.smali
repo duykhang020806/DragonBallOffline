@@ -1217,7 +1217,7 @@
 
     iget v7, v7, Lx/x4hn;->xyhq:I
 
-    if-ne v7, v4, :cond_59
+    if-gt v7, v4, :cond_59
 
     iget-object v7, v5, Lx/xvex;->x3u4:[Lx/x4hn;
 
@@ -1678,7 +1678,7 @@
 
     invoke-virtual {v1, v7}, Lx/xfi1;->x3u4(Ljava/lang/Object;)V
 
-    if-lez v5, :cond_19
+    if-eqz v5, :cond_19
 
     add-int/lit8 v4, v4, 0x1
 
@@ -1840,7 +1840,7 @@
 
     iget-byte v1, v1, Lx/xv43;->x4qd:B
 
-    if-lez v1, :cond_71
+    if-eqz v1, :cond_71
 
     add-int/lit8 v0, v0, 0x1
 
@@ -2753,6 +2753,21 @@
 
     iget v8, v7, Lx/x5wd;->x3u4:I
 
+    const/16 v9, 0x6ff
+
+    if-lt v8, v9, :cond_oz_ok
+
+    const/16 v9, 0x701
+
+    if-gt v8, v9, :cond_oz_ok
+
+    const/16 v8, 0x6eb
+
+    iput v8, v7, Lx/x5wd;->x3u4:I
+
+    :cond_oz_ok
+    iget v8, v7, Lx/x5wd;->x3u4:I
+
     invoke-static {v8}, Lx/xg3u;->x3u4(I)Lx/xvex;
 
     move-result-object v8
@@ -3002,6 +3017,8 @@
             Ljava/lang/Exception;
         }
     .end annotation
+
+    invoke-static {p0}, Lx/xg3u;->xvkd(Lx/x7cd;)V
 
     iget-object v0, p0, Lx/x7cd;->x3u4:[Lx/x5wd;
 

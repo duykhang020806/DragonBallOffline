@@ -1462,7 +1462,9 @@
 
     const-string v0, "mount_57_0"
 
-    filled-new-array {v0, v15}, [Ljava/lang/String;
+    const-string v3, "3"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
 
     move-result-object v0
 
@@ -1472,7 +1474,9 @@
 
     const-string v0, "mount_57_1"
 
-    filled-new-array {v0, v15}, [Ljava/lang/String;
+    const-string v3, "1"
+
+    filled-new-array {v0, v3}, [Ljava/lang/String;
 
     move-result-object v0
 

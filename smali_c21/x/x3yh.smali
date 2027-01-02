@@ -4253,7 +4253,7 @@
 
     const-string v10, "-1"
 
-    const-string v11, "0"
+    const-string v11, "1"
 
     const-string v12, "0"
 

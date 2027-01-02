@@ -414,7 +414,7 @@
 
     const/16 v17, 0x0
 
-    const/16 v4, 0x47
+    const/16 v4, 0x46
 
     new-array v4, v4, [I
 
