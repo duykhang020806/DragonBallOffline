@@ -1,6 +1,7 @@
 # DragonBoy Offline - Ngọc Rồng Offline
 > **Lưu ý:** Đây là bản **phi lợi nhuận** mã nguồn mở, được phát triển chỉ nhằm **mục đích giải trí**.
 - **Box Zalo: https://zalo.me/g/o1jp71wyliobp6n94jx6
+ **Box Zalo 2: https://zalo.me/g/22nsa4po8xcthyhkmtph
 - **Góp ý & báo lỗi tại:** https://ngoc-rong-offline.userjot.com
 
 ## Giới thiệu sơ lược:
