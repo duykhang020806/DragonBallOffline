@@ -150,6 +150,9 @@ final class AutoQuest {
       if (!training(p)) {
          return Quest.map(p);
       }
+      if (waiting(p) && avoided(Quest.map(p))) {
+         return AutoMod.home(p);
+      }
       for (int i = 0; i < SPOT.length; i++) {
          int spot = SPOT[(p.x3u4_B + i) % SPOT.length];
          if (!avoided(spot)) {
@@ -157,6 +160,11 @@ final class AutoQuest {
          }
       }
       return AutoMod.home(p);
+   }
+
+   /** Trước nhiệm vụ 3 chưa có đùi gà để hồi máu, ra bãi luyện là gục: có boss thì về nhà đợi. */
+   private static boolean waiting(x7cd p) {
+      return p.xi3g_I < 3;
    }
 
    private static boolean avoided(int map) {
@@ -174,14 +182,14 @@ final class AutoQuest {
       return false;
    }
 
-   /** Boss đánh một đòn là gục, mà auto cứ quay lại bãi cũ: thấy boss thì bỏ map này 5 phút. */
+   /** Boss đánh một đòn là gục, mà auto cứ quay lại bãi cũ: thấy boss thì bỏ map này một lúc. */
    private static void watchBoss(x7cd p, xyhq me, long now) {
       int here = p.xvkd_I;
       if (here == map(p) && here < bossUntil.length && xeor.x3u4_I(p) < 0 && danger(me)) {
-         bossUntil[here] = now + 300000L;
+         bossUntil[here] = now + (waiting(p) ? 60000L : 300000L);
          goAt = 0L;
          tries = 0;
-         AutoMod.say("Có boss ở " + AdminTool.mapName(here) + ", đi luyện chỗ khác 5 phút");
+         AutoMod.say("Có boss ở " + AdminTool.mapName(here) + (waiting(p) ? ", về nhà đợi 1 phút" : ", đi luyện chỗ khác 5 phút"));
       }
    }
 
