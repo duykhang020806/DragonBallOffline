@@ -130,7 +130,14 @@ final class AutoHunt {
    }
 
    private static boolean wanted(x9io m) {
-      return live(m) && (target == null || target.equals(name(m)));
+      return live(m) && (AutoQuest.hunting() ? AutoQuest.wants(m) : target == null || target.equals(name(m)));
+   }
+
+   /** Quái đang đánh chỉ còn chịu được vài đòn. */
+   static boolean finishing(x7cd p, long hp) {
+      // Bị cả bầy vây thì mỗi đòn mình đánh mất chừng 5% máu
+      long hits = (mob == null ? 0L : mob.xvkd_J) / Math.max(1, p.x5p9_I) + 1L;
+      return live(mob) && here(mob) && AutoQuest.wants(mob) && hp > 5L * hits;
    }
 
    private static long far(xyhq me, int x, int y) {
@@ -216,22 +223,27 @@ final class AutoHunt {
 
    // ---------------------------------------------------------------- mỗi nhịp
 
+   private static boolean hunting() {
+      return AutoSet.on[AutoSet.HUNT] && !AutoQuest.on() || AutoQuest.hunting();
+   }
+
    static void tick(x7cd p, xyhq me, long now) {
       lock(me, now);
       if (AutoMod.held(me)) {
          return;
       }
-      if (AutoSet.on[AutoSet.PICK] && pick(me, now)) {
+      if ((AutoSet.on[AutoSet.PICK] || AutoQuest.item() >= 0) && pick(me, now)) {
          return;
       }
-      if (AutoSet.on[AutoSet.FOCUS_BOSS] && locked == null) {
+      // Boss yếu ở lì trong map thì không được giành mục tiêu của nhiệm vụ
+      if (AutoSet.on[AutoSet.FOCUS_BOSS] && locked == null && !AutoQuest.hunting()) {
          xyhq b = boss(me, false);
          if (b != null) {
             aim(me, b);
             return;
          }
       }
-      if (AutoSet.on[AutoSet.HUNT]) {
+      if (hunting()) {
          hunt(p, me, now);
          return;
       }
@@ -415,6 +427,9 @@ final class AutoHunt {
    // ---------------------------------------------------------------- nhặt đồ
 
    private static final Vector tried = new Vector();
+   /** Món nhiệm vụ nhặt chưa được vì đầy túi: lát nữa thử lại, vì thiếu nó thì nhiệm vụ không đi tiếp. */
+   private static final Vector later = new Vector();
+   private static long laterAt;
    private static int pickId = -1;
    private static int pickTry;
    private static long pickAt;
@@ -423,23 +438,31 @@ final class AutoHunt {
    private static int homeY;
    private static int pickMap = -1;
 
+   private static boolean worth(int id) {
+      return id == AutoQuest.item() || AutoSet.on[AutoSet.PICK] && (AutoSet.text[AutoSet.LOOT].length() == 0 || AutoSet.has(AutoSet.LOOT, id));
+   }
+
    /** True = đang bận đi nhặt. */
    private static boolean pick(xyhq me, long now) {
       if (pickMap != x2qg.xz82_I) {
          pickMap = x2qg.xz82_I;
          tried.removeAllElements();
+         later.removeAllElements();
          away = false;
          pickId = -1;
       }
       if (now - pickAt < 120L) {
          return pickId >= 0;
       }
+      if (later.size() > 0 && now >= laterAt) {
+         later.removeAllElements();
+      }
       xjn4 best = null;
       long bestFar = Long.MAX_VALUE;
       for (int i = 0; i < x1at.x4qd_xfi1.size(); i++) {
          xjn4 it = (xjn4)x1at.x4qd_xfi1.elementAt(i);
-         if (it == null || it.x3u4_xkok == null || it.xyhq_I != -1 && it.xyhq_I != me.x652_I || tried.contains(new Integer(it.x004_I))
-            || AutoSet.text[AutoSet.LOOT].length() > 0 && !AutoSet.has(AutoSet.LOOT, it.x3u4_xkok.x3u4_S)) {
+         if (it == null || it.x3u4_xkok == null || it.xyhq_I != -1 && it.xyhq_I != me.x652_I || tried.contains(new Integer(it.x004_I)) || later.contains(new Integer(it.x004_I))
+            || !worth(it.x3u4_xkok.x3u4_S)) {
             continue;
          }
          long d = far(me, it.x3u4_I, it.xvkd_I);
@@ -452,7 +475,7 @@ final class AutoHunt {
          pickId = -1;
          if (away) {
             away = false;
-            if (!AutoSet.on[AutoSet.HUNT]) {
+            if (!hunting()) {
                AutoMod.jump(me, homeX, homeY);
             }
          }
@@ -473,7 +496,12 @@ final class AutoHunt {
       }
       if (++pickTry > 5) {
          // Đầy túi hoặc món không nhặt được
-         tried.addElement(new Integer(best.x004_I));
+         if (best.x3u4_xkok.x3u4_S == AutoQuest.item()) {
+            later.addElement(new Integer(best.x004_I));
+            laterAt = now + 10000L;
+         } else {
+            tried.addElement(new Integer(best.x004_I));
+         }
          pickId = -1;
       } else {
          x3l5.x3u4_x3l5().x102_V(best.x004_I);

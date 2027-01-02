@@ -338,7 +338,7 @@
     return p1
 .end method
 
-.method private static x3u4(Lx/x7cd;)I
+.method public static x3u4(Lx/x7cd;)I
     .registers 6
 
     invoke-static {p0}, Lx/xeor;->x3u4(Lx/x7cd;)[Ljava/lang/String;
@@ -372,7 +372,7 @@
     return v1
 .end method
 
-.method static x3u4(Lx/x7cd;I)I
+.method public static x3u4(Lx/x7cd;I)I
     .registers 6
 
     const/4 v0, -0x1
@@ -514,7 +514,7 @@
     return p0
 .end method
 
-.method private static x3u4(II)J
+.method public static x3u4(II)J
     .registers 5
 
     const/4 v0, 0x7
@@ -2900,7 +2900,7 @@
     return v0
 .end method
 
-.method private static x3u4(Lx/x7cd;Lx/x9io;)Z
+.method public static x3u4(Lx/x7cd;Lx/x9io;)Z
     .registers 14
 
     iget p1, p1, Lx/x9io;->x7ug:I

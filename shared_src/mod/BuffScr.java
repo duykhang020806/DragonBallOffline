@@ -281,6 +281,12 @@ public final class BuffScr extends xqfu implements x5j3, CommandListener {
       }
    }
 
+   /** Đóng hẳn lời thoại này, không hiện lại. */
+   static void closeTalk(x004 p) {
+      x004.x3u4_x004 = null;
+      hide(p, new Vector());
+   }
+
    private static void hide(x004 p, Vector to) {
       xm3y.xvkd_xfi1.x3u4_Z(p);
       xm3y.x004_xfi1.x3u4_Z(p);

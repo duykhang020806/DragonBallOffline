@@ -8,12 +8,12 @@ import x.*;
 public final class AutoMod {
    private static final String[] COMMANDS = {
       "cd", "atv", "autohs", "ats", "rsk", "atc", "buff", "abf", "ak", "anhat", "anitem", "fb", "ahs",
-      "bando", "vutdo", "buy", "ant", "cskb"
+      "bando", "vutdo", "buy", "ant", "cskb", "anv"
    };
    private static final int[] SWITCH = {
       -1, AutoSet.GOLD_BAR, AutoSet.NAMEK, AutoSet.SKILLS, -1, AutoSet.CHAT, AutoSet.BEAN_ME, AutoSet.BEAN_PET, AutoSet.HIT, AutoSet.PICK,
       AutoSet.HIDE_ITEMS, AutoSet.FOCUS_BOSS,
-      AutoSet.REVIVE, AutoSet.SELL, AutoSet.DROP, AutoSet.BUY, AutoSet.PASSIVE, AutoSet.CAPSULE
+      AutoSet.REVIVE, AutoSet.SELL, AutoSet.DROP, AutoSet.BUY, AutoSet.PASSIVE, AutoSet.CAPSULE, AutoSet.QUEST
    };
 
    private static final int BEAN = 6;
@@ -115,6 +115,8 @@ public final class AutoMod {
          AutoHunt.stop();
       } else if (k == AutoSet.PASSIVE && v) {
          passiveAt = 0L;
+      } else if (k == AutoSet.QUEST) {
+         AutoQuest.reset();
       }
    }
 
@@ -124,6 +126,7 @@ public final class AutoMod {
          case AutoSet.GOLD_BAR: return find(p, GOLD_BAR) < 0 ? "Đã hết Thỏi vàng" : null;
          case AutoSet.CAPSULE: return find(p, SECRET_CAPSULE) < 0 ? "Đã hết Capsule kì bí" : null;
          case AutoSet.PASSIVE: return passive(p);
+         case AutoSet.QUEST: return AutoQuest.why(p);
          case AutoSet.PET_HIT:
          case AutoSet.BEAN_PET: return p.x5p9_Z ? null : "Bạn chưa có đệ tử";
          case AutoSet.PET_EXIT:
@@ -242,6 +245,7 @@ public final class AutoMod {
       if (AutoSet.num[AutoSet.RUN] > 0L) {
          me.x38g_I = (int)AutoSet.num[AutoSet.RUN];
       }
+      AutoQuest.tick(p, me, now);
       AutoHunt.tick(p, me, now);
       AutoItem.tick(p, me, now);
       if (now - secondAt >= 1000L) {
@@ -337,10 +341,16 @@ public final class AutoMod {
             return;
          }
          tryAt = now;
+         boolean quest = AutoQuest.on();
+         if (quest) {
+            AutoQuest.died(now);
+         }
          if (AutoSet.on[AutoSet.REVIVE] && p.x4qd_I > 0) {
             x3l5.x3u4_x3l5().x652_V();
          } else if (AutoSet.on[AutoSet.REVIVE]) {
             AutoSet.stop(AutoSet.REVIVE, "Hết ngọc để hồi sinh");
+         } else if (quest) {
+            AutoQuest.goHome(now);
          }
          return;
       }
